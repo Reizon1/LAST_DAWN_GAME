@@ -69,6 +69,10 @@ namespace LastDawn.EditorTools.Builders
             var brain = root.AddComponent<EnemyBrain>();
             brain.Configure(config);
             root.AddComponent<EnemyVisual>().Configure(brain, sr);
+            var animator = visual.AddComponent<Animator>();
+            animator.runtimeAnimatorController = AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>(
+                Art.AnimatorBuilder.ControllerPath($"{Art.AnimatorBuilder.EnemiesRoot}/{name}", name));
+            root.AddComponent<LastDawn.Animation.EnemyAnimatorDriver>().Configure(animator, brain);
 
             var prefab = PrefabUtility.SaveAsPrefabAsset(root, $"{Folder}/{name}.prefab");
             Object.DestroyImmediate(root);

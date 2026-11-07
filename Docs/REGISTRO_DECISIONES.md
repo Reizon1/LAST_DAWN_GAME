@@ -61,3 +61,7 @@ Formato: duda · elección · motivo. Siempre la opción más simple y reversibl
 | 55 | 2026-11-07 | Audio | Marcadores «Sound» en las cinemáticas que solo registran el evento; sin clips | El prompt pide estructura sin audio definitivo. |
 | 56 | 2026-11-07 | Exterior oculto hasta el final | El límite de la cámara compartida termina en la puerta blindada; las cámaras de la cinemática sí ven el exterior | Para que la revelación no se vea antes de tiempo. |
 | 57 | 2026-11-07 | Siluetas frente a la salida | Al cambiar de plano, los dos protagonistas se colocan ante la puerta y se oscurecen | «Muestra las siluetas de Alex y Eva frente a la salida». |
+| 58 | 2026-11-07 | Parámetros del Animator | Speed, VerticalSpeed, Grounded, IsRunning, Attack (trigger), Hurt (trigger), Dead, Interacting | Cubren todos los estados y transiciones de §4 y §5.1. |
+| 59 | 2026-11-07 | Clips de animación sin arte | Clips vacíos con los nombres de archivo de §9; se rellenan con «Last Dawn/Arte/Rellenar clip con spritesheet» | No se inventan sprites; el sistema queda listo. |
+| 60 | 2026-11-07 | Ataques de Eva en el Animator | Solo HorizontalSlash, AirSlash y AttackRecovery | Ascendente y fuerte están PENDIENTES. |
+| 61 | 2026-11-07 | Corte de spritesheets | Rejilla del lienzo del personaje (64×64, 48×32 o 64×40) con pivote en los pies; los PNG de carpetas «Sheets» se importan en modo Multiple | §8.4 y §8.5. |

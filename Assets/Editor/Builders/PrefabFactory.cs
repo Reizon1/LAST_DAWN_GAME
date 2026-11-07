@@ -46,6 +46,12 @@ namespace LastDawn.EditorTools.Builders
 
             root.AddComponent<PlayerFacingVisual>().Configure(motor, sr);
 
+            // Animator listo para el arte definitivo (clips vacíos por ahora).
+            var animator = visual.AddComponent<Animator>();
+            animator.runtimeAnimatorController = AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>(
+                Art.AnimatorBuilder.ControllerPath($"{Art.AnimatorBuilder.CharactersRoot}/{id}", id.ToString()));
+            root.AddComponent<LastDawn.Animation.PlayerAnimatorDriver>().Configure(animator, motor);
+
             root.AddComponent<LastDawn.Interaction.PlayerInteractor>().Configure(id);
             root.AddComponent<Health>();
             root.AddComponent<PlayerDamageReaction>().Configure(ProjectSetup.EnsureAsset<PlayerHealthConfig>("PlayerHealthConfig"), sr);

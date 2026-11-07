@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7432254385952244069}
   - component: {fileID: 1239316595978026180}
+  - component: {fileID: 7159026759904568790}
   m_Layer: 0
   m_Name: Visual
   m_TagString: Untagged
@@ -91,6 +92,28 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!95 &7159026759904568790
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2880532006971815375}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: b7411f11f84e3f34398d10e9c62127c4, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &2941434327652862575
 GameObject:
   m_ObjectHideFlags: 0
@@ -105,6 +128,7 @@ GameObject:
   - component: {fileID: 3484796217948870300}
   - component: {fileID: 6686875396557815407}
   - component: {fileID: 5652799914856446902}
+  - component: {fileID: 5288642131452262493}
   - component: {fileID: 4747583991029272436}
   - component: {fileID: 6570448245811957371}
   - component: {fileID: 1661361875763709783}
@@ -238,6 +262,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: LastDawn.Runtime::LastDawn.Player.PlayerFacingVisual
   motor: {fileID: 6686875396557815407}
   sprite: {fileID: 1239316595978026180}
+--- !u!114 &5288642131452262493
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2941434327652862575}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9f1e58771958229428f74c9e65c1d225, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LastDawn.Runtime::LastDawn.Animation.PlayerAnimatorDriver
+  animator: {fileID: 7159026759904568790}
+  motor: {fileID: 6686875396557815407}
 --- !u!114 &4747583991029272436
 MonoBehaviour:
   m_ObjectHideFlags: 0

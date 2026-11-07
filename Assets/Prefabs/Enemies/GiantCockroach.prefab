@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 4922539350648017220}
   - component: {fileID: 5533342892966876500}
   - component: {fileID: 1572956532780133294}
+  - component: {fileID: 8369867072950996099}
   m_Layer: 7
   m_Name: GiantCockroach
   m_TagString: Untagged
@@ -154,6 +155,20 @@ MonoBehaviour:
   sprite: {fileID: 8380385667472677068}
   hurtColor: {r: 1, g: 0.4, b: 0.4, a: 1}
   windupColor: {r: 1, g: 0.85, b: 0.4, a: 1}
+--- !u!114 &8369867072950996099
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3533756954359344415}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8ca85122c3450c34d8c0ab3044ba07b9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LastDawn.Runtime::LastDawn.Animation.EnemyAnimatorDriver
+  animator: {fileID: 6538273258075614306}
+  brain: {fileID: 5533342892966876500}
 --- !u!1 &7509916690997591702
 GameObject:
   m_ObjectHideFlags: 0
@@ -164,6 +179,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4922049610227286326}
   - component: {fileID: 8380385667472677068}
+  - component: {fileID: 6538273258075614306}
   m_Layer: 0
   m_Name: Visual
   m_TagString: Untagged
@@ -245,3 +261,25 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!95 &6538273258075614306
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7509916690997591702}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 4f3c8fed5a76c1f4ea94853879fc07a7, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0

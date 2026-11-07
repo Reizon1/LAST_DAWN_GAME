@@ -28,6 +28,7 @@ namespace LastDawn.EditorTools.Builders
             var log = new StringBuilder();
             log.AppendLine(ProjectSetup.Run());
             log.AppendLine(PlaceholderArt.Generate());
+            log.AppendLine(Art.AnimatorBuilder.BuildAll());
 
             var alexPrefab = PrefabFactory.BuildPlayer(PlayerId.Alex);
             var evaPrefab = PrefabFactory.BuildPlayer(PlayerId.Eva);
