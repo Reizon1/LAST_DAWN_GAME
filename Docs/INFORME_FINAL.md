@@ -26,14 +26,15 @@ Pasada completa: el test `FullPlaythroughTest` juega el nivel entero con los dos
 | Acción | Alex (J1) | Eva (J2) |
 |---|---|---|
 | Mover | A / D | ← / → |
-| Saltar | W | ↑ |
-| Atacar | F | Ctrl derecho |
+| Saltar | Espacio | Enter |
+| Atacar / Disparar | F (agachado: S + F) | L |
 | Interactuar (mantener en los puzles) | E | Mayús derecha |
+| Agacharse (mantener) | S | ↓ |
 | Pausa | Esc | Esc |
 
 Menús: arriba/abajo (flechas o W/S) y Enter. Las teclas están en `Assets/Input/LastDawnControls.inputactions` (mapas `Alex`, `Eva` y `Global`) y se pueden reasignar.
 
-- Tests: Window → General → Test Runner → EditMode / PlayMode → Run All. Con el editor abierto también se pueden lanzar desde fuera con `Tools/bridge.sh tests EditMode` y `Tools/bridge.sh tests PlayMode` (ver `CLAUDE.md`). Hay 31 tests EditMode y 47 PlayMode, todos en verde.
+- Tests: Window → General → Test Runner → EditMode / PlayMode → Run All. Con el editor abierto también se pueden lanzar desde fuera con `Tools/bridge.sh tests EditMode` y `Tools/bridge.sh tests PlayMode` (ver `CLAUDE.md`). Hay 42 tests EditMode y 50 PlayMode.
 - Reconstruir el nivel y el menú: menú `Last Dawn > Construir nivel 1`. Regenera escenas, prefabs, timelines y controladores. Los valores de equilibrio no se tocan.
 
 ## 3. Dónde ajustar el equilibrio

@@ -44,7 +44,8 @@ namespace LastDawn.EditorTools.Builders
             var motor = root.AddComponent<PlayerMotor>();
             motor.Configure(ProjectSetup.EnsureAsset<PlayerMovementConfig>("PlayerMovementConfig"));
 
-            root.AddComponent<PlayerFacingVisual>().Configure(motor, sr);
+            root.AddComponent<PlayerFacingVisual>().Configure(motor, sr, sr.sprite,
+                PlaceholderArt.Load(id == PlayerId.Alex ? PlaceholderArt.AlexCrouch : PlaceholderArt.EvaCrouch));
 
             // Animator listo para el arte definitivo (clips vacíos por ahora).
             var animator = visual.AddComponent<Animator>();

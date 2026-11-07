@@ -87,7 +87,7 @@ namespace LastDawn.Tests.PlayMode
                         {
                             // Alex: se detiene a distancia y dispara mirando al enemigo.
                             if (Mathf.Sign(gap) != m.Facing) move = Mathf.Sign(gap);
-                            else if (Mathf.Abs(gap) < 7f) { move = 0f; inputs[i].PressAttack(); }
+                            else if (Mathf.Abs(gap) < 7f) { move = 0f; inputs[i].crouchHeld = true; inputs[i].PressAttack(); }
                         }
                         else
                         {
@@ -98,6 +98,7 @@ namespace LastDawn.Tests.PlayMode
                         done = false;
                     }
 
+                    if (i == 0 && enemy == null) inputs[i].crouchHeld = false;
                     inputs[i].move = move;
                     stuck[i] = move != 0f && m.HorizontalSpeed < 0.5f && m.ControlEnabled ? stuck[i] + Time.deltaTime : 0f;
                     var gapAhead = move > 0f && GapAhead(m);

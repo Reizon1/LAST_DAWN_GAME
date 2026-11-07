@@ -53,6 +53,8 @@ namespace LastDawn.EditorTools
                 case "interact": scripted.PressInteract(); break;
                 case "hold": scripted.interactHeld = true; break;
                 case "release": scripted.interactHeld = false; break;
+                case "crouch": scripted.crouchHeld = true; break;
+                case "stand": scripted.crouchHeld = false; break;
                 default: scripted.move = float.Parse(parts[1], CultureInfo.InvariantCulture); break;
             }
             return State();

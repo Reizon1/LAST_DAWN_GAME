@@ -7,10 +7,12 @@ namespace LastDawn.Input
     {
         public float move;
         public bool interactHeld;
+        public bool crouchHeld;
         bool _jump, _attack, _interact;
 
         public float Move => move;
         public bool InteractHeld => interactHeld;
+        public bool CrouchHeld => crouchHeld;
 
         public void PressJump() => _jump = true;
         public void PressAttack() => _attack = true;

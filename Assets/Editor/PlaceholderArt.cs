@@ -14,6 +14,8 @@ namespace LastDawn.EditorTools
         public const string Block = Folder + "/block_white.png";
         public const string Alex = Folder + "/alex_placeholder.png";
         public const string Eva = Folder + "/eva_placeholder.png";
+        public const string AlexCrouch = Folder + "/alex_crouch_placeholder.png";
+        public const string EvaCrouch = Folder + "/eva_crouch_placeholder.png";
         public const string Rat = Folder + "/rat_placeholder.png";
         public const string Roach = Folder + "/roach_placeholder.png";
         public const string Projectile = Folder + "/projectile_placeholder.png";
@@ -28,6 +30,8 @@ namespace LastDawn.EditorTools
             Write(Block, Solid(32, 32, Color.white));
             Write(Alex, Character(AlexBlue, new Color32(30, 60, 120, 255)));
             Write(Eva, Character(EvaGreen, new Color32(25, 95, 45, 255)));
+            Write(AlexCrouch, Crouched(AlexBlue, new Color32(30, 60, 120, 255)));
+            Write(EvaCrouch, Crouched(EvaGreen, new Color32(25, 95, 45, 255)));
             Write(Rat, Creature(48, 32, 20, new Color32(140, 95, 70, 255)));
             Write(Roach, Creature(64, 40, 26, new Color32(110, 60, 35, 255)));
             Write(Projectile, Solid(8, 4, new Color32(120, 230, 255, 255), centeredPivotName: true));
@@ -68,6 +72,20 @@ namespace LastDawn.EditorTools
             Fill(t, 22, 22, 20, 22, body); // torso
             Fill(t, 25, 44, 14, 12, body); // cabeza (hasta 56 px)
             Fill(t, 35, 48, 3, 3, Color.white); // ojo (mira a la derecha)
+            Outline(t, dark);
+            t.Apply();
+            return t;
+        }
+
+        /// <summary>Misma figura agachada: unos 35 px de alto (≈ 1,1 u), mismo lienzo y pivote.</summary>
+        static Texture2D Crouched(Color body, Color dark)
+        {
+            var t = New(64, 64);
+            Fill(t, 21, 0, 10, 10, dark);  // piernas flexionadas
+            Fill(t, 33, 0, 10, 10, dark);
+            Fill(t, 22, 10, 20, 14, body); // torso
+            Fill(t, 25, 24, 14, 11, body); // cabeza (hasta 35 px)
+            Fill(t, 35, 28, 3, 3, Color.white);
             Outline(t, dark);
             t.Apply();
             return t;

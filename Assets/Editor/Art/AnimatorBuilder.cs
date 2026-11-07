@@ -78,6 +78,7 @@ namespace LastDawn.EditorTools.Art
             c.AddParameter(AnimParams.Grounded, AnimatorControllerParameterType.Bool);
             c.AddParameter(AnimParams.IsRunning, AnimatorControllerParameterType.Bool);
             c.AddParameter(AnimParams.Interacting, AnimatorControllerParameterType.Bool);
+            c.AddParameter(AnimParams.Crouched, AnimatorControllerParameterType.Bool);
             var sm = c.layers[0].stateMachine;
 
             AnimatorState S(string state, string file, bool loop, Vector2 pos)
@@ -98,7 +99,13 @@ namespace LastDawn.EditorTools.Art
             var iStart = S("Interact_Start", p + "_interact_start", false, new Vector2(300, -150));
             var iLoop = S("Interact_Loop", p + "_interact_loop", true, new Vector2(550, -150));
             var iEnd = S("Interact_End", p + "_interact_end", false, new Vector2(800, -150));
+            var crouch = S("Crouch", p + "_crouch", true, new Vector2(50, 0));
             sm.defaultState = idle;
+
+            // Agacharse (añadido por decisión del usuario, nov. 2026).
+            foreach (var g in new[] { idle, walk, run })
+                When(To(g, crouch, false, 0.05f), AnimatorConditionMode.If, 0, AnimParams.Crouched);
+            When(To(crouch, idle, false, 0.05f), AnimatorConditionMode.IfNot, 0, AnimParams.Crouched);
 
             // §5.1 Transiciones de movimiento.
             When(To(idle, walk, false, 0.05f), AnimatorConditionMode.Greater, 0.1f, AnimParams.Speed);
@@ -142,6 +149,9 @@ namespace LastDawn.EditorTools.Art
                 When(To(run, shootRun), AnimatorConditionMode.If, 0, AnimParams.Attack);
                 When(To(jump, shootJump), AnimatorConditionMode.If, 0, AnimParams.Attack);
                 When(To(fall, shootJump), AnimatorConditionMode.If, 0, AnimParams.Attack);
+                var shootCrouch = S("ShootCrouch", "alex_shoot_crouch", false, new Vector2(50, 150));
+                When(To(crouch, shootCrouch), AnimatorConditionMode.If, 0, AnimParams.Attack);
+                To(shootCrouch, crouch, true, 0.05f);
                 To(shoot, recovery, true);
                 To(recovery, idle, true, 0.05f);
                 To(shootWalk, walk, true, 0.05f);
@@ -154,7 +164,7 @@ namespace LastDawn.EditorTools.Art
                 var slash = S("HorizontalSlash", "eva_horizontal_slash", false, new Vector2(300, 300));
                 var air = S("AirSlash", "eva_air_slash", false, new Vector2(800, 300));
                 var recovery = S("AttackRecovery", "eva_attack_recovery", false, new Vector2(300, 450));
-                foreach (var g in new[] { idle, walk, run })
+                foreach (var g in new[] { idle, walk, run, crouch })
                 {
                     var t = To(g, slash);
                     When(t, AnimatorConditionMode.If, 0, AnimParams.Attack);

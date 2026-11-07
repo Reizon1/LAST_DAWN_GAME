@@ -23,13 +23,13 @@ namespace LastDawn.Tests.EditMode
             Assert.IsNotNull(c);
             var p = c.parameters.Select(x => x.name).ToList();
             foreach (var required in new[] { AnimParams.Speed, AnimParams.VerticalSpeed, AnimParams.Grounded, AnimParams.IsRunning,
-                         AnimParams.Attack, AnimParams.Hurt, AnimParams.Dead, AnimParams.Interacting })
+                         AnimParams.Attack, AnimParams.Hurt, AnimParams.Dead, AnimParams.Interacting, AnimParams.Crouched })
                 Assert.Contains(required, p);
             var states = AnimatorBuilder.StateNames(c).ToList();
-            foreach (var s in new[] { "Idle", "Walk", "Run", "Jump", "Fall", "Land", "TakeDamage", "Death", "Interact_Start", "Interact_Loop", "Interact_End" })
+            foreach (var s in new[] { "Idle", "Walk", "Run", "Jump", "Fall", "Land", "TakeDamage", "Death", "Interact_Start", "Interact_Loop", "Interact_End", "Crouch" })
                 Assert.Contains(s, states);
             if (name == "Alex")
-                foreach (var s in new[] { "ShootPistol", "ShootWalk", "ShootRun", "ShootJump", "ShootRecovery" }) Assert.Contains(s, states);
+                foreach (var s in new[] { "ShootPistol", "ShootWalk", "ShootRun", "ShootJump", "ShootRecovery", "ShootCrouch" }) Assert.Contains(s, states);
             else
             {
                 foreach (var s in new[] { "HorizontalSlash", "AirSlash", "AttackRecovery" }) Assert.Contains(s, states);

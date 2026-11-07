@@ -11,6 +11,8 @@ namespace LastDawn.Config
         [Min(0f)] public float damage = 10f;
         [Tooltip("Origen del disparo respecto a los pies, mirando a la derecha (u).")]
         public Vector2 muzzleOffset = new Vector2(0.75f, 1.05f);
+        [Tooltip("Origen del disparo agachado: a la altura de las ratas (0,7 u) y cucarachas (0,85 u).")]
+        public Vector2 crouchMuzzleOffset = new Vector2(0.75f, 0.45f);
         [Tooltip("Vida máxima de seguridad si el proyectil no sale de pantalla (s).")]
         [Min(0.1f)] public float maxLifetime = 3f;
     }

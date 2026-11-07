@@ -15,6 +15,9 @@ namespace LastDawn.Input
         /// <summary>True mientras se mantiene «interactuar».</summary>
         bool InteractHeld { get; }
 
+        /// <summary>True mientras se mantiene «agacharse».</summary>
+        bool CrouchHeld { get; }
+
         /// <summary>Devuelve true una vez por cada pulsación de «interactuar».</summary>
         bool ConsumeInteract();
     }

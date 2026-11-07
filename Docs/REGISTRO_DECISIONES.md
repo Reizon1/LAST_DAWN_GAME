@@ -65,3 +65,8 @@ Formato: duda · elección · motivo. Siempre la opción más simple y reversibl
 | 59 | 2026-11-07 | Clips de animación sin arte | Clips vacíos con los nombres de archivo de §9; se rellenan con «Last Dawn/Arte/Rellenar clip con spritesheet» | No se inventan sprites; el sistema queda listo. |
 | 60 | 2026-11-07 | Ataques de Eva en el Animator | Solo HorizontalSlash, AirSlash y AttackRecovery | Ascendente y fuerte están PENDIENTES. |
 | 61 | 2026-11-07 | Corte de spritesheets | Rejilla del lienzo del personaje (64×64, 48×32 o 64×40) con pivote en los pies; los PNG de carpetas «Sheets» se importan en modo Multiple | §8.4 y §8.5. |
+| 62 | 2026-11-07 | Nuevo esquema de teclas (pedido por el usuario) | Alex: A/D, Espacio, F, E, S. Eva: ←/→, Enter, L, Mayús der., ↓. Esc pausa | Decisión del usuario; actualizado en Nivel1Bunker.md §11. |
+| 63 | 2026-11-07 | «Enter Derecho» para el salto de Eva | Enter principal y también Enter del teclado numérico | Funciona en portátiles sin teclado numérico. |
+| 64 | 2026-11-07 | Agacharse: movimiento | Agachado no se camina ni se salta; sí se puede girar para apuntar | Lo más simple; el usuario pidió agacharse para disparar. |
+| 65 | 2026-11-07 | Agacharse: tamaño y disparo | Cuerpo de 1,1 u (de pie 1,7 u); Alex dispara a 0,45 u de altura | Alcanza a ratas (0,7 u) y cucarachas (0,85 u). Valores en `PlayerMovementConfig` y `PlasmaPistolConfig`. |
+| 66 | 2026-11-07 | ¿Qué hace Eva agachada? | Solo baja la postura; su tajo es el mismo | Su área de corte ya alcanza a los enemigos bajos; no se inventa un ataque nuevo. |

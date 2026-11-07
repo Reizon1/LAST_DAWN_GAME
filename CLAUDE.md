@@ -16,7 +16,7 @@ Juego 2D de acción/plataformas, cooperativo local (2 jugadores, mismo teclado).
 ## Reglas técnicas
 - Una sola escena continua para el nivel, dividida en 6 sectores (= 6 secciones).
 - 640×360 de referencia, **32 PPU**, Pixel Perfect Camera, filtro Point, sin compresión, pivote en los pies. Sin rotación/escala no entera de sprites.
-- Input System: un Action Map por jugador en el mismo teclado, reasignable. Alex = J1 (A/D, W, F, E), Eva = J2 (flechas, Ctrl der., Mayús der.). Esc = pausa. Sin mandos.
+- Input System: un Action Map por jugador en el mismo teclado, reasignable. Alex = J1 (A/D mover, Espacio saltar, F disparar, E interactuar, S agacharse), Eva = J2 (←/→, Enter, L, Mayús der., ↓). Esc = pausa. Sin mandos.
 - Cámara compartida Cinemachine; separación máx. = ancho visible (20 u); encuadre fijo en puzles y ascensor.
 - **Ninguna cifra de juego en el código**: todo en ScriptableObjects (`Assets/ScriptableObjects`).
 - Namespaces `LastDawn.*`, Assembly Definitions, componentes pequeños de una responsabilidad.

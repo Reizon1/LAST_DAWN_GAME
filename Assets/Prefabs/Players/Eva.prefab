@@ -262,6 +262,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: LastDawn.Runtime::LastDawn.Player.PlayerFacingVisual
   motor: {fileID: 7825229949711028390}
   sprite: {fileID: 9150231298624290172}
+  standing: {fileID: 21300000, guid: dc8dcdd1bf245864fbe11444453d71f4, type: 3}
+  crouching: {fileID: 21300000, guid: 4ef26e3c749476c45adec8542a01efaa, type: 3}
 --- !u!114 &5284484609993896867
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -56,6 +56,7 @@ namespace LastDawn.Animation
             animator.SetFloat(AnimParams.VerticalSpeedId, motor.Velocity.y);
             animator.SetBool(AnimParams.GroundedId, motor.IsGrounded);
             animator.SetBool(AnimParams.IsRunningId, motor.IsRunning);
+            animator.SetBool(AnimParams.CrouchedId, motor.IsCrouching);
             animator.SetBool(AnimParams.InteractingId, _interactor != null && _interactor.InteractHeld && _interactor.CanInteract);
         }
 

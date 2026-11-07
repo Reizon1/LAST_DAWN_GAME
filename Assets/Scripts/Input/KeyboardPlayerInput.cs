@@ -14,7 +14,7 @@ namespace LastDawn.Input
         [SerializeField] PlayerId player;
 
         InputActionMap _map;
-        InputAction _move, _jump, _attack, _interact;
+        InputAction _move, _jump, _attack, _interact, _crouch;
         bool _jumpQueued, _attackQueued, _interactQueued;
         bool _inputEnabled = true;
 
@@ -39,6 +39,7 @@ namespace LastDawn.Input
             _jump = _map.FindAction("Jump", true);
             _attack = _map.FindAction("Attack", true);
             _interact = _map.FindAction("Interact", true);
+            _crouch = _map.FindAction("Crouch", true);
             _jump.performed += OnJump;
             _attack.performed += OnAttack;
             _interact.performed += OnInteract;
@@ -68,6 +69,7 @@ namespace LastDawn.Input
 
         public float Move => _inputEnabled && _map != null ? Mathf.Clamp(_move.ReadValue<float>(), -1f, 1f) : 0f;
         public bool InteractHeld => _inputEnabled && _map != null && _interact.IsPressed();
+        public bool CrouchHeld => _inputEnabled && _map != null && _crouch.IsPressed();
 
         public bool ConsumeJump() { var v = _jumpQueued; _jumpQueued = false; return v; }
         public bool ConsumeAttack() { var v = _attackQueued; _attackQueued = false; return v; }

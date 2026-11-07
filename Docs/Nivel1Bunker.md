@@ -34,6 +34,7 @@
 | 6 | Huecos en la sección 2 | Eliminados. La sección 2 no tiene huecos ni abismos. | DEFINIDO |
 | 7 | HUD y pantallas | Definición mínima. Ver sección 13. | DEFINIDO |
 | 8 | Resolución y escala | 640×360 px de referencia, 32 píxeles por unidad. Ver sección 12. | DEFINIDO |
+| 9 | Agacharse (revisión de noviembre de 2026) | Ambos pueden agacharse (mantener). Alex dispara agachado (S + F) en horizontal a ras de los enemigos bajos, porque de pie las balas pasan por encima de ratas y cucarachas. | DEFINIDO (detalles provisionales) |
 
 ---
 
@@ -708,9 +709,10 @@ Los dos jugadores usan el mismo teclado. Alex es el jugador 1 y Eva la jugadora 
 | Acción | Alex (jugador 1) | Eva (jugador 2) |
 |---|---|---|
 | Mover izquierda / derecha | A / D | Flecha izquierda / flecha derecha |
-| Saltar | W | Flecha arriba |
-| Atacar | F | Control derecho |
+| Saltar | Espacio | Enter (derecho) |
+| Atacar / Disparar | F (de pie, o agachado con S + F) | L |
 | Interactuar (mantener pulsado en los puzles) | E | Mayúsculas derecha |
+| Agacharse (mantener) | S | Flecha abajo |
 | Pausa | Esc (cualquiera de los dos) | Esc (cualquiera de los dos) |
 
 Reglas:

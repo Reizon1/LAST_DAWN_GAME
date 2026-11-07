@@ -18,3 +18,10 @@ Estados: ⬜ pendiente · 🔄 en curso · ✅ hecha
 Pruebas obligatorias: daño/muerte, reinicio, límites de cámara y separación, interacción cooperativa, ascensor, valores de enemigos, sección 2 sin abismos. Pasada final completa con dos jugadores.
 
 Pasada final: `FullPlaythroughTest` completa el nivel entero con dos jugadores simulados (sin teletransportes).
+Acción	Alex	Eva
+Mover	A / D	← / →
+Saltar	Espacio	EnterDerecho
+Atacar	F    L
+Interactuar (mantener en los puzles)	E	SHiftDerecho
+Pausa	Esc	Esc
+Agacharse   S       flecha abajo

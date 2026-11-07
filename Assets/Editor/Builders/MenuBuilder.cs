@@ -19,10 +19,12 @@ namespace LastDawn.EditorTools.Builders
             "CONTROLES (mismo teclado)\n\n" +
             "Acción                    Alex (J1)        Eva (J2)\n" +
             "Mover izq. / der.         A / D            ← / →\n" +
-            "Saltar                    W                ↑\n" +
-            "Atacar                    F                Ctrl derecho\n" +
+            "Saltar                    Espacio          Enter\n" +
+            "Atacar / Disparar         F                L\n" +
+            "Agacharse (mantener)      S                ↓\n" +
             "Interactuar (mantener)    E                Mayús derecha\n" +
             "Pausa                     Esc              Esc\n\n" +
+            "Alex dispara agachado con S + F (alcanza a los enemigos bajos)\n\n" +
             "Enter o Esc para volver";
 
         static readonly Color PanelColor = new Color(0.03f, 0.04f, 0.06f, 0.9f);

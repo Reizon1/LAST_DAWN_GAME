@@ -12,6 +12,7 @@ namespace LastDawn.Player
         [SerializeField] PlayerMovementConfig config;
 
         Rigidbody2D _body;
+        CapsuleCollider2D _capsule;
         IPlayerInputSource _input;
         float _holdTime;
         float _minX = float.NegativeInfinity, _maxX = float.PositiveInfinity;
@@ -20,6 +21,8 @@ namespace LastDawn.Player
 
         public PlayerMovementConfig Config => config;
         public bool IsGrounded { get; private set; }
+        /// <summary>Agachado: en el suelo manteniendo «agacharse». No camina ni salta y su cuerpo es más bajo.</summary>
+        public bool IsCrouching { get; private set; }
         /// <summary>1 = derecha, -1 = izquierda.</summary>
         public int Facing { get; private set; } = 1;
         public float HorizontalSpeed => _body != null ? Mathf.Abs(_body.linearVelocity.x) : 0f;
@@ -45,6 +48,7 @@ namespace LastDawn.Player
             _body.interpolation = RigidbodyInterpolation2D.Interpolate;
             _body.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
             _input = GetComponent<IPlayerInputSource>();
+            _capsule = GetComponent<CapsuleCollider2D>();
         }
 
         void Start()
@@ -82,8 +86,11 @@ namespace LastDawn.Player
             _body.gravityScale = config.gravityScale;
             IsGrounded = CheckGround();
 
-            var move = MovementLocked || _input == null ? 0f : _input.Move;
-            var jump = _input != null && _input.ConsumeJump() && !MovementLocked;
+            UpdateCrouch();
+            var move = MovementLocked || IsCrouching || _input == null ? 0f : _input.Move;
+            var jump = _input != null && _input.ConsumeJump() && !MovementLocked && !IsCrouching;
+            // Agachado se puede girar para apuntar hacia el otro lado.
+            if (IsCrouching && _input != null && Mathf.Abs(_input.Move) > 0.01f) Facing = _input.Move > 0f ? 1 : -1;
 
             var v = _body.linearVelocity;
             v.x = ComputeHorizontal(v.x, move, Time.fixedDeltaTime);
@@ -108,6 +115,17 @@ namespace LastDawn.Player
             if (v.x < 0f && x + v.x * dt < _minX) v.x = Mathf.Min(0f, (_minX - x) / dt);
 
             _body.linearVelocity = v;
+        }
+
+        void UpdateCrouch()
+        {
+            var wants = IsGrounded && _input != null && _input.CrouchHeld && ControlEnabled;
+            if (wants == IsCrouching) return;
+            IsCrouching = wants;
+            if (_capsule == null) return;
+            var h = IsCrouching ? config.crouchHeight : config.standingHeight;
+            _capsule.size = new Vector2(_capsule.size.x, h);
+            _capsule.offset = new Vector2(_capsule.offset.x, h * 0.5f);
         }
 
         float ComputeHorizontal(float current, float move, float dt)

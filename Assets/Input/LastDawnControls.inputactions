@@ -40,6 +40,15 @@
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
+                },
+                {
+                    "name": "Crouch",
+                    "type": "Button",
+                    "id": "73e42268-d4ac-4d7c-bab5-b49d4cc0cacb",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
                 }
             ],
             "bindings": [
@@ -78,8 +87,8 @@
                 },
                 {
                     "name": "",
-                    "id": "ba6e0adf-f142-4665-b50e-687b651f6ad4",
-                    "path": "<Keyboard>/w",
+                    "id": "72f78fb6-f42e-4387-b9d1-bf0e49f61ee4",
+                    "path": "<Keyboard>/space",
                     "interactions": "",
                     "processors": "",
                     "groups": "Keyboard",
@@ -89,7 +98,7 @@
                 },
                 {
                     "name": "",
-                    "id": "f0563eb7-b703-4049-afcf-c96c8d93d345",
+                    "id": "c3282a22-0a3a-454c-85f9-cc4703b3c4df",
                     "path": "<Keyboard>/f",
                     "interactions": "",
                     "processors": "",
@@ -100,12 +109,23 @@
                 },
                 {
                     "name": "",
-                    "id": "9ecb4ee3-4001-47c7-90c1-966752a67a6a",
+                    "id": "60d9bcd5-d978-4361-b053-7848bf198c60",
                     "path": "<Keyboard>/e",
                     "interactions": "",
                     "processors": "",
                     "groups": "Keyboard",
                     "action": "Interact",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "0e411d28-de00-4642-8092-9dcc7174e6e5",
+                    "path": "<Keyboard>/s",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "Keyboard",
+                    "action": "Crouch",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
@@ -150,6 +170,15 @@
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
+                },
+                {
+                    "name": "Crouch",
+                    "type": "Button",
+                    "id": "323d5962-de0d-4e5a-b949-85c7c25f4860",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
                 }
             ],
             "bindings": [
@@ -188,8 +217,8 @@
                 },
                 {
                     "name": "",
-                    "id": "3daab155-9595-4a59-ac0f-7266c9531691",
-                    "path": "<Keyboard>/upArrow",
+                    "id": "d9758a05-e8aa-46c7-a252-1df27ef23926",
+                    "path": "<Keyboard>/enter",
                     "interactions": "",
                     "processors": "",
                     "groups": "Keyboard",
@@ -199,8 +228,19 @@
                 },
                 {
                     "name": "",
-                    "id": "bbe5ad90-6e5e-4149-b6bb-a9eb4055057d",
-                    "path": "<Keyboard>/rightCtrl",
+                    "id": "87ca4c4e-fefc-46ce-8791-a29b59d2ab88",
+                    "path": "<Keyboard>/numpadEnter",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "Keyboard",
+                    "action": "Jump",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "6a6ae78f-8d14-44ab-a922-bc674deaffdb",
+                    "path": "<Keyboard>/l",
                     "interactions": "",
                     "processors": "",
                     "groups": "Keyboard",
@@ -210,12 +250,23 @@
                 },
                 {
                     "name": "",
-                    "id": "37f0b56a-5831-4a35-b3b8-ec7e167a90c3",
+                    "id": "18c1975c-d98f-406c-9d5c-fd19ab0b8be2",
                     "path": "<Keyboard>/rightShift",
                     "interactions": "",
                     "processors": "",
                     "groups": "Keyboard",
                     "action": "Interact",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "ca1ee163-0459-4a18-b229-79c6990b6499",
+                    "path": "<Keyboard>/downArrow",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "Keyboard",
+                    "action": "Crouch",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

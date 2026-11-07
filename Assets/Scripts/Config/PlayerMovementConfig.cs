@@ -26,6 +26,12 @@ namespace LastDawn.Config
         [Tooltip("Velocidad máxima de caída (u/s).")]
         [Min(0f)] public float maxFallSpeed = 18f;
 
+        [Header("Agacharse")]
+        [Tooltip("Altura del cuerpo de pie (u). Personaje de 56 px ≈ 1,75 u.")]
+        [Min(0.1f)] public float standingHeight = 1.7f;
+        [Tooltip("Altura del cuerpo agachado (u).")]
+        [Min(0.1f)] public float crouchHeight = 1.1f;
+
         [Header("Detección de suelo")]
         public Vector2 groundCheckSize = new Vector2(0.9f, 0.1f);
         public LayerMask groundMask = 1 << 8;

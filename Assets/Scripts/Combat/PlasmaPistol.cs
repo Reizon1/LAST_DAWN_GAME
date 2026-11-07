@@ -46,7 +46,8 @@ namespace LastDawn.Combat
             if (config == null || projectilePrefab == null) return null;
             _nextShot = Time.time + 1f / config.shotsPerSecond;
             var dir = _motor.Facing;
-            var origin = (Vector2)transform.position + new Vector2(config.muzzleOffset.x * dir, config.muzzleOffset.y);
+            var offset = _motor.IsCrouching ? config.crouchMuzzleOffset : config.muzzleOffset;
+            var origin = (Vector2)transform.position + new Vector2(offset.x * dir, offset.y);
             var p = Instantiate(projectilePrefab, origin, Quaternion.identity);
             p.Launch(dir, config.projectileSpeed, config.damage, config.maxLifetime, Team.Players);
             Fired?.Invoke();

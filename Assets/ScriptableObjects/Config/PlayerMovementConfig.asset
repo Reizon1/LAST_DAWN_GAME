@@ -21,6 +21,8 @@ MonoBehaviour:
   jumpHeight: 2.5
   gravityScale: 3
   maxFallSpeed: 18
+  standingHeight: 1.7
+  crouchHeight: 1.1
   groundCheckSize: {x: 0.9, y: 0.1}
   groundMask:
     serializedVersion: 2
