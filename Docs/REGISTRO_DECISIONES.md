@@ -31,3 +31,10 @@ Formato: duda · elección · motivo. Siempre la opción más simple y reversibl
 | 25 | 2026-11-07 | Cantidad de enemigos por encuentro | 3 ratas; 2 cucarachas; 2 ratas + 1 cucaracha | «Unas pocas», sin saturar; se ajusta con pruebas. |
 | 26 | 2026-11-07 | ¿Los enemigos chocan entre sí? | No (pueden solaparse) | Evita atascos; lo más simple. |
 | 27 | 2026-11-07 | ¿Los encuentros bloquean el avance? | No | Los documentos no lo piden; no se inventa mecánica. |
+| 28 | 2026-11-07 | Blockout espacial de cada sección (los documentos son conceptuales) | S1: cápsulas en x 6–8 y 10–12, terminal en x 3, salida a la derecha. S2: zona A 32 u y zona B 32 u, obstáculos ≤ 1,5 u, mampara al final con paso de 3,25 u de alto. S4: panel en +7, palanca en +14, compuerta en +20. S6: hueco de ascensor de 6 u y 14 u de subida, puerta blindada en +30 de la planta superior y exterior hasta +80 | Medidas de partida en `SectionBuilders.cs`; se ajustan con pruebas. |
+| 29 | 2026-11-07 | ¿El vapor de la sección 2 hace daño? | No: en la sección 2 el vapor es solo visual | «Dificultad baja» y «no se puede caer»; el vapor peligroso es de la sección 5. |
+| 30 | 2026-11-07 | Interactuables de las secciones 1 y 2 | Solo la terminal principal (práctica de «interactuar») | El resto de interactuables definitivos está PENDIENTE (§15). |
+| 31 | 2026-11-07 | ¿Quién usa cada mecanismo cooperativo? | Panel eléctrico: solo Alex. Palanca: solo Eva | «Su interacción corresponde a Alex / Eva» (DistribucionNivel1, sección 4). |
+| 32 | 2026-11-07 | Textos de tutorial en pantalla | No se añaden carteles de controles en el nivel; los controles están en el menú (fase 7) y la terminal enseña «interactuar» | La interfaz mínima de §13 no incluye ayudas en pantalla. |
+| 33 | 2026-11-07 | Texto en pantalla | UGUI con la fuente heredada integrada (LegacyRuntime) | No requiere importar recursos de TextMeshPro; se cambia fácilmente. |
+| 34 | 2026-11-07 | Capa de fondo lejano | Siluetas con parallax (factor 0,5) dibujadas sobre la pared de fondo | La pared opaca ocultaría una capa situada detrás. |

@@ -105,6 +105,7 @@ GameObject:
   - component: {fileID: 5498687822554762353}
   - component: {fileID: 7825229949711028390}
   - component: {fileID: 6351371648590791340}
+  - component: {fileID: 3448541971853145434}
   - component: {fileID: 1671374894729254834}
   - component: {fileID: 7467555321275616627}
   - component: {fileID: 7010835525046717471}
@@ -237,6 +238,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: LastDawn.Runtime::LastDawn.Player.PlayerFacingVisual
   motor: {fileID: 7825229949711028390}
   sprite: {fileID: 9150231298624290172}
+--- !u!114 &3448541971853145434
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8736168552612426664}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a0e08009c333ab64da2556d5b7252fbe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LastDawn.Runtime::LastDawn.Interaction.PlayerInteractor
+  player: 1
 --- !u!114 &1671374894729254834
 MonoBehaviour:
   m_ObjectHideFlags: 0

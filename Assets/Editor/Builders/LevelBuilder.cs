@@ -41,13 +41,15 @@ namespace LastDawn.EditorTools.Builders
             BuildLighting(systems);
             var ratPrefab = EnemyFactory.BuildRat();
             var roachPrefab = EnemyFactory.BuildRoach();
-            BuildSectors(level);
-            Section3Builder.Build(level.Find(LevelLayout.Sectors[2].ObjectName), LevelLayout.Sectors[2], ratPrefab, roachPrefab);
+            var refs = BuildSectors(level, ratPrefab, roachPrefab);
 
             var alex = ((GameObject)PrefabUtility.InstantiatePrefab(alexPrefab, playersRoot)).GetComponent<PlayerMotor>();
             var eva = ((GameObject)PrefabUtility.InstantiatePrefab(evaPrefab, playersRoot)).GetComponent<PlayerMotor>();
-            alex.transform.position = new Vector3(6f, 0f, 0f);
-            eva.transform.position = new Vector3(9f, 0f, 0f);
+            alex.transform.position = new Vector3(LevelLayout.AlexSpawnX, 0f, 0f);
+            eva.transform.position = new Vector3(LevelLayout.EvaSpawnX, 0f, 0f);
+
+            var canvas = UIBuilder.Canvas("UI_Nivel", 10);
+            UIBuilder.MessageBox(canvas.transform);
 
             var cameraConfig = ProjectSetup.EnsureAsset<CameraConfig>("CameraConfig");
             var limiter = new GameObject("CoopSeparationLimiter").AddComponent<CoopSeparationLimiter>();
@@ -61,10 +63,10 @@ namespace LastDawn.EditorTools.Builders
             // Red de seguridad: caer fuera del mundo equivale a caer a un abismo.
             var fallZone = new GameObject("KillZone_FueraDelMundo") { layer = Layer.Trigger };
             fallZone.transform.SetParent(level, false);
-            fallZone.transform.position = new Vector3(LevelLayout.LevelEnd * 0.5f, -8f, 0f);
+            fallZone.transform.position = new Vector3(LevelLayout.WorldEnd * 0.5f, -8f, 0f);
             var fallCol = fallZone.AddComponent<BoxCollider2D>();
             fallCol.isTrigger = true;
-            fallCol.size = new Vector2(LevelLayout.LevelEnd + 40f, 4f);
+            fallCol.size = new Vector2(LevelLayout.WorldEnd + 40f, 4f);
             fallZone.AddComponent<LastDawn.Combat.KillZone>();
 
             var bounds = BuildBounds(level);
@@ -81,24 +83,33 @@ namespace LastDawn.EditorTools.Builders
             var light = new GameObject("Global Light 2D").AddComponent<Light2D>();
             light.transform.SetParent(systems);
             light.lightType = Light2D.LightType.Global;
-            light.intensity = 1f;
+            light.intensity = 0.45f; // ambiente tenue; las luces de emergencia hacen el resto
         }
 
-        static void BuildSectors(Transform level)
+        /// <summary>Referencias a los elementos de las secciones que usan los sistemas de fases posteriores.</summary>
+        public class SectionRefs
         {
-            foreach (var s in LevelLayout.Sectors)
-            {
-                var root = Blockout.Group(level, s.ObjectName);
-                var structure = Blockout.Group(root, "Structure");
-                Blockout.Visual(structure, "BackWall", s.XStart, 0f, s.Width, s.Height, Blockout.WallBack, "BackgroundNear", 0);
-                Blockout.Solid(structure, "Floor", s.XStart, -LevelLayout.FloorThickness, s.Width, LevelLayout.FloorThickness, Blockout.Concrete);
-                Blockout.Solid(structure, "Ceiling", s.XStart, s.Height, s.Width, LevelLayout.FloorThickness, Blockout.Concrete);
-            }
+            public LastDawn.Interaction.Interactable S4Panel, S4Lever, S6Panel, S6Lever;
+            public GameObject S4Gate, S6Door;
+            public Transform S6CabinStart;
+        }
 
-            // Muros de cierre a los extremos del nivel.
+        static SectionRefs BuildSectors(Transform level, GameObject ratPrefab, GameObject roachPrefab)
+        {
+            var refs = new SectionRefs();
+            Transform Root(int i) => Blockout.Group(level, LevelLayout.Sectors[i].ObjectName);
+            SectionBuilders.Section1(Root(0), LevelLayout.Sectors[0]);
+            SectionBuilders.Section2(Root(1), LevelLayout.Sectors[1]);
+            var s3 = Root(2);
+            SectionBuilders.Section3Structure(s3, LevelLayout.Sectors[2]);
+            Section3Builder.Build(s3, LevelLayout.Sectors[2], ratPrefab, roachPrefab);
+            (refs.S4Panel, refs.S4Lever, refs.S4Gate) = SectionBuilders.Section4(Root(3), LevelLayout.Sectors[3]);
+            SectionBuilders.Section5Structure(Root(4), LevelLayout.Sectors[4], true);
+            (refs.S6Panel, refs.S6Lever, refs.S6Door, refs.S6CabinStart) = SectionBuilders.Section6(Root(5), LevelLayout.Sectors[5]);
+
             var caps = Blockout.Group(level, "LevelCaps");
             Blockout.Solid(caps, "WallStart", -LevelLayout.WallThickness, -1f, LevelLayout.WallThickness, 10f, Blockout.Concrete);
-            Blockout.Solid(caps, "WallEnd", LevelLayout.LevelEnd, -1f, LevelLayout.WallThickness, 10f, Blockout.Concrete);
+            return refs;
         }
 
         static PolygonCollider2D BuildBounds(Transform level)
@@ -108,13 +119,16 @@ namespace LastDawn.EditorTools.Builders
             var poly = go.AddComponent<PolygonCollider2D>();
             poly.isTrigger = true;
             const float bottom = -2f;
-            var top = bottom + 11.25f + 0.5f;
+            var lowTop = bottom + 11.25f + 0.5f;
             const float left = -1f;
-            var right = LevelLayout.LevelEnd + 1f;
+            var shaftX = LevelLayout.Sectors[5].XStart + SectionBuilders.S6ShaftX - 1f;
+            var highTop = SectionBuilders.S6UpperFloorY + SectionBuilders.S6UpperHeight + 3.75f;
+            var right = LevelLayout.WorldEnd + 1f;
+            // Forma en L: el nivel es bajo salvo el hueco del ascensor y la planta superior de la sección 6.
             poly.SetPath(0, new[]
             {
-                new Vector2(left, bottom), new Vector2(right, bottom),
-                new Vector2(right, top), new Vector2(left, top)
+                new Vector2(left, bottom), new Vector2(right, bottom), new Vector2(right, highTop),
+                new Vector2(shaftX, highTop), new Vector2(shaftX, lowTop), new Vector2(left, lowTop)
             });
             return poly;
         }

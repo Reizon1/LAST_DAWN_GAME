@@ -62,6 +62,53 @@ namespace LastDawn.Tests.PlayMode
         }
 
         [UnityTest]
+        public IEnumerator Section1_PracticeTerminal_ShowsMessageOnInteract()
+        {
+            yield return LoadLevel();
+            var terminal = Object.FindFirstObjectByType<LastDawn.Interaction.TerminalMessage>();
+            Place(Alex, terminal.transform.position.x);
+            yield return new WaitForSeconds(0.2f);
+            AlexIn.PressInteract();
+            yield return new WaitForSeconds(0.1f);
+            Assert.AreEqual(1, terminal.TimesRead);
+            Assert.IsTrue(LastDawn.UI.ScreenMessage.IsVisible);
+            StringAssert.Contains("10 años", LastDawn.UI.ScreenMessage.LastMessage);
+        }
+
+        /// <summary>Avanza a los dos hacia la derecha saltando cuando se atascan. Devuelve cuando ambos superan x.</summary>
+        protected IEnumerator WalkBothTo(float targetX, float timeout)
+        {
+            var stuckA = 0f;
+            var stuckE = 0f;
+            for (var t = 0f; t < timeout; t += Time.deltaTime)
+            {
+                if (Alex.transform.position.x >= targetX && Eva.transform.position.x >= targetX) break;
+                AlexIn.move = Alex.transform.position.x < targetX ? 1f : 0f;
+                EvaIn.move = Eva.transform.position.x < targetX ? 1f : 0f;
+                stuckA = AlexIn.move > 0f && Alex.HorizontalSpeed < 0.5f ? stuckA + Time.deltaTime : 0f;
+                stuckE = EvaIn.move > 0f && Eva.HorizontalSpeed < 0.5f ? stuckE + Time.deltaTime : 0f;
+                if (stuckA > 0.15f) { AlexIn.PressJump(); stuckA = 0f; }
+                if (stuckE > 0.15f) { EvaIn.PressJump(); stuckE = 0f; }
+                yield return null;
+            }
+            AlexIn.move = 0f;
+            EvaIn.move = 0f;
+        }
+
+        [UnityTest]
+        public IEnumerator Route_Section1ToSection4Gate_IsWalkableByBoth()
+        {
+            yield return LoadLevel();
+            foreach (var e in Object.FindObjectsByType<Encounter>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+                e.gameObject.SetActive(false); // solo se prueba el recorrido
+            var gateX = GameObject.Find("CompuertaBlindada_S4").transform.position.x;
+            yield return WalkBothTo(gateX - 3f, 60f);
+            Assert.GreaterOrEqual(Alex.transform.position.x, gateX - 3.2f, "Alex llega a la compuerta");
+            Assert.GreaterOrEqual(Eva.transform.position.x, gateX - 3.2f, "Eva llega a la compuerta");
+            Assert.IsFalse(Alex.GetComponent<Health>().IsDead || Eva.GetComponent<Health>().IsDead);
+        }
+
+        [UnityTest]
         public IEnumerator Section3_FirstEncounter_CanBeClearedByBothPlayers()
         {
             yield return LoadLevel();

@@ -38,9 +38,16 @@ namespace LastDawn.EditorTools.Builders
             new Sector(3, "PrimerContacto", 82f, 72f, 8f),
             new Sector(4, "SistemasSeguridad", 154f, 26f, 8f),
             new Sector(5, "Colapso", 180f, 72f, 8f),
-            new Sector(6, "SalidaSuperficie", 252f, 32f, 8f),
+            new Sector(6, "SalidaSuperficie", 252f, 40f, 8f),
         };
 
         public static float LevelEnd => Sectors[Sectors.Length - 1].XEnd;
+
+        /// <summary>Límite derecho del mundo (incluye el exterior visible tras la puerta blindada).</summary>
+        public static float WorldEnd => Sectors[Sectors.Length - 1].XStart + SectionBuilders.S6ExteriorEnd + 1f;
+
+        /// <summary>Posición inicial de cada protagonista: delante de su cápsula.</summary>
+        public const float AlexSpawnX = 7f;
+        public const float EvaSpawnX = 11f;
     }
 }

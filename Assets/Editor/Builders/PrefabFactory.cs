@@ -46,6 +46,7 @@ namespace LastDawn.EditorTools.Builders
 
             root.AddComponent<PlayerFacingVisual>().Configure(motor, sr);
 
+            root.AddComponent<LastDawn.Interaction.PlayerInteractor>().Configure(id);
             root.AddComponent<Health>();
             root.AddComponent<PlayerDamageReaction>().Configure(ProjectSetup.EnsureAsset<PlayerHealthConfig>("PlayerHealthConfig"), sr);
             root.AddComponent<PlayerDeath>();
