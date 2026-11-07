@@ -51,3 +51,13 @@ Formato: duda · elección · motivo. Siempre la opción más simple y reversibl
 | 45 | 2026-11-07 | Vapor intermitente | 1,5 s activo y 2 s apagado, con 0,4 s de aviso; daña solo mientras está activo | Valores de partida en `CollapseConfig`. |
 | 46 | 2026-11-07 | Distribución del colapso | Huecos de 2–3 u y uno de 6 u con plataforma frágil en medio; al menos 4 u libres de peligros antes de cada borde | Un peligro justo antes de un hueco provocaba caídas injustas en las pruebas. |
 | 47 | 2026-11-07 | Aviso «INTEGRIDAD ESTRUCTURAL COMPROMETIDA.» | Mensaje en pantalla al entrar en la sección 5 y vibraciones periódicas de cámara mientras se recorre | Sección 5 del diseño. |
+| 48 | 2026-11-07 | Pantalla de reintento | Aparece 1,5 s después de la muerte, con el juego en pausa; sustituye al reinicio automático | §13. |
+| 49 | 2026-11-07 | Navegación de menús | Arriba/abajo con flechas o W/S y Enter para confirmar; Esc vuelve desde «Controles» | §13 pide arriba/abajo y Enter; con un teclado compartido, ambos jugadores pueden navegar. |
+| 50 | 2026-11-07 | Dónde se guarda | `Application.persistentDataPath/save.json` con niveles completados y desbloqueados | Guardado JSON pedido en la fase 7. |
+| 51 | 2026-11-07 | Qué pasa tras «CAPÍTULO 2 — LA CIUDAD MUERTA» | Se guarda el progreso (nivel 2 desbloqueado) y, a los 6 s, se vuelve al menú principal | El nivel 2 todavía no existe. |
+| 52 | 2026-11-07 | Cinemáticas | Timeline con pista de Cinemachine y marcadores propios (`CinematicEventMarker`) para los eventos; bloquean el control y la pausa mientras duran | Pedido: Timeline + Cinemachine; los eventos quedan fuera de los marcadores y son fáciles de cambiar. |
+| 53 | 2026-11-07 | «La cámara se aleja» en la revelación | Paso lento (fundido de 4 s) entre un plano del exterior y una panorámica más a la derecha y arriba, con parallax | La Pixel Perfect Camera no permite cambiar el zoom; un zoom no entero rompería el pixel art. |
+| 54 | 2026-11-07 | ¿Se pueden saltar las cinemáticas? | No | PENDIENTE en §13 y §15; no se implementa. |
+| 55 | 2026-11-07 | Audio | Marcadores «Sound» en las cinemáticas que solo registran el evento; sin clips | El prompt pide estructura sin audio definitivo. |
+| 56 | 2026-11-07 | Exterior oculto hasta el final | El límite de la cámara compartida termina en la puerta blindada; las cámaras de la cinemática sí ven el exterior | Para que la revelación no se vea antes de tiempo. |
+| 57 | 2026-11-07 | Siluetas frente a la salida | Al cambiar de plano, los dos protagonistas se colocan ante la puerta y se oscurecen | «Muestra las siluetas de Alex y Eva frente a la salida». |

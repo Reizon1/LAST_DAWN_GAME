@@ -229,7 +229,14 @@ namespace LastDawn.Tests.PlayMode
             alex.TakeDamage(new DamageInfo(1000f, Team.Enemies, Vector2.zero));
             Assert.IsTrue(alex.IsDead);
             var oldId = alex.GetInstanceID();
-            yield return new WaitForSeconds(3f);
+            // Tras la muerte aparece la pantalla de reintento (con el juego en pausa).
+            yield return new WaitForSecondsRealtime(2.5f);
+            var menus = Object.FindFirstObjectByType<LastDawn.UI.GameMenus>();
+            Assert.IsTrue(menus.IsRetryShown);
+            menus.RetryMenu.Select(0);
+            menus.RetryMenu.Confirm();
+            yield return null;
+            yield return null;
             var newAlex = GameObject.Find("Alex").GetComponent<Health>();
             Assert.AreNotEqual(oldId, newAlex.GetInstanceID(), "escena recargada");
             Assert.AreEqual(100f, newAlex.Current);

@@ -1,0 +1,9 @@
+namespace LastDawn.Core
+{
+    /// <summary>Nombres de escena (deben coincidir con Build Settings).</summary>
+    public static class SceneNames
+    {
+        public const string MainMenu = "MainMenu";
+        public const string Level1 = "Nivel1_Bunker";
+    }
+}
