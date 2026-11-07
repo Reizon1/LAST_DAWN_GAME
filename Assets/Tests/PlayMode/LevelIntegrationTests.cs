@@ -115,6 +115,56 @@ namespace LastDawn.Tests.PlayMode
             a.interactHeld = b.interactHeld = false;
         }
 
+        static bool GapAhead(PlayerMotor m)
+        {
+            var origin = (Vector2)m.transform.position + new Vector2(0.9f * m.Facing, 0.5f);
+            return Physics2D.Raycast(origin, Vector2.down, 1.5f, Layer.Mask(Layer.Ground)).collider == null;
+        }
+
+        /// <summary>Como WalkBothTo, pero también salta al llegar al borde de un hueco.</summary>
+        protected IEnumerator RunBothTo(float targetX, float timeout)
+        {
+            var stuck = new float[2];
+            var motors = new[] { Alex, Eva };
+            var inputs = new[] { AlexIn, EvaIn };
+            for (var t = 0f; t < timeout; t += Time.deltaTime)
+            {
+                if (Alex.transform.position.x >= targetX && Eva.transform.position.x >= targetX) break;
+                if (Alex.GetComponent<Health>().IsDead || Eva.GetComponent<Health>().IsDead) break;
+                for (var i = 0; i < 2; i++)
+                {
+                    var m = motors[i];
+                    inputs[i].move = m.transform.position.x < targetX ? 1f : 0f;
+                    stuck[i] = inputs[i].move > 0f && m.HorizontalSpeed < 0.5f ? stuck[i] + Time.deltaTime : 0f;
+                    if (m.IsGrounded && (GapAhead(m) || stuck[i] > 0.15f)) { inputs[i].PressJump(); stuck[i] = 0f; }
+                }
+                yield return null;
+            }
+            AlexIn.move = EvaIn.move = 0f;
+        }
+
+        [UnityTest]
+        public IEnumerator Section5_Collapse_CanBeCrossedByBoth()
+        {
+            yield return LoadLevel();
+            var s5Start = GameObject.Find("CompuertaBlindada_S4").transform.position.x + 3f;
+            LastDawn.Core.LevelFlow.Instance.RestartAction = () => { };
+            var deaths = new System.Text.StringBuilder();
+            System.Action<PlayerDeath> onDeath = d => deaths.Append($"{d.name} muere en x={d.transform.position.x:F2} y={d.transform.position.y:F2}; ");
+            PlayerDeath.AnyPlayerDied += onDeath;
+            PlaceBoth(s5Start);
+            var target = s5Start + 72f;
+            yield return RunBothTo(target, 60f);
+            PlayerDeath.AnyPlayerDied -= onDeath;
+            Assert.AreEqual("", deaths.ToString());
+            var ah = Alex.GetComponent<Health>();
+            var eh = Eva.GetComponent<Health>();
+            Assert.IsFalse(ah.IsDead || eh.IsDead, $"nadie muere (Alex {ah.Current}, Eva {eh.Current}; x {Alex.transform.position.x:F1}/{Eva.transform.position.x:F1})");
+            Assert.GreaterOrEqual(Alex.transform.position.x, target - 0.5f);
+            Assert.GreaterOrEqual(Eva.transform.position.x, target - 0.5f);
+            Assert.IsTrue(Object.FindFirstObjectByType<LastDawn.Hazards.CollapseAlarm>().Triggered, "aviso de integridad estructural");
+        }
+
         [UnityTest]
         public IEnumerator Section4_CoopPuzzle_OpensGate_AndFixedCameraFrames()
         {

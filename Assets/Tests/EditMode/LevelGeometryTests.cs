@@ -98,6 +98,62 @@ namespace LastDawn.Tests.EditMode
         }
 
         [Test]
+        public void Section5_EveryAbyssHasKillZone_AndIsJumpable()
+        {
+            var s5 = LevelLayout.Sectors[4];
+            var movement = ScriptableObject.CreateInstance<LastDawn.Config.PlayerMovementConfig>();
+            var g = Mathf.Abs(Physics2D.gravity.y) * movement.gravityScale;
+            var airTime = 2f * movement.JumpVelocity(Mathf.Abs(Physics2D.gravity.y)) / g;
+            var reach = movement.runSpeed * airTime;
+            Object.DestroyImmediate(movement);
+
+            var kills = All<KillZone>().Select(k => k.GetComponent<BoxCollider2D>()).ToList();
+            var segs = Section5Builder.FloorSegments;
+            Assert.Greater(segs.Length, 1, "la sección 5 tiene huecos");
+            for (var i = 0; i < segs.Length - 1; i++)
+            {
+                var from = s5.XStart + segs[i].to;
+                var to = s5.XStart + segs[i + 1].from;
+                var mid = (from + to) / 2f;
+                Assert.IsTrue(kills.Any(k => Mathf.Abs(k.transform.position.x - mid) < 0.01f && k.size.x >= to - from - 0.01f),
+                    $"abismo en x={mid} sin zona letal");
+                // El mayor salto necesario: hasta la siguiente superficie (suelo o plataforma frágil).
+                var stops = new List<float> { from, to };
+                foreach (var (px, pw) in Section5Builder.BreakingPlatforms)
+                    if (s5.XStart + px > from && s5.XStart + px < to) { stops.Add(s5.XStart + px); stops.Add(s5.XStart + px + pw); }
+                stops.Sort();
+                for (var j = 0; j + 1 < stops.Count; j += 2)
+                    Assert.Less(stops[j + 1] - stops[j], reach * 0.8f, $"hueco demasiado ancho en x={stops[j]}");
+            }
+        }
+
+        [Test]
+        public void Section5_HazardsLeaveRunwayBeforeEachAbyss()
+        {
+            var segs = Section5Builder.FloorSegments;
+            for (var i = 0; i < segs.Length - 1; i++)
+            {
+                var edge = segs[i].to;
+                foreach (var (x, w, _, _) in Section5Builder.Falling)
+                    Assert.IsFalse(x + w > edge - Section5Builder.RunwayBeforePit && x < edge, $"derrumbe en x={x} junto al abismo de x={edge}");
+                foreach (var (x, _) in Section5Builder.Steam)
+                    Assert.IsFalse(x + 0.6f > edge - Section5Builder.RunwayBeforePit && x - 0.6f < edge, $"vapor en x={x} junto al abismo de x={edge}");
+            }
+        }
+
+        [Test]
+        public void Section5_HasAllCollapseHazards()
+        {
+            Assert.IsTrue(All<LastDawn.Hazards.FallingHazard>().Any());
+            Assert.IsTrue(All<LastDawn.Hazards.BreakingPlatform>().Any());
+            Assert.IsTrue(All<LastDawn.Hazards.SteamVent>().Any(v => v.DealsDamage));
+            Assert.AreEqual(1, All<LastDawn.Hazards.CollapseAlarm>().Count());
+            var s5 = LevelLayout.Sectors[4];
+            foreach (var h in All<LastDawn.Hazards.FallingHazard>())
+                Assert.That(h.transform.position.x, Is.InRange(s5.XStart, s5.XEnd));
+        }
+
+        [Test]
         public void Sectors_AreContiguousAndOrdered()
         {
             for (var i = 1; i < LevelLayout.Sectors.Length; i++)

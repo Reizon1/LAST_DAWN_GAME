@@ -105,7 +105,9 @@ namespace LastDawn.EditorTools.Builders
             SectionBuilders.Section3Structure(s3, LevelLayout.Sectors[2]);
             Section3Builder.Build(s3, LevelLayout.Sectors[2], ratPrefab, roachPrefab);
             (refs.S4Panel, refs.S4Lever, refs.S4Gate) = SectionBuilders.Section4(Root(3), LevelLayout.Sectors[3]);
-            SectionBuilders.Section5Structure(Root(4), LevelLayout.Sectors[4], true);
+            var s5 = Root(4);
+            SectionBuilders.Section5Structure(s5, LevelLayout.Sectors[4], false);
+            Section5Builder.Build(s5, LevelLayout.Sectors[4]);
             (refs.S6Panel, refs.S6Lever, refs.S6Door, refs.S6CabinStart) = SectionBuilders.Section6(Root(5), LevelLayout.Sectors[5]);
 
             var caps = Blockout.Group(level, "LevelCaps");
