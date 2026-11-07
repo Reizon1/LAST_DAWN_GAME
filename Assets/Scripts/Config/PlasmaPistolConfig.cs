@@ -1,0 +1,17 @@
+using UnityEngine;
+
+namespace LastDawn.Config
+{
+    /// <summary>Pistola de plasma de Alex (§14).</summary>
+    [CreateAssetMenu(menuName = "Last Dawn/Config/Plasma Pistol", fileName = "PlasmaPistolConfig")]
+    public class PlasmaPistolConfig : ScriptableObject
+    {
+        [Min(0.1f)] public float shotsPerSecond = 3f;
+        [Min(0.1f)] public float projectileSpeed = 14f;
+        [Min(0f)] public float damage = 10f;
+        [Tooltip("Origen del disparo respecto a los pies, mirando a la derecha (u).")]
+        public Vector2 muzzleOffset = new Vector2(0.75f, 1.05f);
+        [Tooltip("Vida máxima de seguridad si el proyectil no sale de pantalla (s).")]
+        [Min(0.1f)] public float maxLifetime = 3f;
+    }
+}

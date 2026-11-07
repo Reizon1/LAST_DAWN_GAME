@@ -18,6 +18,24 @@ namespace LastDawn.Tests.EditMode
         }
 
         [Test]
+        public void Combat_DefaultsMatchDesign()
+        {
+            var h = ScriptableObject.CreateInstance<PlayerHealthConfig>();
+            Assert.AreEqual(100f, h.maxHealth);
+            Assert.AreEqual(1f, h.invulnerabilityTime);
+            var p = ScriptableObject.CreateInstance<PlasmaPistolConfig>();
+            Assert.AreEqual(3f, p.shotsPerSecond);
+            Assert.AreEqual(14f, p.projectileSpeed);
+            Assert.AreEqual(10f, p.damage);
+            var k = ScriptableObject.CreateInstance<KatanaConfig>();
+            Assert.AreEqual(25f, k.damage);
+            Assert.AreEqual(1.5f, k.range);
+            Object.DestroyImmediate(h);
+            Object.DestroyImmediate(p);
+            Object.DestroyImmediate(k);
+        }
+
+        [Test]
         public void JumpVelocity_ReachesConfiguredHeight()
         {
             var c = ScriptableObject.CreateInstance<PlayerMovementConfig>();

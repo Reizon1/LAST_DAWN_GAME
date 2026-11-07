@@ -51,6 +51,19 @@ namespace LastDawn.EditorTools.Builders
             limiter.transform.SetParent(systems);
             limiter.Configure(cameraConfig, alex, eva);
 
+            var flow = new GameObject("LevelFlow").AddComponent<LevelFlow>();
+            flow.transform.SetParent(systems);
+            flow.Configure(ProjectSetup.EnsureAsset<LevelFlowConfig>("LevelFlowConfig"));
+
+            // Red de seguridad: caer fuera del mundo equivale a caer a un abismo.
+            var fallZone = new GameObject("KillZone_FueraDelMundo") { layer = Layer.Trigger };
+            fallZone.transform.SetParent(level, false);
+            fallZone.transform.position = new Vector3(LevelLayout.LevelEnd * 0.5f, -8f, 0f);
+            var fallCol = fallZone.AddComponent<BoxCollider2D>();
+            fallCol.isTrigger = true;
+            fallCol.size = new Vector2(LevelLayout.LevelEnd + 40f, 4f);
+            fallZone.AddComponent<LastDawn.Combat.KillZone>();
+
             var bounds = BuildBounds(level);
             BuildCamera(systems, cameraConfig, alex.transform, eva.transform, bounds);
 

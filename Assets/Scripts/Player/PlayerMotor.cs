@@ -15,6 +15,7 @@ namespace LastDawn.Player
         float _holdTime;
         float _minX = float.NegativeInfinity, _maxX = float.PositiveInfinity;
         int _lockCount;
+        int _controlLocks;
 
         public PlayerMovementConfig Config => config;
         public bool IsGrounded { get; private set; }
@@ -23,7 +24,9 @@ namespace LastDawn.Player
         public float HorizontalSpeed => _body != null ? Mathf.Abs(_body.linearVelocity.x) : 0f;
         public Vector2 Velocity => _body != null ? _body.linearVelocity : Vector2.zero;
         public bool IsRunning => IsGrounded && config != null && HorizontalSpeed >= config.runSpeed * 0.95f;
-        public bool MovementLocked => _lockCount > 0;
+        public bool MovementLocked => _lockCount > 0 || _controlLocks > 0;
+        /// <summary>False durante cinemáticas, muerte o reacción al daño: sin mover ni atacar.</summary>
+        public bool ControlEnabled => _controlLocks == 0;
         public Rigidbody2D Body => _body;
 
         public void Configure(PlayerMovementConfig movementConfig) => config = movementConfig;
@@ -57,8 +60,11 @@ namespace LastDawn.Player
         /// <summary>Bloquea o libera el control. Admite bloqueos anidados (ataque, cinemática, muerte).</summary>
         public void SetMovementLocked(bool value) => _lockCount = Mathf.Max(0, _lockCount + (value ? 1 : -1));
 
+        /// <summary>Bloquea o libera todo el control (movimiento y acciones). Admite bloqueos anidados.</summary>
+        public void SetControlLocked(bool value) => _controlLocks = Mathf.Max(0, _controlLocks + (value ? 1 : -1));
+
         /// <summary>Libera todos los bloqueos.</summary>
-        public void ClearLocks() => _lockCount = 0;
+        public void ClearLocks() { _lockCount = 0; _controlLocks = 0; }
 
         /// <summary>Aplica una velocidad externa, por ejemplo el retroceso al recibir daño.</summary>
         public void ApplyKnockback(Vector2 velocity) => _body.linearVelocity = velocity;

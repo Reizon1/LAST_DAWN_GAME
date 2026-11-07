@@ -105,6 +105,10 @@ GameObject:
   - component: {fileID: 3484796217948870300}
   - component: {fileID: 6686875396557815407}
   - component: {fileID: 5652799914856446902}
+  - component: {fileID: 6570448245811957371}
+  - component: {fileID: 1661361875763709783}
+  - component: {fileID: 5519636997160528228}
+  - component: {fileID: 3282569334060155635}
   m_Layer: 6
   m_Name: Alex
   m_TagString: Player
@@ -233,3 +237,58 @@ MonoBehaviour:
   m_EditorClassIdentifier: LastDawn.Runtime::LastDawn.Player.PlayerFacingVisual
   motor: {fileID: 6686875396557815407}
   sprite: {fileID: 1239316595978026180}
+--- !u!114 &6570448245811957371
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2941434327652862575}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 621c63e1f98acee4f849297422b3fddf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LastDawn.Runtime::LastDawn.Combat.Health
+  team: 0
+  maxHealth: 100
+  invulnerabilityTime: 0
+--- !u!114 &1661361875763709783
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2941434327652862575}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b0d5ea852f9773f418910ec52c36f898, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LastDawn.Runtime::LastDawn.Player.PlayerDamageReaction
+  config: {fileID: 11400000, guid: 4a43fe758190b814fb69abacb7b963b3, type: 2}
+  visual: {fileID: 1239316595978026180}
+--- !u!114 &5519636997160528228
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2941434327652862575}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0567e6a2e094ec343b3a5f280aafa88d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LastDawn.Runtime::LastDawn.Player.PlayerDeath
+--- !u!114 &3282569334060155635
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2941434327652862575}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff58db056904fa6468eff8f0ae71fcf1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LastDawn.Runtime::LastDawn.Combat.PlasmaPistol
+  config: {fileID: 11400000, guid: c3be9ccbe00991146ac49e1303fbf9cb, type: 2}
+  projectilePrefab: {fileID: 5225869611546165789, guid: 72fd72d2a3f3a3043b9186c5e4e80502, type: 3}

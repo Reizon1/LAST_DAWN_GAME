@@ -105,6 +105,10 @@ GameObject:
   - component: {fileID: 5498687822554762353}
   - component: {fileID: 7825229949711028390}
   - component: {fileID: 6351371648590791340}
+  - component: {fileID: 1671374894729254834}
+  - component: {fileID: 7467555321275616627}
+  - component: {fileID: 7010835525046717471}
+  - component: {fileID: 3378745555398654484}
   m_Layer: 6
   m_Name: Eva
   m_TagString: Player
@@ -233,3 +237,60 @@ MonoBehaviour:
   m_EditorClassIdentifier: LastDawn.Runtime::LastDawn.Player.PlayerFacingVisual
   motor: {fileID: 7825229949711028390}
   sprite: {fileID: 9150231298624290172}
+--- !u!114 &1671374894729254834
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8736168552612426664}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 621c63e1f98acee4f849297422b3fddf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LastDawn.Runtime::LastDawn.Combat.Health
+  team: 0
+  maxHealth: 100
+  invulnerabilityTime: 0
+--- !u!114 &7467555321275616627
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8736168552612426664}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b0d5ea852f9773f418910ec52c36f898, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LastDawn.Runtime::LastDawn.Player.PlayerDamageReaction
+  config: {fileID: 11400000, guid: 4a43fe758190b814fb69abacb7b963b3, type: 2}
+  visual: {fileID: 9150231298624290172}
+--- !u!114 &7010835525046717471
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8736168552612426664}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0567e6a2e094ec343b3a5f280aafa88d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LastDawn.Runtime::LastDawn.Player.PlayerDeath
+--- !u!114 &3378745555398654484
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8736168552612426664}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d4cad7e9f32025341be7f8e7bc95a518, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LastDawn.Runtime::LastDawn.Combat.KatanaAttack
+  config: {fileID: 11400000, guid: 39475af5708b1004b87a80b106246f70, type: 2}
+  targetMask:
+    serializedVersion: 2
+    m_Bits: 128

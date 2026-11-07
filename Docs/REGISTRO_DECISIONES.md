@@ -17,3 +17,9 @@ Formato: duda · elección · motivo. Siempre la opción más simple y reversibl
 | 11 | 2026-11-07 | Longitud de las secciones 2–6 (solo la 1 tiene medidas) | Blockout provisional: S1 18 u, S2 64, S3 72, S4 26, S5 72, S6 32 (en `LevelLayout.cs`) | Valores de partida para probar; se ajustan con pruebas. |
 | 12 | 2026-11-07 | Cómo se construye la escena | `Last Dawn/Construir nivel 1` regenera escena y prefabs desde código; el balance vive en ScriptableObjects, que no se sobrescriben | Blockout reproducible y fácil de cambiar. |
 | 13 | 2026-11-07 | Bloques de blockout | SpriteRenderer en modo Tiled (sin escalar sprites) | Respeta la regla de no escalar con valores no enteros. |
+| 14 | 2026-11-07 | Valores de retroceso y pérdida de control al recibir daño (solo «retroceso corto») | Retroceso 4 u/s horizontal y 4 u/s vertical; 0,25 s sin control; parpadeo durante 1 s de invulnerabilidad | Valores de partida en `PlayerHealthConfig`. |
+| 15 | 2026-11-07 | Tiempos del tajo de Eva (no definidos) | Anticipación 0,08 s, recuperación 0,2 s, pausa en el suelo 0,25 s; área 1,5 × 1,2 u delante | Valores de partida en `KatanaConfig`. |
+| 16 | 2026-11-07 | Cómo evitar daño entre jugadores | Cada `Health` tiene equipo; ningún golpe afecta a su propio equipo | Regla de §5; lo más simple. |
+| 17 | 2026-11-07 | Qué pasa tras morir antes de existir la pantalla de reintento | `LevelFlow` espera 1,5 s y recarga la escena; en la fase 7 la pantalla de reintento toma el control | Reinicio completo sin checkpoints (§5). |
+| 18 | 2026-11-07 | Caer fuera del mapa | Zona letal de seguridad bajo todo el nivel (y = −8), igual que un abismo | Evita estados imposibles. |
+| 19 | 2026-11-07 | Origen del disparo | 0,75 u delante y 1,05 u sobre los pies | Altura de la mano en el lienzo de 64 px. |

@@ -1,3 +1,4 @@
+using LastDawn.Combat;
 using LastDawn.Config;
 using LastDawn.Core;
 using LastDawn.Input;
@@ -45,9 +46,42 @@ namespace LastDawn.EditorTools.Builders
 
             root.AddComponent<PlayerFacingVisual>().Configure(motor, sr);
 
+            root.AddComponent<Health>();
+            root.AddComponent<PlayerDamageReaction>().Configure(ProjectSetup.EnsureAsset<PlayerHealthConfig>("PlayerHealthConfig"), sr);
+            root.AddComponent<PlayerDeath>();
+
+            if (id == PlayerId.Alex)
+                root.AddComponent<PlasmaPistol>().Configure(ProjectSetup.EnsureAsset<PlasmaPistolConfig>("PlasmaPistolConfig"), BuildProjectile());
+            else
+                root.AddComponent<KatanaAttack>().Configure(ProjectSetup.EnsureAsset<KatanaConfig>("KatanaConfig"), Layer.Mask(Layer.Enemy));
+
             var prefab = PrefabUtility.SaveAsPrefabAsset(root, path);
             Object.DestroyImmediate(root);
             return prefab;
+        }
+
+        public static PlasmaProjectile BuildProjectile()
+        {
+            const string folder = "Assets/Prefabs/Combat";
+            ProjectSetup.EnsureFolder(folder);
+            var root = new GameObject("PlasmaProjectile") { layer = Layer.Projectile };
+            var body = root.AddComponent<Rigidbody2D>();
+            body.bodyType = RigidbodyType2D.Kinematic;
+            body.interpolation = RigidbodyInterpolation2D.Interpolate;
+            body.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
+            var col = root.AddComponent<BoxCollider2D>();
+            col.isTrigger = true;
+            col.size = new Vector2(0.25f, 0.125f);
+            var sr = root.AddComponent<SpriteRenderer>();
+            sr.sprite = PlaceholderArt.Load(PlaceholderArt.Projectile);
+            sr.sortingLayerName = "Effects";
+            var projectile = root.AddComponent<PlasmaProjectile>();
+            var so = new SerializedObject(projectile);
+            so.FindProperty("visual").objectReferenceValue = sr;
+            so.ApplyModifiedPropertiesWithoutUndo();
+            var prefab = PrefabUtility.SaveAsPrefabAsset(root, folder + "/PlasmaProjectile.prefab");
+            Object.DestroyImmediate(root);
+            return prefab.GetComponent<PlasmaProjectile>();
         }
 
         public static PhysicsMaterial2D Frictionless()
