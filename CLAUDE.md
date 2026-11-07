@@ -1,0 +1,34 @@
+# Last Dawn — reglas fijas del proyecto
+
+Juego 2D de acción/plataformas, cooperativo local (2 jugadores, mismo teclado). Objetivo actual: **Nivel 1 — El búnker** completo y jugable.
+
+## Fuente de verdad
+- `Docs/Nivel1Bunker.md` (manda en caso de contradicción) > `Docs/DistribucionNivel1.md` (propuestas de blockout) > `Docs/Personajes_Animaciones.md`.
+- Estados: **DEFINIDO** = tal cual. **PROVISIONAL** = valor de partida en ScriptableObject, ajustable. **PENDIENTE** = no implementar.
+- No inventar mecánicas, enemigos, habilidades ni sistemas. Si algo falta, anotarlo en `Docs/REGISTRO_DECISIONES.md`.
+- Plan y estado de fases: `Docs/PLAN.md`.
+
+## Entorno
+- Unity **6000.3.26f1**, URP 2D (plantilla `2d-cross-platform`). Editor: `C:\Program Files\Unity\Hub\Editor\6000.3.26f1\Editor\Unity.exe`.
+- Solo herramientas, paquetes y plugins **gratuitos**. Si algo es de pago: no usarlo y avisar.
+- Git: commit al terminar cada fase con mensaje claro.
+
+## Reglas técnicas
+- Una sola escena continua para el nivel, dividida en 6 sectores (= 6 secciones).
+- 640×360 de referencia, **32 PPU**, Pixel Perfect Camera, filtro Point, sin compresión, pivote en los pies. Sin rotación/escala no entera de sprites.
+- Input System: un Action Map por jugador en el mismo teclado, reasignable. Alex = J1 (A/D, W, F, E), Eva = J2 (flechas, Ctrl der., Mayús der.). Esc = pausa. Sin mandos.
+- Cámara compartida Cinemachine; separación máx. = ancho visible (20 u); encuadre fijo en puzles y ascensor.
+- **Ninguna cifra de juego en el código**: todo en ScriptableObjects (`Assets/ScriptableObjects`).
+- Namespaces `LastDawn.*`, Assembly Definitions, componentes pequeños de una responsabilidad.
+- Una sola clase reutilizable para la interacción cooperativa mantenida (secciones 4 y 6).
+- Sin arte definitivo: marcadores de color (Alex azul, Eva verde) con lienzo correcto; lógica independiente del arte.
+
+## Carpetas
+`Assets/Scripts`, `Assets/ScriptableObjects`, `Assets/Prefabs`, `Assets/Scenes`, `Assets/Tests` (EditMode/PlayMode), `Assets/Art` (estructura de `Personajes_Animaciones.md` §9).
+
+## Cómo probar
+- Tests (batch, con el editor cerrado):
+  `"C:\Program Files\Unity\Hub\Editor\6000.3.26f1\Editor\Unity.exe" -batchmode -projectPath . -runTests -testPlatform EditMode -testResults Logs/editmode.xml -logFile Logs/test-editmode.log`
+  (igual con `-testPlatform PlayMode`).
+- Compilación: `-batchmode -quit -projectPath . -logFile Logs/compile.log` y revisar `error CS` en el log.
+- Antes de cerrar una fase: tests en verde, consola sin errores, Play Mode comprobado.
