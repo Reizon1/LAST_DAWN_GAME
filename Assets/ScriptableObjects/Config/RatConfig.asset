@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 500d16dbed93f71459935a7ca7257742, type: 3}
+  m_Name: RatConfig
+  m_EditorClassIdentifier: LastDawn.Runtime::LastDawn.Config.EnemyConfig
+  displayName: Rata mutada
+  maxHealth: 30
+  moveSpeed: 4.5
+  acceleration: 30
+  detectionRange: 9
+  verticalTolerance: 1.5
+  attackDamage: 10
+  attackInterval: 1
+  attackRange: 1
+  attackWindup: 0.2
+  lungeSpeed: 0
+  lungeDuration: 0
+  hurtStun: 0.15
+  hurtKnockback: 2
+  corpseTime: 0.6
+  colliderSize: {x: 1.3, y: 0.7}

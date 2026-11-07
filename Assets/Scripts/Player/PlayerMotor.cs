@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using LastDawn.Config;
 using LastDawn.Input;
 using UnityEngine;
@@ -29,7 +30,13 @@ namespace LastDawn.Player
         public bool ControlEnabled => _controlLocks == 0;
         public Rigidbody2D Body => _body;
 
+        /// <summary>Protagonistas activos en escena (para la IA de los enemigos).</summary>
+        public static readonly List<PlayerMotor> Active = new List<PlayerMotor>();
+
         public void Configure(PlayerMovementConfig movementConfig) => config = movementConfig;
+
+        void OnEnable() { if (!Active.Contains(this)) Active.Add(this); }
+        void OnDisable() => Active.Remove(this);
 
         void Awake()
         {

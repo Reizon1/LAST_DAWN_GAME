@@ -79,6 +79,16 @@ namespace LastDawn.EditorTools
                 Physics2D.IgnoreLayerCollision(Layer.Trigger, other, other != Layer.Player);
         }
 
+        public static T EnsureAsset<T>(string name, System.Action<T> initialize) where T : ScriptableObject
+        {
+            var path = $"{ConfigFolder}/{name}.asset";
+            if (AssetDatabase.LoadAssetAtPath<T>(path) != null) return AssetDatabase.LoadAssetAtPath<T>(path);
+            var asset = EnsureAsset<T>(name);
+            initialize(asset);
+            EditorUtility.SetDirty(asset);
+            return asset;
+        }
+
         public static T EnsureAsset<T>(string name) where T : ScriptableObject
         {
             EnsureFolder(ConfigFolder);

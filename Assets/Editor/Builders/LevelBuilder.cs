@@ -39,7 +39,10 @@ namespace LastDawn.EditorTools.Builders
             var playersRoot = new GameObject("Players").transform;
 
             BuildLighting(systems);
+            var ratPrefab = EnemyFactory.BuildRat();
+            var roachPrefab = EnemyFactory.BuildRoach();
             BuildSectors(level);
+            Section3Builder.Build(level.Find(LevelLayout.Sectors[2].ObjectName), LevelLayout.Sectors[2], ratPrefab, roachPrefab);
 
             var alex = ((GameObject)PrefabUtility.InstantiatePrefab(alexPrefab, playersRoot)).GetComponent<PlayerMotor>();
             var eva = ((GameObject)PrefabUtility.InstantiatePrefab(evaPrefab, playersRoot)).GetComponent<PlayerMotor>();

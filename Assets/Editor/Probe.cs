@@ -14,6 +14,7 @@ namespace LastDawn.EditorTools
         /// <summary>Estado de jugadores y cámara.</summary>
         public static string State()
         {
+            if (!Application.isPlaying) return "NOT PLAYING";
             var sb = new StringBuilder();
             sb.AppendLine($"t={Time.time:F2} playing={Application.isPlaying}");
             foreach (var m in Object.FindObjectsByType<PlayerMotor>(FindObjectsSortMode.None).OrderBy(m => m.name))
@@ -33,6 +34,7 @@ namespace LastDawn.EditorTools
         /// <summary>Sustituye la entrada de un jugador por entrada simulada. Arg: "Alex,1" (mover), "Eva,jump", "Alex,attack", "Eva,hold", "Eva,release".</summary>
         public static string Drive(string arg)
         {
+            if (!Application.isPlaying) return "NOT PLAYING";
             var parts = arg.Split(',');
             var motor = Object.FindObjectsByType<PlayerMotor>(FindObjectsSortMode.None).FirstOrDefault(m => m.name.StartsWith(parts[0]));
             if (motor == null) return "no player " + parts[0];
@@ -84,9 +86,36 @@ namespace LastDawn.EditorTools
             }
         }
 
+        /// <summary>Teletransporta a los dos jugadores juntos (Alex en x, Eva en x+1.5). Arg: "96.5" o "96.5,2".</summary>
+        public static string TeleportBoth(string arg)
+        {
+            if (!Application.isPlaying) return "NOT PLAYING";
+            var parts = arg.Split(',');
+            var x = float.Parse(parts[0], CultureInfo.InvariantCulture);
+            var y = parts.Length > 1 ? float.Parse(parts[1], CultureInfo.InvariantCulture) : 0.05f;
+            foreach (var m in Object.FindObjectsByType<PlayerMotor>(FindObjectsSortMode.None))
+            {
+                var pos = new Vector2(m.name.StartsWith("Alex") ? x : x + 1.5f, y);
+                m.SetHorizontalLimits(float.NegativeInfinity, float.PositiveInfinity);
+                m.Body.position = pos;
+                m.transform.position = pos;
+            }
+            return State();
+        }
+
+        /// <summary>Lista los enemigos activos con su estado.</summary>
+        public static string Enemies()
+        {
+            var sb = new StringBuilder();
+            foreach (var e in Object.FindObjectsByType<LastDawn.Enemies.EnemyBrain>(FindObjectsSortMode.None).OrderBy(e => e.transform.position.x))
+                sb.AppendLine($"{e.name} x={e.transform.position.x:F2} state={e.State} hp={e.Health.Current:F0}");
+            return sb.Length == 0 ? "sin enemigos activos" : sb.ToString();
+        }
+
         /// <summary>Teletransporta a un jugador (solo para pruebas). Arg: "Alex,12.5,0".</summary>
         public static string Teleport(string arg)
         {
+            if (!Application.isPlaying) return "NOT PLAYING";
             var parts = arg.Split(',');
             var motor = Object.FindObjectsByType<PlayerMotor>(FindObjectsSortMode.None).FirstOrDefault(m => m.name.StartsWith(parts[0]));
             if (motor == null) return "no player " + parts[0];

@@ -23,3 +23,11 @@ Formato: duda · elección · motivo. Siempre la opción más simple y reversibl
 | 17 | 2026-11-07 | Qué pasa tras morir antes de existir la pantalla de reintento | `LevelFlow` espera 1,5 s y recarga la escena; en la fase 7 la pantalla de reintento toma el control | Reinicio completo sin checkpoints (§5). |
 | 18 | 2026-11-07 | Caer fuera del mapa | Zona letal de seguridad bajo todo el nivel (y = −8), igual que un abismo | Evita estados imposibles. |
 | 19 | 2026-11-07 | Origen del disparo | 0,75 u delante y 1,05 u sobre los pies | Altura de la mano en el lienzo de 64 px. |
+| 20 | 2026-11-07 | Detección, alcance y tiempos de ataque de los enemigos (no definidos) | Detección 9 u; rata: alcance 1 u, anticipación 0,2 s, mordida sin desplazamiento; cucaracha: alcance 1,3 u, anticipación 0,35 s, embestida corta de 5 u/s durante 0,15 s | Valores de partida en `RatConfig` y `RoachConfig`. |
+| 21 | 2026-11-07 | Cadencia «cada 1 s / 1,5 s» | Tiempo entre el inicio de dos ataques consecutivos al mismo objetivo | Lectura más directa del valor. |
+| 22 | 2026-11-07 | ¿Daño por contacto? | No: los enemigos solo hacen daño con su ataque (mordida o embestida) | Los documentos solo describen mordidas y embestidas. |
+| 23 | 2026-11-07 | Cómo «aparecen» los enemigos | Cada encuentro tiene un disparador; sus enemigos están desactivados hasta que un protagonista lo cruza | Progresivo y garantiza que no haya nada en la entrada. |
+| 24 | 2026-11-07 | Longitud del tramo de entrada sin criaturas en la sección 3 | 14 u desde la mampara; encuentros con disparador en +16, +38 y +56 u | «Las primeras ratas aparecen después de ese tramo». |
+| 25 | 2026-11-07 | Cantidad de enemigos por encuentro | 3 ratas; 2 cucarachas; 2 ratas + 1 cucaracha | «Unas pocas», sin saturar; se ajusta con pruebas. |
+| 26 | 2026-11-07 | ¿Los enemigos chocan entre sí? | No (pueden solaparse) | Evita atascos; lo más simple. |
+| 27 | 2026-11-07 | ¿Los encuentros bloquean el avance? | No | Los documentos no lo piden; no se inventa mecánica. |
