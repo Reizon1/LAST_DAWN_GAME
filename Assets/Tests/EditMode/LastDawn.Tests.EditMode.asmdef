@@ -6,7 +6,9 @@
         "LastDawn.Editor",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner",
-        "Unity.InputSystem"
+        "Unity.InputSystem",
+        "Unity.Cinemachine",
+        "Unity.Timeline"
     ],
     "includePlatforms": [
         "Editor"

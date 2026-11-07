@@ -63,7 +63,7 @@ namespace LastDawn.EditorTools.Builders
         static void FarBackground(Transform parent, float x0, float x1, Color color)
         {
             var g = Blockout.Group(parent, "FondoLejano");
-            g.gameObject.AddComponent<ParallaxLayer>().Configure(0.5f);
+            g.gameObject.AddComponent<ParallaxLayer>().Configure(0.5f, new Vector2((x0 + x1) / 2f, 3.625f));
             for (var x = x0; x < x1; x += 6f)
                 Blockout.Visual(g, "Silueta", x, 1f, 3f, 5f, color, "BackgroundNear", 1);
         }
