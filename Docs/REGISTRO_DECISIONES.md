@@ -38,3 +38,9 @@ Formato: duda · elección · motivo. Siempre la opción más simple y reversibl
 | 32 | 2026-11-07 | Textos de tutorial en pantalla | No se añaden carteles de controles en el nivel; los controles están en el menú (fase 7) y la terminal enseña «interactuar» | La interfaz mínima de §13 no incluye ayudas en pantalla. |
 | 33 | 2026-11-07 | Texto en pantalla | UGUI con la fuente heredada integrada (LegacyRuntime) | No requiere importar recursos de TextMeshPro; se cambia fácilmente. |
 | 34 | 2026-11-07 | Capa de fondo lejano | Siluetas con parallax (factor 0,5) dibujadas sobre la pared de fondo | La pared opaca ocultaría una capa situada detrás. |
+| 35 | 2026-11-07 | ¿Dónde se muestra la barra compartida? | Barra en el mundo, sobre el punto medio entre panel y palanca; visible cuando un jugador válido está cerca o hay progreso | Ambos la ven mientras miran su mecanismo. |
+| 36 | 2026-11-07 | Duración de la apertura de las compuertas | 3 s, deslizándose hacia arriba (`CoopInteractionConfig.doorOpenDuration`) | «Lenta y mecánica»; valor de partida. |
+| 37 | 2026-11-07 | Cuándo se activa el encuadre fijo | Cuando los dos protagonistas están dentro de la zona del puzle o de la cabina; si uno sale, vuelve la cámara que sigue a ambos | Así nunca queda nadie fuera de cuadro. |
+| 38 | 2026-11-07 | Ascensor: espera, velocidad y puertas | Arranca 0,75 s después de que estén los dos dentro, cierra la puerta de entrada, sube 14 u a 2 u/s (7 s), sacudida final y abre la salida tras 0,6 s | «Subida breve»; valores en `ElevatorConfig`. |
+| 39 | 2026-11-07 | Puzle de la sección 6 hasta la fase 8 | Al completarse abre la puerta blindada; en la fase 8 se sustituye por la cinemática | Permite probar el recorrido completo antes de las cinemáticas. |
+| 40 | 2026-11-07 | Protección del puente | El puente rechaza compilar, construir o lanzar tests si el usuario está en Play Mode | Evita interrumpir las pruebas del usuario. |

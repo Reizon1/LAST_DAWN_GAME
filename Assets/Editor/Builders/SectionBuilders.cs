@@ -195,7 +195,7 @@ namespace LastDawn.EditorTools.Builders
             Blockout.Visual(props, "SenalizacionMilitar", x + 3f, 4f, 1.5f, 1f, new Color32(150, 130, 40, 255), "Props", 0);
             var panel = MakeInteractable(props, "PanelElectrico_S4", x + S4PanelX, 1f, 1.5f, Panel, InteractorFilter.AlexOnly);
             var lever = MakeInteractable(props, "PalancaMecanica_S4", x + S4LeverX, 0.5f, 1.25f, Lever, InteractorFilter.EvaOnly);
-            var gate = Blockout.Solid(structure, "CompuertaBlindada_S4", x + S4GateX, 0f, S4GateWidth, s.Height, DoorColor, -1, "Props", 4);
+            var gate = Blockout.Solid(structure, "CompuertaBlindada_S4", x + S4GateX, 0f, S4GateWidth, s.Height, DoorColor, -1, "BackgroundNear", 3);
             var lights = Blockout.Group(root, "Lights");
             PointLight(lights, "LuzAdvertencia_Compuerta", x + S4GateX + 0.75f, 7f, EmergencyRed, 1.2f, 5f, true);
             PointLight(lights, "LuzPanel", x + S4PanelX + 0.5f, 2f, new Color(0.4f, 0.7f, 1f), 0.7f, 2.5f);
@@ -251,7 +251,7 @@ namespace LastDawn.EditorTools.Builders
             var lever = MakeInteractable(props, "PalancaApertura_S6", x + S6LeverX, 0.5f, 1.25f, Lever, InteractorFilter.EvaOnly);
             panel.transform.position += Vector3.up * S6UpperFloorY;
             lever.transform.position += Vector3.up * S6UpperFloorY;
-            var door = Blockout.Solid(upper, "PuertaBlindada_Superficie", x + S6DoorX, S6UpperFloorY, S6DoorWidth, S6UpperHeight, DoorColor, -1, "Props", 4);
+            var door = Blockout.Solid(upper, "PuertaBlindada_Superficie", x + S6DoorX, S6UpperFloorY, S6DoorWidth, S6UpperHeight, DoorColor, -1, "BackgroundNear", 3);
 
             var cabinStart = new GameObject("CabinStart").transform;
             cabinStart.SetParent(root, false);

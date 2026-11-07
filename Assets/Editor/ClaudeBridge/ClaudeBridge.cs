@@ -14,7 +14,7 @@ namespace LastDawn.EditorTools.Bridge
     /// <summary>
     /// Puente de archivos para controlar el editor abierto desde fuera (Claude Code).
     /// Escribe una línea en ClaudeBridge/cmd.txt: "&lt;id&gt; &lt;comando&gt; [args]".
-    /// Comandos: ping, compile, tests &lt;EditMode|PlayMode&gt; [filtro], play &lt;segundos&gt;, stop,
+    /// Comandos: ping, reset, compile, tests &lt;EditMode|PlayMode&gt; [filtro], play &lt;segundos&gt;, stop,
     /// exec &lt;Tipo.Completo.Metodo&gt; [arg]. Resultado en ClaudeBridge/result_&lt;id&gt;.txt.
     /// Toda la consola se copia en ClaudeBridge/console.log.
     /// </summary>
@@ -43,6 +43,9 @@ namespace LastDawn.EditorTools.Bridge
             var api = ScriptableObject.CreateInstance<TestRunnerApi>();
             api.RegisterCallbacks(new TestCallbacks());
             PlayerSettings.runInBackground = true;
+            // Tras recargar el editor, una ejecución de tests antigua sin marca de tiempo se considera colgada.
+            var stale = SessionState.GetString(KPending, "");
+            if (stale.StartsWith("tests") && stale.Split('|').Length < 3) SessionState.SetString(KPending, "");
         }
 
         static void OnLog(string message, string stack, LogType type)
@@ -97,6 +100,19 @@ namespace LastDawn.EditorTools.Bridge
             var a2 = parts.Length > 3 ? parts[3] : null;
 
             var pending = SessionState.GetString(KPending, "");
+            if (cmd == "reset")
+            {
+                SessionState.SetString(KPending, "");
+                Write(id, "RESET (pending era: " + pending + ")");
+                return;
+            }
+            // Si el usuario está jugando (Play Mode no iniciado por el puente), no se interrumpe.
+            if (EditorApplication.isPlayingOrWillChangePlaymode && pending.Length == 0 &&
+                (cmd == "compile" || cmd == "tests" || cmd == "play" || cmd == "stop" || (cmd == "exec" && a1 != null && a1.Contains("Builder"))))
+            {
+                Write(id, "USER_PLAYING: el editor está en Play Mode; espera a que el usuario salga");
+                return;
+            }
             var busyBlocking = pending.StartsWith("compile") || pending.StartsWith("tests");
             if (busyBlocking && cmd != "ping")
             {
@@ -119,7 +135,12 @@ namespace LastDawn.EditorTools.Bridge
                         AssetDatabase.Refresh();
                         break;
                     case "tests":
-                        SessionState.SetString(KPending, $"tests|{id}");
+                        if (EditorUtility.scriptCompilationFailed)
+                        {
+                            Write(id, "TESTS NOT RUN: hay errores de compilación");
+                            break;
+                        }
+                        SessionState.SetString(KPending, $"tests|{id}|{now.ToString(System.Globalization.CultureInfo.InvariantCulture)}");
                         var mode = a1 == "PlayMode" ? TestMode.PlayMode : TestMode.EditMode;
                         var filter = new Filter { testMode = mode };
                         if (!string.IsNullOrEmpty(a2)) filter.testNames = null;
@@ -168,6 +189,14 @@ namespace LastDawn.EditorTools.Bridge
                     res += $"\nwarnings={SessionState.GetInt(KWarnCount, 0)}\n--- console ---\n" + LogSince();
                     SessionState.SetString(KPending, "");
                     Write(p[1], res);
+                    break;
+                case "tests":
+                    // Ejecución colgada (p. ej. el runner no arrancó): se libera a los 15 min.
+                    if (p.Length > 2 && now - double.Parse(p[2], inv) > 900 && !EditorApplication.isPlaying)
+                    {
+                        SessionState.SetString(KPending, "");
+                        Write(p[1], "TESTS TIMEOUT: la ejecución no terminó");
+                    }
                     break;
                 case "play":
                     var until = double.Parse(SessionState.GetString(KPlayUntil, "0"), inv);

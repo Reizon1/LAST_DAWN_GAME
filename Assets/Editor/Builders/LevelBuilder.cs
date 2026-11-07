@@ -71,6 +71,7 @@ namespace LastDawn.EditorTools.Builders
 
             var bounds = BuildBounds(level);
             BuildCamera(systems, cameraConfig, alex.transform, eva.transform, bounds);
+            BuildCoop(level, systems, refs);
 
             EditorSceneManager.SaveScene(scene, ScenePath);
             RegisterInBuildSettings();
@@ -144,7 +145,8 @@ namespace LastDawn.EditorTools.Builders
             camGo.transform.position = new Vector3(9f, 4f, -10f);
             camGo.AddComponent<UniversalAdditionalCameraData>();
             camGo.AddComponent<AudioListener>();
-            camGo.AddComponent<CinemachineBrain>();
+            var brain = camGo.AddComponent<CinemachineBrain>();
+            brain.DefaultBlend = new CinemachineBlendDefinition(CinemachineBlendDefinition.Styles.EaseInOut, 0.75f);
             var ppc = camGo.AddComponent<PixelPerfectCamera>();
             ppc.assetsPPU = 32;
             ppc.refResolutionX = 640;
@@ -173,7 +175,29 @@ namespace LastDawn.EditorTools.Builders
             var confiner = vcamGo.AddComponent<CinemachineConfiner2D>();
             confiner.BoundingShape2D = bounds;
             vcamGo.AddComponent<CinemachinePixelPerfect>();
+            vcamGo.AddComponent<CinemachineImpulseListener>();
             vcamGo.transform.position = new Vector3(target.transform.position.x, target.transform.position.y, -10f);
+        }
+
+        static void BuildCoop(Transform level, Transform systems, SectionRefs refs)
+        {
+            var s4 = LevelLayout.Sectors[3];
+            var s6 = LevelLayout.Sectors[5];
+            var s4Root = level.Find(s4.ObjectName);
+            var s6Root = level.Find(s6.ObjectName);
+
+            CoopBuilder.Puzzle(s4Root, "PuzleCooperativo_S4", refs.S4Panel, refs.S4Lever, refs.S4Gate, true);
+            var s4Cam = CoopBuilder.FixedCamera(systems, "CM_Puzle_S4", new Vector3(s4.XStart + 11.5f, 3.625f, 0f));
+            CoopBuilder.Zone(s4Root, "ZonaCamara_S4", new Rect(s4.XStart + 1f, -1f, SectionBuilders.S4GateX + SectionBuilders.S4GateWidth - 1f, 9f), s4Cam);
+
+            CoopBuilder.Puzzle(s6Root, "PuzleCooperativo_S6", refs.S6Panel, refs.S6Lever, refs.S6Door, true);
+            var upperLeft = s6.XStart + SectionBuilders.S6ShaftX + SectionBuilders.S6ShaftWidth;
+            var upperRight = s6.XStart + SectionBuilders.S6DoorX + SectionBuilders.S6DoorWidth;
+            var s6Cam = CoopBuilder.FixedCamera(systems, "CM_Puzle_S6",
+                new Vector3((upperLeft + upperRight) / 2f, SectionBuilders.S6UpperFloorY - 1.5f + OrthoSize, 0f));
+            CoopBuilder.Zone(s6Root, "ZonaCamara_S6", new Rect(upperLeft, SectionBuilders.S6UpperFloorY - 1f, upperRight - upperLeft, 9f), s6Cam);
+
+            CoopBuilder.Elevator(s6Root, refs.S6CabinStart, SectionBuilders.S6ShaftWidth, SectionBuilders.S6UpperFloorY, systems);
         }
 
         static void RegisterInBuildSettings()

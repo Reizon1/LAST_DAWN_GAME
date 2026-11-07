@@ -108,6 +108,59 @@ namespace LastDawn.Tests.PlayMode
             Assert.IsFalse(Alex.GetComponent<Health>().IsDead || Eva.GetComponent<Health>().IsDead);
         }
 
+        static IEnumerator HoldCoop(ScriptedPlayerInput a, ScriptedPlayerInput b, float seconds)
+        {
+            a.interactHeld = b.interactHeld = true;
+            yield return new WaitForSeconds(seconds);
+            a.interactHeld = b.interactHeld = false;
+        }
+
+        [UnityTest]
+        public IEnumerator Section4_CoopPuzzle_OpensGate_AndFixedCameraFrames()
+        {
+            yield return LoadLevel();
+            var panel = GameObject.Find("PanelElectrico_S4").transform.position.x;
+            var lever = GameObject.Find("PalancaMecanica_S4").transform.position.x;
+            var gate = GameObject.Find("CompuertaBlindada_S4").GetComponent<LastDawn.Environment.SlidingDoor>();
+            var zone = GameObject.Find("ZonaCamara_S4").GetComponent<LastDawn.CameraSystem.CameraZone>();
+            Place(Alex, panel);
+            Place(Eva, lever);
+            yield return new WaitForSeconds(0.3f);
+            Assert.IsTrue(zone.IsActive, "encuadre fijo con los dos en el puzle");
+            yield return HoldCoop(AlexIn, EvaIn, 1.5f);
+            Assert.IsFalse(gate.IsOpen || gate.IsOpening, "soltar antes de 3 s no abre");
+            yield return HoldCoop(AlexIn, EvaIn, 3.3f);
+            for (var t = 0f; t < 5f && !gate.IsOpen; t += Time.deltaTime) yield return null;
+            Assert.IsTrue(gate.IsOpen);
+            yield return WalkBothTo(gate.transform.position.x + 3f, 10f);
+            Assert.Greater(Alex.transform.position.x, gate.transform.position.x, "se puede cruzar la compuerta");
+        }
+
+        [UnityTest]
+        public IEnumerator Section6_ElevatorCarriesBoth_ThenCoopOpensBlastDoor()
+        {
+            yield return LoadLevel();
+            var cabin = Object.FindFirstObjectByType<LastDawn.Environment.ElevatorCabin>();
+            var cx = cabin.transform.position.x;
+            Place(Alex, cx + 1.5f, 0.1f);
+            Place(Eva, cx + 3.5f, 0.1f);
+            for (var t = 0f; t < 15f && cabin.State != LastDawn.Environment.ElevatorState.Arrived; t += Time.deltaTime) yield return null;
+            Assert.AreEqual(LastDawn.Environment.ElevatorState.Arrived, cabin.State);
+            Assert.Greater(Alex.transform.position.y, 13.5f);
+            Assert.Greater(Eva.transform.position.y, 13.5f);
+
+            var panel = GameObject.Find("PanelElectrico_S6").transform.position.x;
+            var lever = GameObject.Find("PalancaApertura_S6").transform.position.x;
+            yield return WalkBothTo(panel, 8f);
+            Place(Alex, panel, 14.05f);
+            Place(Eva, lever, 14.05f);
+            yield return new WaitForSeconds(0.3f);
+            var door = GameObject.Find("PuertaBlindada_Superficie").GetComponent<LastDawn.Environment.SlidingDoor>();
+            yield return HoldCoop(AlexIn, EvaIn, 3.3f);
+            for (var t = 0f; t < 5f && !(door.IsOpen || door.IsOpening); t += Time.deltaTime) yield return null;
+            Assert.IsTrue(door.IsOpen || door.IsOpening, "la puerta blindada se abre");
+        }
+
         [UnityTest]
         public IEnumerator Section3_FirstEncounter_CanBeClearedByBothPlayers()
         {

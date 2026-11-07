@@ -1,0 +1,16 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d4f82e7fb6b08004d84d2e1b16776a4f, type: 3}
+  m_Name: CoopInteractionConfig
+  m_EditorClassIdentifier: LastDawn.Runtime::LastDawn.Config.CoopInteractionConfig
+  holdDuration: 3
+  doorOpenDuration: 3
