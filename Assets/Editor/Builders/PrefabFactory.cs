@@ -1,0 +1,64 @@
+using LastDawn.Config;
+using LastDawn.Core;
+using LastDawn.Input;
+using LastDawn.Player;
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+namespace LastDawn.EditorTools.Builders
+{
+    /// <summary>Crea los prefabs con marcadores visuales. Toda la lógica vive en componentes; el arte se cambia en el hijo «Visual».</summary>
+    public static class PrefabFactory
+    {
+        public const string PlayersFolder = "Assets/Prefabs/Players";
+        public const string InputAsset = "Assets/Input/LastDawnControls.inputactions";
+
+        public static GameObject BuildPlayer(PlayerId id)
+        {
+            ProjectSetup.EnsureFolder(PlayersFolder);
+            var path = $"{PlayersFolder}/{id}.prefab";
+
+            var root = new GameObject(id.ToString()) { layer = Layer.Player, tag = "Player" };
+            var body = root.AddComponent<Rigidbody2D>();
+            body.bodyType = RigidbodyType2D.Dynamic;
+            body.freezeRotation = true;
+            body.sharedMaterial = Frictionless();
+
+            var col = root.AddComponent<CapsuleCollider2D>();
+            col.direction = CapsuleDirection2D.Vertical;
+            col.size = new Vector2(0.7f, 1.7f);
+            col.offset = new Vector2(0f, 0.85f);
+
+            var visual = new GameObject("Visual");
+            visual.transform.SetParent(root.transform, false);
+            var sr = visual.AddComponent<SpriteRenderer>();
+            sr.sprite = PlaceholderArt.Load(id == PlayerId.Alex ? PlaceholderArt.Alex : PlaceholderArt.Eva);
+            sr.sortingLayerName = "Characters";
+            sr.sortingOrder = id == PlayerId.Alex ? 1 : 0;
+
+            var input = root.AddComponent<KeyboardPlayerInput>();
+            input.Configure(AssetDatabase.LoadAssetAtPath<InputActionAsset>(InputAsset), id);
+
+            var motor = root.AddComponent<PlayerMotor>();
+            motor.Configure(ProjectSetup.EnsureAsset<PlayerMovementConfig>("PlayerMovementConfig"));
+
+            root.AddComponent<PlayerFacingVisual>().Configure(motor, sr);
+
+            var prefab = PrefabUtility.SaveAsPrefabAsset(root, path);
+            Object.DestroyImmediate(root);
+            return prefab;
+        }
+
+        public static PhysicsMaterial2D Frictionless()
+        {
+            const string path = "Assets/ScriptableObjects/Physics/Frictionless.physicsMaterial2D";
+            var mat = AssetDatabase.LoadAssetAtPath<PhysicsMaterial2D>(path);
+            if (mat != null) return mat;
+            ProjectSetup.EnsureFolder("Assets/ScriptableObjects/Physics");
+            mat = new PhysicsMaterial2D("Frictionless") { friction = 0f, bounciness = 0f };
+            AssetDatabase.CreateAsset(mat, path);
+            return mat;
+        }
+    }
+}

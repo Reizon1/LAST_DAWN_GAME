@@ -42,3 +42,6 @@ crashlytics-buildid.txt
 /[Aa]ssets/[Ss]treamingAssets/aa.meta
 /[Aa]ssets/[Ss]treamingAssets/aa/*
 TestResults*.xml
+
+# Puente local con el editor
+/ClaudeBridge/

@@ -2,7 +2,7 @@
 %TAG !u! tag:unity3d.com,2011:
 --- !u!78 &1
 TagManager:
-  serializedVersion: 2
+  serializedVersion: 3
   tags: []
   layers:
   - Default
@@ -11,14 +11,14 @@ TagManager:
   - 
   - Water
   - UI
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
+  - Player
+  - Enemy
+  - Ground
+  - Hazard
+  - PlayerAttack
+  - Interactable
+  - Projectile
+  - Trigger
   - 
   - 
   - 
@@ -38,6 +38,26 @@ TagManager:
   - 
   - 
   m_SortingLayers:
+  - name: BackgroundFar
+    uniqueID: 928216374
+    locked: 0
+  - name: BackgroundNear
+    uniqueID: 190417783
+    locked: 0
   - name: Default
     uniqueID: 0
     locked: 0
+  - name: Props
+    uniqueID: 1504818033
+    locked: 0
+  - name: Characters
+    uniqueID: 2087645945
+    locked: 0
+  - name: Effects
+    uniqueID: 1496308997
+    locked: 0
+  - name: Foreground
+    uniqueID: 1500198624
+    locked: 0
+  m_RenderingLayers:
+  - Default

@@ -27,7 +27,14 @@ Juego 2D de acción/plataformas, cooperativo local (2 jugadores, mismo teclado).
 `Assets/Scripts`, `Assets/ScriptableObjects`, `Assets/Prefabs`, `Assets/Scenes`, `Assets/Tests` (EditMode/PlayMode), `Assets/Art` (estructura de `Personajes_Animaciones.md` §9).
 
 ## Cómo probar
-- Tests (batch, con el editor cerrado):
+- **Con el editor abierto (lo normal):** puente `ClaudeBridge` (`Assets/Editor/ClaudeBridge`). Desde bash:
+  - `Tools/bridge.sh compile` → refresca assets, compila y devuelve errores.
+  - `Tools/bridge.sh tests EditMode` / `Tools/bridge.sh tests PlayMode`.
+  - `Tools/bridge.sh play 10` → Play Mode 10 s y devuelve la consola de ese tramo.
+  - `Tools/bridge.sh exec Tipo.Completo.Metodo [arg]` → método estático (p. ej. `LastDawn.EditorTools.Builders.LevelBuilder.Build`, `LastDawn.EditorTools.Probe.State`, `LastDawn.EditorTools.Probe.Drive "Alex,1"`).
+  - Consola completa: `ClaudeBridge/console.log`. Si el puente no responde, el usuario debe dar foco a Unity una vez.
+- La escena se regenera con `Last Dawn/Construir nivel 1` (`LevelBuilder.Build`): no editar a mano la escena ni los prefabs generados.
+- Tests en batch (solo con el editor cerrado):
   `"C:\Program Files\Unity\Hub\Editor\6000.3.26f1\Editor\Unity.exe" -batchmode -projectPath . -runTests -testPlatform EditMode -testResults Logs/editmode.xml -logFile Logs/test-editmode.log`
   (igual con `-testPlatform PlayMode`).
 - Compilación: `-batchmode -quit -projectPath . -logFile Logs/compile.log` y revisar `error CS` en el log.

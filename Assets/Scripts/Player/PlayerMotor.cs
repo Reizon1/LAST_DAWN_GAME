@@ -1,0 +1,134 @@
+using LastDawn.Config;
+using LastDawn.Input;
+using UnityEngine;
+
+namespace LastDawn.Player
+{
+    /// <summary>Movimiento lateral, salto y gravedad de un protagonista sobre Rigidbody2D.</summary>
+    [RequireComponent(typeof(Rigidbody2D))]
+    public class PlayerMotor : MonoBehaviour
+    {
+        [SerializeField] PlayerMovementConfig config;
+
+        Rigidbody2D _body;
+        IPlayerInputSource _input;
+        float _holdTime;
+        float _minX = float.NegativeInfinity, _maxX = float.PositiveInfinity;
+        int _lockCount;
+
+        public PlayerMovementConfig Config => config;
+        public bool IsGrounded { get; private set; }
+        /// <summary>1 = derecha, -1 = izquierda.</summary>
+        public int Facing { get; private set; } = 1;
+        public float HorizontalSpeed => _body != null ? Mathf.Abs(_body.linearVelocity.x) : 0f;
+        public Vector2 Velocity => _body != null ? _body.linearVelocity : Vector2.zero;
+        public bool IsRunning => IsGrounded && config != null && HorizontalSpeed >= config.runSpeed * 0.95f;
+        public bool MovementLocked => _lockCount > 0;
+        public Rigidbody2D Body => _body;
+
+        public void Configure(PlayerMovementConfig movementConfig) => config = movementConfig;
+
+        void Awake()
+        {
+            _body = GetComponent<Rigidbody2D>();
+            _body.freezeRotation = true;
+            _body.interpolation = RigidbodyInterpolation2D.Interpolate;
+            _body.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
+            _input = GetComponent<IPlayerInputSource>();
+        }
+
+        void Start()
+        {
+            if (_input == null) _input = GetComponent<IPlayerInputSource>();
+        }
+
+        /// <summary>Sustituye la fuente de entrada (tests, cinemáticas).</summary>
+        public void SetInputSource(IPlayerInputSource source) => _input = source;
+
+        /// <summary>Límites horizontales impuestos por la cámara cooperativa.</summary>
+        public void SetHorizontalLimits(float minX, float maxX)
+        {
+            _minX = minX;
+            _maxX = maxX;
+        }
+
+        public void SetHorizontalLimits((float min, float max) limits) => SetHorizontalLimits(limits.min, limits.max);
+
+        /// <summary>Bloquea o libera el control. Admite bloqueos anidados (ataque, cinemática, muerte).</summary>
+        public void SetMovementLocked(bool value) => _lockCount = Mathf.Max(0, _lockCount + (value ? 1 : -1));
+
+        /// <summary>Libera todos los bloqueos.</summary>
+        public void ClearLocks() => _lockCount = 0;
+
+        /// <summary>Aplica una velocidad externa, por ejemplo el retroceso al recibir daño.</summary>
+        public void ApplyKnockback(Vector2 velocity) => _body.linearVelocity = velocity;
+
+        void FixedUpdate()
+        {
+            if (config == null) return;
+            _body.gravityScale = config.gravityScale;
+            IsGrounded = CheckGround();
+
+            var move = MovementLocked || _input == null ? 0f : _input.Move;
+            var jump = _input != null && _input.ConsumeJump() && !MovementLocked;
+
+            var v = _body.linearVelocity;
+            v.x = ComputeHorizontal(v.x, move, Time.fixedDeltaTime);
+
+            if (jump && IsGrounded)
+            {
+                v.y = config.JumpVelocity(Mathf.Abs(Physics2D.gravity.y));
+                IsGrounded = false;
+            }
+            v.y = Mathf.Max(v.y, -config.maxFallSpeed);
+
+            // Límite de separación cooperativa: no avanzar más allá del borde permitido.
+            var x = _body.position.x;
+            var dt = Time.fixedDeltaTime;
+            if (x < _minX || x > _maxX)
+            {
+                x = Mathf.Clamp(x, _minX, _maxX);
+                _body.position = new Vector2(x, _body.position.y);
+            }
+            // Ajusta la velocidad para que el siguiente paso no cruce el límite.
+            if (v.x > 0f && x + v.x * dt > _maxX) v.x = Mathf.Max(0f, (_maxX - x) / dt);
+            if (v.x < 0f && x + v.x * dt < _minX) v.x = Mathf.Min(0f, (_minX - x) / dt);
+
+            _body.linearVelocity = v;
+        }
+
+        float ComputeHorizontal(float current, float move, float dt)
+        {
+            if (Mathf.Abs(move) > 0.01f)
+            {
+                var dir = move > 0f ? 1 : -1;
+                if (dir != Facing) _holdTime = 0f;
+                Facing = dir;
+                _holdTime += dt;
+                var top = _holdTime >= config.timeToRun ? config.runSpeed : config.walkSpeed;
+                var target = top * dir * Mathf.Abs(move);
+                var accel = config.acceleration * (IsGrounded ? 1f : config.airControl);
+                return Mathf.MoveTowards(current, target, accel * dt);
+            }
+
+            _holdTime = 0f;
+            var decel = config.deceleration * (IsGrounded ? 1f : config.airControl);
+            return Mathf.MoveTowards(current, 0f, decel * dt);
+        }
+
+        bool CheckGround()
+        {
+            if (_body.linearVelocity.y > 0.05f) return false;
+            var origin = (Vector2)transform.position + Vector2.down * (config.groundCheckSize.y * 0.5f);
+            return Physics2D.OverlapBox(origin, config.groundCheckSize, 0f, config.groundMask) != null;
+        }
+
+        void OnDrawGizmosSelected()
+        {
+            if (config == null) return;
+            Gizmos.color = IsGrounded ? Color.green : Color.red;
+            var origin = transform.position + Vector3.down * (config.groundCheckSize.y * 0.5f);
+            Gizmos.DrawWireCube(origin, config.groundCheckSize);
+        }
+    }
+}
