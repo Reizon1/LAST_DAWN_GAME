@@ -32,14 +32,14 @@ namespace LastDawn.EditorTools.Builders
 
         static InputActionAsset Actions() => AssetDatabase.LoadAssetAtPath<InputActionAsset>(PrefabFactory.InputAsset);
 
-        static MenuList Options(Transform parent, string[] labels, float top, out List<Text> texts)
+        static MenuList Options(Transform parent, string[] labels, float top, out List<Text> texts, float row = 22f, int fontSize = 14)
         {
             texts = new List<Text>();
             for (var i = 0; i < labels.Length; i++)
             {
                 var rt = UIBuilder.Rect(parent, "Opcion_" + labels[i], new Vector2(0f, 1f), new Vector2(1f, 1f),
-                    new Vector2(0, top - 22 * (i + 1)), new Vector2(0, top - 22 * i));
-                var t = UIBuilder.Label(rt, "Texto", labels[i], 14, TextAnchor.MiddleCenter, Color.white);
+                    new Vector2(0, top - row * (i + 1)), new Vector2(0, top - row * i));
+                var t = UIBuilder.Label(rt, "Texto", labels[i], fontSize, TextAnchor.MiddleCenter, Color.white);
                 texts.Add(t);
             }
             var list = parent.gameObject.AddComponent<MenuList>();
@@ -60,20 +60,48 @@ namespace LastDawn.EditorTools.Builders
             root.gameObject.AddComponent<HealthBarUI>().Configure(health, fill.rectTransform, right);
         }
 
+        /// <summary>Panel de opciones (volúmenes y teclas) con su submenú de reasignación.</summary>
+        public static OptionsMenu OptionsPanel(Transform canvas)
+        {
+            var panel = UIBuilder.Panel(canvas, "Opciones", Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero, new Color(0f, 0f, 0f, 0.75f));
+            var box = UIBuilder.Panel(panel.transform, "Caja", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-150, -90), new Vector2(150, 100), PanelColor);
+            UIBuilder.Label(UIBuilder.Rect(box.transform, "Titulo", new Vector2(0, 1), Vector2.one, new Vector2(0, -30), Vector2.zero), "Texto", "OPCIONES", 18, TextAnchor.MiddleCenter, Title);
+            var list = Options(box.transform, new[] { "Volumen general", "Música", "Efectos", "Controles", "Restablecer controles", "Volver" }, -36, out _);
+            UIBuilder.Label(UIBuilder.Rect(box.transform, "Ayuda", Vector2.zero, new Vector2(1, 0), Vector2.zero, new Vector2(0, 18)), "Texto",
+                "← → ajustar · Enter elegir · Esc volver", 9, TextAnchor.MiddleCenter, new Color(0.6f, 0.65f, 0.7f));
+
+            var rpanel = UIBuilder.Panel(canvas, "Reasignacion", Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero, new Color(0f, 0f, 0f, 0.85f));
+            var rbox = UIBuilder.Panel(rpanel.transform, "Caja", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-170, -170), new Vector2(170, 170), PanelColor);
+            UIBuilder.Label(UIBuilder.Rect(rbox.transform, "Titulo", new Vector2(0, 1), Vector2.one, new Vector2(0, -24), Vector2.zero), "Texto", "CONTROLES", 16, TextAnchor.MiddleCenter, Title);
+            var labels = new List<string>();
+            for (var i = 0; i < 12; i++) labels.Add("-");
+            labels.Add("Volver");
+            var rlist = Options(rbox.transform, labels.ToArray(), -26, out _, 20f, 11);
+            var hint = UIBuilder.Label(UIBuilder.Rect(rbox.transform, "Ayuda", Vector2.zero, new Vector2(1, 0), Vector2.zero, new Vector2(0, 20)), "Texto",
+                "", 10, TextAnchor.MiddleCenter, new Color(1f, 0.82f, 0.35f));
+            var rebind = rpanel.gameObject.AddComponent<RebindMenu>();
+            rebind.Configure(Actions(), rpanel.gameObject, rlist, hint);
+
+            var options = panel.gameObject.AddComponent<OptionsMenu>();
+            options.Configure(panel.gameObject, list, rebind);
+            return options;
+        }
+
         public static GameMenus GameMenus(Transform canvas)
         {
             var pause = UIBuilder.Panel(canvas, "Pausa", Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero, new Color(0f, 0f, 0f, 0.6f));
-            var pauseBox = UIBuilder.Panel(pause.transform, "Caja", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-110, -60), new Vector2(110, 70), PanelColor);
+            var pauseBox = UIBuilder.Panel(pause.transform, "Caja", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-110, -75), new Vector2(110, 70), PanelColor);
             UIBuilder.Label(UIBuilder.Rect(pauseBox.transform, "Titulo", new Vector2(0, 1), Vector2.one, new Vector2(0, -32), Vector2.zero), "Texto", "PAUSA", 18, TextAnchor.MiddleCenter, Title);
-            var pauseList = Options(pauseBox.transform, new[] { "Continuar", "Reiniciar nivel", "Menú principal" }, -40, out _);
+            var pauseList = Options(pauseBox.transform, new[] { "Continuar", "Opciones", "Reiniciar nivel", "Menú principal" }, -40, out _);
 
             var retry = UIBuilder.Panel(canvas, "Reintento", Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero, new Color(0.15f, 0f, 0f, 0.7f));
             var retryBox = UIBuilder.Panel(retry.transform, "Caja", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-110, -50), new Vector2(110, 60), PanelColor);
             UIBuilder.Label(UIBuilder.Rect(retryBox.transform, "Titulo", new Vector2(0, 1), Vector2.one, new Vector2(0, -32), Vector2.zero), "Texto", "HABÉIS CAÍDO", 18, TextAnchor.MiddleCenter, Title);
             var retryList = Options(retryBox.transform, new[] { "Reintentar", "Menú principal" }, -40, out _);
 
+            var options = OptionsPanel(canvas);
             var menus = canvas.gameObject.AddComponent<GameMenus>();
-            menus.Configure(Actions(), pause.gameObject, pauseList, retry.gameObject, retryList);
+            menus.Configure(Actions(), pause.gameObject, pauseList, retry.gameObject, retryList, options);
             return menus;
         }
 
@@ -88,18 +116,20 @@ namespace LastDawn.EditorTools.Builders
             cam.backgroundColor = new Color32(10, 10, 14, 255);
             camGo.transform.position = new Vector3(0, 0, -10);
 
+            AudioTools.AudioBuilder.AddManager(null);
             var canvas = UIBuilder.Canvas("UI_MenuPrincipal", 0);
             UIBuilder.Label(UIBuilder.Rect(canvas.transform, "Titulo", new Vector2(0, 0.62f), new Vector2(1, 0.9f), Vector2.zero, Vector2.zero),
                 "Texto", "LAST DAWN", 36, TextAnchor.MiddleCenter, Title);
-            var box = UIBuilder.Rect(canvas.transform, "Opciones", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-100, -60), new Vector2(100, 20));
-            var list = Options(box, new[] { "Jugar", "Controles", "Salir" }, 0, out _);
+            var box = UIBuilder.Rect(canvas.transform, "ListaPrincipal", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-100, -80), new Vector2(100, 20));
+            var list = Options(box, new[] { "Jugar", "Opciones", "Controles", "Salir" }, 0, out _);
 
             var controls = UIBuilder.Panel(canvas.transform, "Controles", Vector2.zero, Vector2.one, new Vector2(40, 30), new Vector2(-40, -30), PanelColor);
             var label = UIBuilder.Label(controls.transform, "Tabla", ControlsText, 12, TextAnchor.MiddleCenter, Color.white);
             label.font = UIBuilder.DefaultFont();
 
             var menu = canvas.gameObject.AddComponent<MainMenu>();
-            menu.Configure(Actions(), list, controls.gameObject);
+            var options = OptionsPanel(canvas.transform);
+            menu.Configure(Actions(), list, controls.gameObject, options);
 
             EditorSceneManager.SaveScene(scene, MainMenuScenePath);
             return "Menú guardado en " + MainMenuScenePath;

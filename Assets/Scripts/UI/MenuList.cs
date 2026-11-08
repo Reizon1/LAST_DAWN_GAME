@@ -18,8 +18,11 @@ namespace LastDawn.UI
         [SerializeField] Color selected = new Color(1f, 0.82f, 0.35f);
 
         readonly List<Action> _callbacks = new List<Action>();
-        InputAction _up, _down, _confirm;
+        InputAction _up, _down, _confirm, _left, _right;
         int _enabledFrame;
+
+        /// <summary>Izquierda/derecha sobre la opción seleccionada (índice, -1 o +1).</summary>
+        public event Action<int, int> Adjusted;
 
         public int Selected { get; private set; }
         public int Count => options.Count;
@@ -46,6 +49,8 @@ namespace LastDawn.UI
                 _up = map.FindAction("Up", true);
                 _down = map.FindAction("Down", true);
                 _confirm = map.FindAction("Confirm", true);
+                _left = map.FindAction("Left", false);
+                _right = map.FindAction("Right", false);
                 map.Enable();
             }
             Select(0);
@@ -59,12 +64,15 @@ namespace LastDawn.UI
             if (_up.WasPressedThisFrame()) Move(-1);
             if (_down.WasPressedThisFrame()) Move(1);
             if (_confirm.WasPressedThisFrame()) Confirm();
+            if (_left != null && _left.WasPressedThisFrame()) Adjust(-1);
+            if (_right != null && _right.WasPressedThisFrame()) Adjust(1);
         }
 
         public void Move(int delta)
         {
             if (options.Count == 0) return;
             Select((Selected + delta + options.Count) % options.Count);
+            LastDawn.Audio.AudioManager.Play("ui_move");
         }
 
         public void Select(int index)
@@ -78,9 +86,26 @@ namespace LastDawn.UI
             }
         }
 
+        public void Adjust(int direction)
+        {
+            if (Adjusted == null) return;
+            LastDawn.Audio.AudioManager.Play("ui_move");
+            Adjusted.Invoke(Selected, direction);
+        }
+
+        /// <summary>Cambia el texto de una opción (por ejemplo, el valor de un volumen).</summary>
+        public void SetLabel(int index, string label)
+        {
+            if (index < 0 || index >= options.Count) return;
+            options[index].text = label;
+            Select(Selected);
+        }
+
         public void Confirm()
         {
-            if (Selected < _callbacks.Count) _callbacks[Selected]?.Invoke();
+            if (Selected >= _callbacks.Count) return;
+            LastDawn.Audio.AudioManager.Play("ui_confirm");
+            _callbacks[Selected]?.Invoke();
         }
     }
 }

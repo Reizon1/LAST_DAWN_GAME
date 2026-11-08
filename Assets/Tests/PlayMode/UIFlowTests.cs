@@ -60,7 +60,7 @@ namespace LastDawn.Tests.PlayMode
             menus.TogglePause();
             Assert.IsTrue(menus.IsPaused);
             Assert.AreEqual(0f, Time.timeScale);
-            Assert.AreEqual(3, menus.PauseMenu.Count, "Continuar, Reiniciar nivel, Menú principal");
+            Assert.AreEqual(4, menus.PauseMenu.Count, "Continuar, Opciones, Reiniciar nivel, Menú principal");
             menus.PauseMenu.Select(0);
             menus.PauseMenu.Confirm();
             Assert.IsFalse(menus.IsPaused);
@@ -75,7 +75,7 @@ namespace LastDawn.Tests.PlayMode
             var id = Alex.GetInstanceID();
             var menus = Object.FindFirstObjectByType<GameMenus>();
             menus.TogglePause();
-            menus.PauseMenu.Select(1);
+            menus.PauseMenu.Select(2);
             menus.PauseMenu.Confirm();
             yield return null;
             yield return null;

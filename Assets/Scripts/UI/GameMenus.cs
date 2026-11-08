@@ -17,6 +17,7 @@ namespace LastDawn.UI
         [SerializeField] MenuList pauseMenu;
         [SerializeField] GameObject retryPanel;
         [SerializeField] MenuList retryMenu;
+        [SerializeField] OptionsMenu options;
 
         InputAction _pause;
         LevelFlow _flow;
@@ -29,8 +30,9 @@ namespace LastDawn.UI
         /// <summary>Bloqueo externo de la pausa (cinemáticas finales, título del capítulo).</summary>
         public bool PauseBlocked { get; set; }
 
-        public void Configure(InputActionAsset asset, GameObject pause, MenuList pauseList, GameObject retry, MenuList retryList)
+        public void Configure(InputActionAsset asset, GameObject pause, MenuList pauseList, GameObject retry, MenuList retryList, OptionsMenu optionsMenu)
         {
+            options = optionsMenu;
             actions = asset;
             pausePanel = pause;
             pauseMenu = pauseList;
@@ -42,7 +44,7 @@ namespace LastDawn.UI
         {
             pausePanel.SetActive(false);
             retryPanel.SetActive(false);
-            pauseMenu.Bind(Resume, RestartLevel, GoToMainMenu);
+            pauseMenu.Bind(Resume, OpenOptions, RestartLevel, GoToMainMenu);
             retryMenu.Bind(RestartLevel, GoToMainMenu);
         }
 
@@ -75,6 +77,7 @@ namespace LastDawn.UI
 
         public void TogglePause()
         {
+            if (options != null && options.HandleBack()) return;
             if (IsRetryShown || (_flow != null && _flow.IsDefeated)) return;
             if (IsPaused) Resume();
             else if (!PauseBlocked) Pause();
@@ -87,6 +90,12 @@ namespace LastDawn.UI
             SetPlayersInput(false);
             pausePanel.SetActive(true);
             pauseMenu.Select(0);
+        }
+
+        public void OpenOptions()
+        {
+            pauseMenu.enabled = false;
+            options.Open(() => pauseMenu.enabled = true);
         }
 
         public void Resume()

@@ -117,7 +117,22 @@ namespace LastDawn.Cinematics
                 case "ChapterTitle": if (chapterTitle != null) chapterTitle.Show(m.Value); break;
                 case "CompleteLevel": if (completion != null) completion.Complete(); break;
                 case "ReturnToMenu": SceneManager.LoadScene(SceneNames.MainMenu); break;
-                case "Sound": Debug.Log("[Sonido] marcador de audio (sin audio definitivo)"); break;
+                default: HandleAudio(m.EventName); break;
+            }
+        }
+
+        /// <summary>Marcadores de audio: «Sfx:nombre», «Music:nombre», «Loop:nombre» y «StopLoop:nombre».</summary>
+        static void HandleAudio(string name)
+        {
+            var i = name.IndexOf(':');
+            if (i < 0) return;
+            var arg = name.Substring(i + 1);
+            switch (name.Substring(0, i))
+            {
+                case "Sfx": LastDawn.Audio.AudioManager.Play(arg); break;
+                case "Music": LastDawn.Audio.AudioManager.PlayMusic(arg); break;
+                case "Loop": LastDawn.Audio.AudioManager.StartLoop(arg, arg); break;
+                case "StopLoop": LastDawn.Audio.AudioManager.StopLoop(arg); break;
             }
         }
 

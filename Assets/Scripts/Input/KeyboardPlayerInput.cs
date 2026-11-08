@@ -34,6 +34,7 @@ namespace LastDawn.Input
         void Bind()
         {
             if (actions == null || _map != null) return;
+            ApplySavedBindings(actions);
             _map = actions.FindActionMap(player.ToString(), true);
             _move = _map.FindAction("Move", true);
             _jump = _map.FindAction("Jump", true);
@@ -44,6 +45,14 @@ namespace LastDawn.Input
             _attack.performed += OnAttack;
             _interact.performed += OnInteract;
             _map.Enable();
+        }
+
+        /// <summary>Carga las teclas reasignadas guardadas en las opciones.</summary>
+        public static void ApplySavedBindings(InputActionAsset asset)
+        {
+            var json = LastDawn.Core.GameSettings.Current.bindingOverrides;
+            asset.RemoveAllBindingOverrides();
+            if (!string.IsNullOrEmpty(json)) asset.LoadBindingOverridesFromJson(json);
         }
 
         void Unbind()

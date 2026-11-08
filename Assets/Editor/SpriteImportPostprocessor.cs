@@ -30,7 +30,8 @@ namespace LastDawn.EditorTools
             var settings = new TextureImporterSettings();
             importer.ReadTextureSettings(settings);
             settings.spriteMeshType = SpriteMeshType.FullRect;
-            var centered = assetPath.ToLowerInvariant().Contains("block") || assetPath.Contains("/UI/");
+            var centered = assetPath.ToLowerInvariant().Contains("block") || assetPath.Contains("/UI/") || assetPath.Contains("/Props/")
+                           || assetPath.Contains("/Tiles/") || assetPath.Contains("/VFX/") || assetPath.Contains("/Backgrounds/");
             settings.spriteAlignment = (int)(centered ? SpriteAlignment.Center : SpriteAlignment.BottomCenter);
             importer.SetTextureSettings(settings);
         }

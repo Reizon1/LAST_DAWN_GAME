@@ -103,11 +103,16 @@ namespace LastDawn.EditorTools.Builders
             Marker(t, 0.01, "Black");
             Marker(t, 0.01, "HidePlayers");
             Marker(t, 0.01, "HideHud");
-            Marker(t, 0.05, "Sound"); // alarmas e interferencias (marcador de audio)
+            Marker(t, 0.05, "Loop:alarm"); // alarmas e interferencias
+            Marker(t, 0.06, "Music:music_bunker");
             Marker(t, 1.0, "FadeFromBlack", 3f);
             Marker(t, 3.0, "TerminalInfo", 4f);
+            Marker(t, 3.0, "Sfx:terminal_text");
             Marker(t, 6.0, "OpenCapsuleAlex");
+            Marker(t, 6.0, "Sfx:capsule_open");
             Marker(t, 8.5, "OpenCapsuleEva");
+            Marker(t, 8.5, "Sfx:capsule_open");
+            Marker(t, 11.0, "StopLoop:alarm");
             Marker(t, 12.0, "ShowHud");
             EditorUtility.SetDirty(t);
             return d;
@@ -136,11 +141,12 @@ namespace LastDawn.EditorTools.Builders
             Shot(d, track, panorama, 9, EndingDuration - 9); // alejamiento lento hacia la panorámica (9–13)
 
             Marker(t, 0.0, "HideHud");
-            Marker(t, 0.1, "Sound"); // maquinaria pesada (marcador de audio)
+            Marker(t, 0.1, "Sfx:rumble");
             Marker(t, 0.5, "OpenFinalDoor");
             Marker(t, 2.0, "ExteriorLight", 4f);
             Marker(t, 3.5, "PlayersAtExit");
             Marker(t, 3.5, "Silhouettes");
+            Marker(t, 6.0, "Music:music_reveal");
             Marker(t, 14.5, "ChapterTitle", 2f);
             Marker(t, 15.0, "CompleteLevel");
             Marker(t, EndingDuration - 0.5, "ReturnToMenu");
@@ -167,7 +173,11 @@ namespace LastDawn.EditorTools.Builders
         public static void BuildCity(Transform parent, float x0, float x1, float groundY)
         {
             var city = Blockout.Group(parent, "CiudadDestruida_Marcador");
-            Blockout.Visual(city, "CieloGrisNublado", x0, groundY - 1f, x1 - x0 + 20f, 16f, new Color32(118, 122, 128, 255), "BackgroundFar", -10);
+            var sky = Blockout.Visual(city, "CieloGrisNublado", x0, groundY - 1f, x1 - x0 + 20f, 16f, new Color32(118, 122, 128, 255), "BackgroundFar", -10);
+            Retile(sky, "bg_sky", x1 - x0 + 20f, 16f);
+            var ruins = Blockout.Visual(city, "SiluetaCiudadDestruida", x0, groundY, x1 - x0 + 20f, 6f, Color.white, "BackgroundFar", -7);
+            Retile(ruins, "bg_city_ruins", x1 - x0 + 20f, 6f);
+            ruins.AddComponent<ParallaxLayer>().Configure(0.6f, new Vector2(x0 + 22f, groundY + 4.6f));
             var far = Blockout.Group(city, "EdificiosLejanos");
             far.gameObject.AddComponent<ParallaxLayer>().Configure(0.4f, new Vector2(x0 + 22f, groundY + 4.6f));
             float[] heights = { 7f, 10f, 5f, 12f, 8f, 6f, 11f, 9f, 4f, 10f };
@@ -192,6 +202,17 @@ namespace LastDawn.EditorTools.Builders
             Blockout.Visual(near, "SenalMilitar", x0 + 8.5f, groundY + 2f, 1.25f, 0.75f, new Color32(150, 130, 40, 255), "Props", 1);
             for (var i = 0; i < 3; i++)
                 Smoke(city, new Vector3(x0 + 15f + i * 14f, groundY + 4f, 0f));
+        }
+
+        static void Retile(GameObject go, string sprite, float w, float h)
+        {
+            var s = AssetDatabase.LoadAssetAtPath<Sprite>($"Assets/Art/Environment/Backgrounds/{sprite}.png");
+            if (s == null) return;
+            var sr = go.GetComponent<SpriteRenderer>();
+            sr.sprite = s;
+            sr.color = Color.white;
+            sr.drawMode = SpriteDrawMode.Tiled;
+            sr.size = new Vector2(w, h);
         }
 
         static void Smoke(Transform parent, Vector3 pos)

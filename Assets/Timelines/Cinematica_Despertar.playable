@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!114 &-8166831025452445096
+--- !u!114 &-8840580292695980486
 MonoBehaviour:
   m_ObjectHideFlags: 1
   m_CorrespondingSourceObject: {fileID: 0}
@@ -15,7 +15,7 @@ MonoBehaviour:
   m_Time: 0.01
   eventName: HideHud
   value: 0
---- !u!114 &-8088454951972611215
+--- !u!114 &-7753825654752550139
 MonoBehaviour:
   m_ObjectHideFlags: 1
   m_CorrespondingSourceObject: {fileID: 0}
@@ -30,7 +30,52 @@ MonoBehaviour:
   m_Time: 12
   eventName: ShowHud
   value: 0
---- !u!114 &-5962834206618546197
+--- !u!114 &-7540089788795749098
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7bf7fcfcae66c664db6899ee335f7bf2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LastDawn.Runtime::LastDawn.Cinematics.CinematicEventMarker
+  m_Time: 0.06
+  eventName: Music:music_bunker
+  value: 0
+--- !u!114 &-6948389174029394243
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7bf7fcfcae66c664db6899ee335f7bf2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LastDawn.Runtime::LastDawn.Cinematics.CinematicEventMarker
+  m_Time: 0.05
+  eventName: Loop:alarm
+  value: 0
+--- !u!114 &-6784065199828195385
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7bf7fcfcae66c664db6899ee335f7bf2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LastDawn.Runtime::LastDawn.Cinematics.CinematicEventMarker
+  m_Time: 11
+  eventName: StopLoop:alarm
+  value: 0
+--- !u!114 &-6389063071676685123
 MonoBehaviour:
   m_ObjectHideFlags: 1
   m_CorrespondingSourceObject: {fileID: 0}
@@ -53,113 +98,21 @@ MonoBehaviour:
   m_Clips: []
   m_Markers:
     m_Objects:
-    - {fileID: -69191040274117414}
-    - {fileID: -4737204551135871116}
-    - {fileID: -8166831025452445096}
-    - {fileID: 2036531359924164292}
-    - {fileID: -2037791232016077468}
-    - {fileID: 167285781300712116}
-    - {fileID: 5012733395823086569}
-    - {fileID: 694012190944591586}
-    - {fileID: -8088454951972611215}
---- !u!114 &-4737204551135871116
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7bf7fcfcae66c664db6899ee335f7bf2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: LastDawn.Runtime::LastDawn.Cinematics.CinematicEventMarker
-  m_Time: 0.01
-  eventName: HidePlayers
-  value: 0
---- !u!114 &-2037791232016077468
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7bf7fcfcae66c664db6899ee335f7bf2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: LastDawn.Runtime::LastDawn.Cinematics.CinematicEventMarker
-  m_Time: 1
-  eventName: FadeFromBlack
-  value: 3
---- !u!114 &-176883073324093884
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 90fb794a295e73545af71bcdb7375791, type: 3}
-  m_Name: CinemachineShot
-  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineShot
-  DisplayName: 
-  VirtualCamera:
-    exposedName: 08891d8f73698a54488baf747a33fa3b
-    defaultValue: {fileID: 0}
---- !u!114 &-69191040274117414
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7bf7fcfcae66c664db6899ee335f7bf2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: LastDawn.Runtime::LastDawn.Cinematics.CinematicEventMarker
-  m_Time: 0.01
-  eventName: Black
-  value: 0
---- !u!114 &11400000
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bfda56da833e2384a9677cd3c976a436, type: 3}
-  m_Name: Cinematica_Despertar
-  m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.TimelineAsset
-  m_Version: 0
-  m_Tracks:
-  - {fileID: 5081941202558910283}
-  m_FixedDuration: 0
-  m_EditorSettings:
-    m_Framerate: 60
-    m_ScenePreview: 1
-  m_DurationMode: 0
-  m_MarkerTrack: {fileID: -5962834206618546197}
---- !u!114 &167285781300712116
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7bf7fcfcae66c664db6899ee335f7bf2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: LastDawn.Runtime::LastDawn.Cinematics.CinematicEventMarker
-  m_Time: 3
-  eventName: TerminalInfo
-  value: 4
---- !u!114 &694012190944591586
+    - {fileID: 1500614946778569395}
+    - {fileID: -1641600340747778242}
+    - {fileID: -8840580292695980486}
+    - {fileID: -6948389174029394243}
+    - {fileID: -7540089788795749098}
+    - {fileID: -2359537383688202411}
+    - {fileID: 7960227931040384208}
+    - {fileID: 396607088025579667}
+    - {fileID: 6905818905189528318}
+    - {fileID: 1492268882097005990}
+    - {fileID: -5440615422711214444}
+    - {fileID: -694859874552783498}
+    - {fileID: -6784065199828195385}
+    - {fileID: -7753825654752550139}
+--- !u!114 &-5440615422711214444
 MonoBehaviour:
   m_ObjectHideFlags: 1
   m_CorrespondingSourceObject: {fileID: 0}
@@ -174,37 +127,7 @@ MonoBehaviour:
   m_Time: 8.5
   eventName: OpenCapsuleEva
   value: 0
---- !u!114 &2036531359924164292
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7bf7fcfcae66c664db6899ee335f7bf2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: LastDawn.Runtime::LastDawn.Cinematics.CinematicEventMarker
-  m_Time: 0.05
-  eventName: Sound
-  value: 0
---- !u!114 &5012733395823086569
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7bf7fcfcae66c664db6899ee335f7bf2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: LastDawn.Runtime::LastDawn.Cinematics.CinematicEventMarker
-  m_Time: 6
-  eventName: OpenCapsuleAlex
-  value: 0
---- !u!114 &5081941202558910283
+--- !u!114 &-4198217688320393733
 MonoBehaviour:
   m_ObjectHideFlags: 1
   m_CorrespondingSourceObject: {fileID: 0}
@@ -228,10 +151,10 @@ MonoBehaviour:
   - m_Version: 1
     m_Start: 0
     m_ClipIn: 0
-    m_Asset: {fileID: -176883073324093884}
+    m_Asset: {fileID: -1052459388734633988}
     m_Duration: 12.5
     m_TimeScale: 1
-    m_ParentTrack: {fileID: 5081941202558910283}
+    m_ParentTrack: {fileID: -4198217688320393733}
     m_EaseInDuration: 0
     m_EaseOutDuration: 0
     m_BlendInDuration: -1
@@ -297,3 +220,160 @@ MonoBehaviour:
   m_Markers:
     m_Objects: []
   TrackPriority: 0
+--- !u!114 &-2359537383688202411
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7bf7fcfcae66c664db6899ee335f7bf2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LastDawn.Runtime::LastDawn.Cinematics.CinematicEventMarker
+  m_Time: 1
+  eventName: FadeFromBlack
+  value: 3
+--- !u!114 &-1641600340747778242
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7bf7fcfcae66c664db6899ee335f7bf2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LastDawn.Runtime::LastDawn.Cinematics.CinematicEventMarker
+  m_Time: 0.01
+  eventName: HidePlayers
+  value: 0
+--- !u!114 &-1052459388734633988
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90fb794a295e73545af71bcdb7375791, type: 3}
+  m_Name: CinemachineShot
+  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineShot
+  DisplayName: 
+  VirtualCamera:
+    exposedName: 2d4a73cbbcd33254cadd4377c8d49bcf
+    defaultValue: {fileID: 0}
+--- !u!114 &-694859874552783498
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7bf7fcfcae66c664db6899ee335f7bf2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LastDawn.Runtime::LastDawn.Cinematics.CinematicEventMarker
+  m_Time: 8.5
+  eventName: Sfx:capsule_open
+  value: 0
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bfda56da833e2384a9677cd3c976a436, type: 3}
+  m_Name: Cinematica_Despertar
+  m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.TimelineAsset
+  m_Version: 0
+  m_Tracks:
+  - {fileID: -4198217688320393733}
+  m_FixedDuration: 0
+  m_EditorSettings:
+    m_Framerate: 60
+    m_ScenePreview: 1
+  m_DurationMode: 0
+  m_MarkerTrack: {fileID: -6389063071676685123}
+--- !u!114 &396607088025579667
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7bf7fcfcae66c664db6899ee335f7bf2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LastDawn.Runtime::LastDawn.Cinematics.CinematicEventMarker
+  m_Time: 3
+  eventName: Sfx:terminal_text
+  value: 0
+--- !u!114 &1492268882097005990
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7bf7fcfcae66c664db6899ee335f7bf2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LastDawn.Runtime::LastDawn.Cinematics.CinematicEventMarker
+  m_Time: 6
+  eventName: Sfx:capsule_open
+  value: 0
+--- !u!114 &1500614946778569395
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7bf7fcfcae66c664db6899ee335f7bf2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LastDawn.Runtime::LastDawn.Cinematics.CinematicEventMarker
+  m_Time: 0.01
+  eventName: Black
+  value: 0
+--- !u!114 &6905818905189528318
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7bf7fcfcae66c664db6899ee335f7bf2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LastDawn.Runtime::LastDawn.Cinematics.CinematicEventMarker
+  m_Time: 6
+  eventName: OpenCapsuleAlex
+  value: 0
+--- !u!114 &7960227931040384208
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7bf7fcfcae66c664db6899ee335f7bf2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LastDawn.Runtime::LastDawn.Cinematics.CinematicEventMarker
+  m_Time: 3
+  eventName: TerminalInfo
+  value: 4

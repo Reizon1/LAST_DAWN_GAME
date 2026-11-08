@@ -21,6 +21,7 @@ namespace LastDawn.Hazards
 
         public bool IsBroken { get; private set; }
         public int TimesBroken { get; private set; }
+        public event System.Action<BreakingPlatform> Broke;
 
         public void Configure(CollapseConfig collapseConfig, SpriteRenderer sprite)
         {
@@ -63,6 +64,7 @@ namespace LastDawn.Hazards
         {
             IsBroken = true;
             TimesBroken++;
+            Broke?.Invoke(this);
             _standTime = 0f;
             _collider.enabled = false;
             if (visual != null)

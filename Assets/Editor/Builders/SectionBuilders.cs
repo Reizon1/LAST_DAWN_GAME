@@ -64,8 +64,19 @@ namespace LastDawn.EditorTools.Builders
         {
             var g = Blockout.Group(parent, "FondoLejano");
             g.gameObject.AddComponent<ParallaxLayer>().Configure(0.5f, new Vector2((x0 + x1) / 2f, 3.625f));
-            for (var x = x0; x < x1; x += 6f)
-                Blockout.Visual(g, "Silueta", x, 1f, 3f, 5f, color, "BackgroundNear", 1);
+            var bg = UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Art/Environment/Backgrounds/bg_bunker_far.png");
+            if (bg == null)
+            {
+                for (var x = x0; x < x1; x += 6f)
+                    Blockout.Visual(g, "Silueta", x, 1f, 3f, 5f, color, "BackgroundNear", 1);
+                return;
+            }
+            // Siluetas de otros sectores del búnker (tile de 192×160 px repetido en horizontal).
+            var strip = Blockout.Visual(g, "SiluetasIndustriales", x0, 0f, x1 - x0, 5f, Color.white, "BackgroundNear", 1);
+            var sr = strip.GetComponent<SpriteRenderer>();
+            sr.sprite = bg;
+            sr.drawMode = SpriteDrawMode.Tiled;
+            sr.size = new Vector2(x1 - x0, 5f);
         }
 
         /// <summary>Crea un interactuable con su marcador de aviso.</summary>

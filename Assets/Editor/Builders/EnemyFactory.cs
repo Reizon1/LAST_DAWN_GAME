@@ -61,7 +61,8 @@ namespace LastDawn.EditorTools.Builders
             var visual = new GameObject("Visual");
             visual.transform.SetParent(root.transform, false);
             var sr = visual.AddComponent<SpriteRenderer>();
-            sr.sprite = PlaceholderArt.Load(spritePath);
+            var idle = Art.ArtImporter.FirstSprite(name == "MutatedRat" ? "rat_idle" : "roach_idle");
+            sr.sprite = idle != null ? idle : PlaceholderArt.Load(spritePath);
             sr.sortingLayerName = "Characters";
             sr.sortingOrder = -1;
 
@@ -70,6 +71,7 @@ namespace LastDawn.EditorTools.Builders
             brain.Configure(config);
             root.AddComponent<EnemyVisual>().Configure(brain, sr);
             var animator = visual.AddComponent<Animator>();
+            visual.AddComponent<LastDawn.Animation.AnimationEventRelay>();
             animator.runtimeAnimatorController = AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>(
                 Art.AnimatorBuilder.ControllerPath($"{Art.AnimatorBuilder.EnemiesRoot}/{name}", name));
             root.AddComponent<LastDawn.Animation.EnemyAnimatorDriver>().Configure(animator, brain);

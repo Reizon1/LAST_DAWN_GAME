@@ -34,6 +34,8 @@ namespace LastDawn.Hazards
         float _hitAt = float.NegativeInfinity;
 
         public FallingHazardState State { get; private set; } = FallingHazardState.Idle;
+        public event System.Action<FallingHazard> Landed;
+        public event System.Action<FallingHazard> WarningStarted;
         public float Damage => config == null ? 0f : isPipe ? config.pipeDamage : config.debrisDamage;
 
         public void Configure(CollapseConfig collapseConfig, bool pipe, float activationX, float groundY, Vector2 hazardSize,
@@ -70,6 +72,7 @@ namespace LastDawn.Hazards
         IEnumerator Sequence()
         {
             State = FallingHazardState.Warning;
+            WarningStarted?.Invoke(this);
             for (var t = 0f; t < config.fallWarningTime; t += Time.deltaTime)
             {
                 if (warningMarker != null) warningMarker.enabled = Mathf.Repeat(t * 8f, 1f) < 0.6f;
@@ -89,6 +92,7 @@ namespace LastDawn.Hazards
             State = FallingHazardState.Landed;
             if (solid != null) solid.enabled = true;
             if (impulse != null && config.impactShake > 0f) impulse.GenerateImpulse(config.impactShake);
+            Landed?.Invoke(this);
         }
 
         void HitPlayersBelow()

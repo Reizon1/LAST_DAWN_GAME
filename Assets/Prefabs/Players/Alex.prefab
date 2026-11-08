@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 7432254385952244069}
   - component: {fileID: 1239316595978026180}
   - component: {fileID: 7159026759904568790}
+  - component: {fileID: 6815314033746633093}
   m_Layer: 0
   m_Name: Visual
   m_TagString: Untagged
@@ -82,12 +83,12 @@ SpriteRenderer:
   m_SortingLayer: 2
   m_SortingOrder: 1
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 28429214ae6109d45a291899359c1d0c, type: 3}
+  m_Sprite: {fileID: -2724827099777396447, guid: dbe36af0015f65940ab9a62d2c00087a, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 2, y: 2}
+  m_Size: {x: 1.125, y: 1.78125}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -114,6 +115,18 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &6815314033746633093
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2880532006971815375}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51cdeb3cfbfc87b46ac5328908178c7d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LastDawn.Runtime::LastDawn.Animation.AnimationEventRelay
 --- !u!1 &2941434327652862575
 GameObject:
   m_ObjectHideFlags: 0
@@ -262,8 +275,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: LastDawn.Runtime::LastDawn.Player.PlayerFacingVisual
   motor: {fileID: 6686875396557815407}
   sprite: {fileID: 1239316595978026180}
-  standing: {fileID: 21300000, guid: 28429214ae6109d45a291899359c1d0c, type: 3}
-  crouching: {fileID: 21300000, guid: ecefa5094b4c3494b8fc41b32e86bc76, type: 3}
+  standing: {fileID: 0}
+  crouching: {fileID: 0}
 --- !u!114 &5288642131452262493
 MonoBehaviour:
   m_ObjectHideFlags: 0

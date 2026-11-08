@@ -1,0 +1,253 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1aabc2e49ef544c43b91041404eea540, type: 3}
+  m_Name: AudioCueLibrary
+  m_EditorClassIdentifier: LastDawn.Runtime::LastDawn.Audio.AudioCueLibrary
+  cues:
+  - name: plasma_shot
+    clips:
+    - {fileID: 8300000, guid: 619a2a7c99556f74696b630d0f01dd7c, type: 3}
+    channel: 0
+    volume: 0.7
+    pitchVariance: 0.06
+    loop: 0
+  - name: katana_slash
+    clips:
+    - {fileID: 8300000, guid: dc1321d3617534048a5c32a7d81ee18b, type: 3}
+    channel: 0
+    volume: 0.8
+    pitchVariance: 0.08
+    loop: 0
+  - name: hit_flesh
+    clips:
+    - {fileID: 8300000, guid: 351f4b082b3bf2f45addfb2a1f3eef0c, type: 3}
+    channel: 0
+    volume: 0.8
+    pitchVariance: 0.1
+    loop: 0
+  - name: plasma_impact
+    clips:
+    - {fileID: 8300000, guid: a7cd250540f0f6146a56e0f5752cfedc, type: 3}
+    channel: 0
+    volume: 0.6
+    pitchVariance: 0.1
+    loop: 0
+  - name: rat_bite
+    clips:
+    - {fileID: 8300000, guid: 2ba012954b6a7774e96fd69cf85925c5, type: 3}
+    channel: 0
+    volume: 0.7
+    pitchVariance: 0.12
+    loop: 0
+  - name: roach_charge
+    clips:
+    - {fileID: 8300000, guid: a59ebf2a80e720349aae01a44f249989, type: 3}
+    channel: 0
+    volume: 0.7
+    pitchVariance: 0.08
+    loop: 0
+  - name: enemy_hurt
+    clips:
+    - {fileID: 8300000, guid: 7fa2cab2a9e6de841b36ac5d76e85e89, type: 3}
+    channel: 0
+    volume: 0.6
+    pitchVariance: 0.12
+    loop: 0
+  - name: enemy_death
+    clips:
+    - {fileID: 8300000, guid: 0cc3de58b06cfec4796f65ea59ea8112, type: 3}
+    channel: 0
+    volume: 0.8
+    pitchVariance: 0.08
+    loop: 0
+  - name: player_hurt
+    clips:
+    - {fileID: 8300000, guid: 8929c91b324637c45a6441ca69d37c5a, type: 3}
+    channel: 0
+    volume: 0.8
+    pitchVariance: 0.05
+    loop: 0
+  - name: player_death
+    clips:
+    - {fileID: 8300000, guid: 7180031f1076b67499ff06ba45637271, type: 3}
+    channel: 0
+    volume: 0.9
+    pitchVariance: 0
+    loop: 0
+  - name: jump
+    clips:
+    - {fileID: 8300000, guid: f243d936499e0884cac139bc677fd5c9, type: 3}
+    channel: 0
+    volume: 0.4
+    pitchVariance: 0.08
+    loop: 0
+  - name: land
+    clips:
+    - {fileID: 8300000, guid: 9cc93b4729ca1e94aad0b580c927857b, type: 3}
+    channel: 0
+    volume: 0.4
+    pitchVariance: 0.1
+    loop: 0
+  - name: footstep
+    clips:
+    - {fileID: 8300000, guid: e5466c569e0957948b8626d057626c83, type: 3}
+    channel: 0
+    volume: 0.25
+    pitchVariance: 0.15
+    loop: 0
+  - name: interact_beep
+    clips:
+    - {fileID: 8300000, guid: cbea534de13415646949c21606f87d95, type: 3}
+    channel: 0
+    volume: 0.5
+    pitchVariance: 0
+    loop: 0
+  - name: coop_tick
+    clips:
+    - {fileID: 8300000, guid: 0c23975a769d2e44ba03e6eab769d1ec, type: 3}
+    channel: 0
+    volume: 0.4
+    pitchVariance: 0
+    loop: 0
+  - name: coop_complete
+    clips:
+    - {fileID: 8300000, guid: e994d9948a0691f4e8629d7763a50490, type: 3}
+    channel: 0
+    volume: 0.8
+    pitchVariance: 0
+    loop: 0
+  - name: door_heavy
+    clips:
+    - {fileID: 8300000, guid: 2e950e87dcd11f545975cb209fd74bc8, type: 3}
+    channel: 0
+    volume: 0.9
+    pitchVariance: 0
+    loop: 0
+  - name: elevator_clunk
+    clips:
+    - {fileID: 8300000, guid: 683ec151b98b59e4cad5c86055cd3dcf, type: 3}
+    channel: 0
+    volume: 0.9
+    pitchVariance: 0.05
+    loop: 0
+  - name: debris_crash
+    clips:
+    - {fileID: 8300000, guid: c75af528b688e064487120d81e1ac89b, type: 3}
+    channel: 0
+    volume: 0.9
+    pitchVariance: 0.1
+    loop: 0
+  - name: platform_crack
+    clips:
+    - {fileID: 8300000, guid: 832228643f032f04eba7f152b2a6ad6e, type: 3}
+    channel: 0
+    volume: 0.8
+    pitchVariance: 0.1
+    loop: 0
+  - name: steam_hiss
+    clips:
+    - {fileID: 8300000, guid: a64a2d267caab7b4a936c5cdbf72dc44, type: 3}
+    channel: 0
+    volume: 0.6
+    pitchVariance: 0.1
+    loop: 0
+  - name: spark
+    clips:
+    - {fileID: 8300000, guid: 124558a491f430b48991b09aa781d5e8, type: 3}
+    channel: 0
+    volume: 0.5
+    pitchVariance: 0.2
+    loop: 0
+  - name: terminal_text
+    clips:
+    - {fileID: 8300000, guid: 8adf3d990e2a17642aa519d4817b8986, type: 3}
+    channel: 0
+    volume: 0.5
+    pitchVariance: 0
+    loop: 0
+  - name: capsule_open
+    clips:
+    - {fileID: 8300000, guid: a1c1e1d6179750e4b90a5e54b91a9358, type: 3}
+    channel: 0
+    volume: 0.8
+    pitchVariance: 0
+    loop: 0
+  - name: rumble
+    clips:
+    - {fileID: 8300000, guid: 63b789f6bcd12bb4ca6fe01bc33e38e1, type: 3}
+    channel: 0
+    volume: 0.8
+    pitchVariance: 0.1
+    loop: 0
+  - name: ui_move
+    clips:
+    - {fileID: 8300000, guid: 619c17c705afe814087589d798281633, type: 3}
+    channel: 3
+    volume: 0.5
+    pitchVariance: 0
+    loop: 0
+  - name: ui_confirm
+    clips:
+    - {fileID: 8300000, guid: 590757352442e9d4a9c58dde0ec91967, type: 3}
+    channel: 3
+    volume: 0.6
+    pitchVariance: 0
+    loop: 0
+  - name: ui_back
+    clips:
+    - {fileID: 8300000, guid: f6ef0e5a4b6cb1f498bffff0b6ef0dac, type: 3}
+    channel: 3
+    volume: 0.6
+    pitchVariance: 0
+    loop: 0
+  - name: alarm
+    clips:
+    - {fileID: 8300000, guid: 055a9d6f8a33e9641bae05c84d42834d, type: 3}
+    channel: 1
+    volume: 0.35
+    pitchVariance: 0
+    loop: 1
+  - name: elevator_hum
+    clips:
+    - {fileID: 8300000, guid: e0899fb2d55819b468fa645c6d90f501, type: 3}
+    channel: 1
+    volume: 0.6
+    pitchVariance: 0
+    loop: 1
+  - name: music_bunker
+    clips:
+    - {fileID: 8300000, guid: 519152fe3231b3f489ff88fd5315bd7f, type: 3}
+    channel: 2
+    volume: 0.6
+    pitchVariance: 0
+    loop: 1
+  - name: music_collapse
+    clips:
+    - {fileID: 8300000, guid: 76b59b7e2b304c34cae246404b9d77dc, type: 3}
+    channel: 2
+    volume: 0.6
+    pitchVariance: 0
+    loop: 1
+  - name: music_reveal
+    clips:
+    - {fileID: 8300000, guid: a8f5ab1008fe4e84bba012c45f987544, type: 3}
+    channel: 2
+    volume: 0.7
+    pitchVariance: 0
+    loop: 1
+  - name: music_menu
+    clips:
+    - {fileID: 8300000, guid: b9570e2ef3339c34287427a4b3005776, type: 3}
+    channel: 2
+    volume: 0.6
+    pitchVariance: 0
+    loop: 1

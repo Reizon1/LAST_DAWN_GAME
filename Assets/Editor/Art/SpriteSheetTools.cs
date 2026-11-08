@@ -66,9 +66,11 @@ namespace LastDawn.EditorTools.Art
             var sprites = AssetDatabase.LoadAllAssetsAtPath(sheetPath).OfType<Sprite>()
                 .OrderBy(s => int.TryParse(s.name.Substring(s.name.LastIndexOf('_') + 1), out var n) ? n : 0).ToArray();
             var binding = EditorCurveBinding.PPtrCurve("", typeof(SpriteRenderer), "m_Sprite");
-            var keys = new ObjectReferenceKeyframe[sprites.Length];
+            // Un fotograma extra al final para que el último dure lo mismo que los demás.
+            var keys = new ObjectReferenceKeyframe[sprites.Length + 1];
             for (var i = 0; i < sprites.Length; i++)
                 keys[i] = new ObjectReferenceKeyframe { time = i / fps, value = sprites[i] };
+            if (sprites.Length > 0) keys[sprites.Length] = new ObjectReferenceKeyframe { time = sprites.Length / fps, value = sprites[sprites.Length - 1] };
             clip.frameRate = fps;
             AnimationUtility.SetObjectReferenceCurve(clip, binding, keys);
             EditorUtility.SetDirty(clip);

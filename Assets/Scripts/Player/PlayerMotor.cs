@@ -36,6 +36,9 @@ namespace LastDawn.Player
         /// <summary>Protagonistas activos en escena (para la IA de los enemigos).</summary>
         public static readonly List<PlayerMotor> Active = new List<PlayerMotor>();
 
+        /// <summary>Se lanza al iniciar un salto.</summary>
+        public event System.Action Jumped;
+
         public void Configure(PlayerMovementConfig movementConfig) => config = movementConfig;
 
         void OnEnable() { if (!Active.Contains(this)) Active.Add(this); }
@@ -99,6 +102,7 @@ namespace LastDawn.Player
             {
                 v.y = config.JumpVelocity(Mathf.Abs(Physics2D.gravity.y));
                 IsGrounded = false;
+                Jumped?.Invoke();
             }
             v.y = Mathf.Max(v.y, -config.maxFallSpeed);
 

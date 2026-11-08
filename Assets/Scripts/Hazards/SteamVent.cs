@@ -27,6 +27,7 @@ namespace LastDawn.Hazards
         float _clock;
 
         public SteamState State { get; private set; }
+        public event System.Action<SteamVent> Burst;
         public bool DealsDamage => dealsDamage;
 
         public void Configure(CollapseConfig collapseConfig, bool damaging, Vector2 steamArea, SpriteRenderer steamVisual, float offset)
@@ -45,9 +46,11 @@ namespace LastDawn.Hazards
             if (config == null) return;
             var cycle = config.steamOffTime + config.steamOnTime;
             _clock = Mathf.Repeat(_clock + Time.deltaTime, cycle);
+            var previous = State;
             State = _clock < config.steamOffTime - config.steamWarningTime ? SteamState.Off
                 : _clock < config.steamOffTime ? SteamState.Warning
                 : SteamState.On;
+            if (State == SteamState.On && previous != SteamState.On) Burst?.Invoke(this);
 
             if (steam != null)
             {

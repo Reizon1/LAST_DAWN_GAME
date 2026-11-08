@@ -20,6 +20,7 @@ namespace LastDawn.Hazards
         float _nextRumble;
 
         public bool Triggered { get; private set; }
+        public event System.Action Started;
 
         public void Configure(float startX, float stopX, CinemachineImpulseSource impulseSource)
         {
@@ -39,6 +40,7 @@ namespace LastDawn.Hazards
             if (!Triggered && anyInside)
             {
                 Triggered = true;
+                Started?.Invoke();
                 ScreenMessage.Show(Warning, messageDuration);
                 Rumble(rumbleForce * 2f);
             }

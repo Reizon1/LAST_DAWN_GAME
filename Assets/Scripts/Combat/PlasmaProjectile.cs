@@ -17,6 +17,9 @@ namespace LastDawn.Combat
 
         public float Damage => _damage;
 
+        /// <summary>Punto de impacto de cualquier proyectil (para sonido y efectos).</summary>
+        public static event System.Action<Vector3, bool> Impacted;
+
         void Awake()
         {
             _body = GetComponent<Rigidbody2D>();
@@ -56,6 +59,7 @@ namespace LastDawn.Combat
             if (other.gameObject.layer == Layer.Ground)
             {
                 _spent = true;
+                Impacted?.Invoke(transform.position, false);
                 Destroy(gameObject);
                 return;
             }
@@ -63,6 +67,7 @@ namespace LastDawn.Combat
             if (target == null || target.Team == _team || target.IsDead) return;
             target.TakeDamage(new DamageInfo(_damage, _team, transform.position));
             _spent = true;
+            Impacted?.Invoke(transform.position, true);
             Destroy(gameObject);
         }
     }

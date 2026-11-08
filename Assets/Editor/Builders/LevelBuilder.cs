@@ -29,6 +29,7 @@ namespace LastDawn.EditorTools.Builders
             log.AppendLine(ProjectSetup.Run());
             log.AppendLine(PlaceholderArt.Generate());
             log.AppendLine(Art.AnimatorBuilder.BuildAll());
+            log.AppendLine(Art.ArtImporter.ImportAll());
 
             var alexPrefab = PrefabFactory.BuildPlayer(PlayerId.Alex);
             var evaPrefab = PrefabFactory.BuildPlayer(PlayerId.Eva);
@@ -40,6 +41,8 @@ namespace LastDawn.EditorTools.Builders
             var playersRoot = new GameObject("Players").transform;
 
             BuildLighting(systems);
+            AudioTools.AudioBuilder.AddManager(systems);
+            new GameObject("GameAudioHooks").AddComponent<LastDawn.Audio.GameAudioHooks>().transform.SetParent(systems);
             var ratPrefab = EnemyFactory.BuildRat();
             var roachPrefab = EnemyFactory.BuildRoach();
             var refs = BuildSectors(level, ratPrefab, roachPrefab);

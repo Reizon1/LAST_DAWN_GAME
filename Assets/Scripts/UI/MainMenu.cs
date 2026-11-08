@@ -11,14 +11,16 @@ namespace LastDawn.UI
         [SerializeField] InputActionAsset actions;
         [SerializeField] MenuList menu;
         [SerializeField] GameObject controlsPanel;
+        [SerializeField] OptionsMenu options;
 
         InputAction _back, _confirm;
         int _shownFrame;
 
         public bool ControlsShown => controlsPanel != null && controlsPanel.activeSelf;
 
-        public void Configure(InputActionAsset asset, MenuList list, GameObject controls)
+        public void Configure(InputActionAsset asset, MenuList list, GameObject controls, OptionsMenu optionsMenu)
         {
+            options = optionsMenu;
             actions = asset;
             menu = list;
             controlsPanel = controls;
@@ -28,8 +30,10 @@ namespace LastDawn.UI
         {
             Time.timeScale = 1f;
             controlsPanel.SetActive(false);
-            menu.Bind(Play, ShowControls, Quit);
+            menu.Bind(Play, OpenOptions, ShowControls, Quit);
         }
+
+        void Start() => LastDawn.Audio.AudioManager.PlayMusic("music_menu");
 
         void OnEnable()
         {
@@ -41,8 +45,19 @@ namespace LastDawn.UI
 
         void Update()
         {
+            if (options != null && options.IsOpen)
+            {
+                if (_back.WasPressedThisFrame()) options.HandleBack();
+                return;
+            }
             if (!ControlsShown || Time.frameCount == _shownFrame) return;
             if (_back.WasPressedThisFrame() || _confirm.WasPressedThisFrame()) HideControls();
+        }
+
+        public void OpenOptions()
+        {
+            menu.enabled = false;
+            options.Open(() => menu.enabled = true);
         }
 
         public void Play() => SceneManager.LoadScene(SceneNames.Level1);

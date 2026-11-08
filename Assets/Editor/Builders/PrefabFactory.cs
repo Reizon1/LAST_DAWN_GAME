@@ -34,7 +34,8 @@ namespace LastDawn.EditorTools.Builders
             var visual = new GameObject("Visual");
             visual.transform.SetParent(root.transform, false);
             var sr = visual.AddComponent<SpriteRenderer>();
-            sr.sprite = PlaceholderArt.Load(id == PlayerId.Alex ? PlaceholderArt.Alex : PlaceholderArt.Eva);
+            var idle = Art.ArtImporter.FirstSprite(id == PlayerId.Alex ? "alex_idle" : "eva_idle");
+            sr.sprite = idle != null ? idle : PlaceholderArt.Load(id == PlayerId.Alex ? PlaceholderArt.Alex : PlaceholderArt.Eva);
             sr.sortingLayerName = "Characters";
             sr.sortingOrder = id == PlayerId.Alex ? 1 : 0;
 
@@ -44,11 +45,14 @@ namespace LastDawn.EditorTools.Builders
             var motor = root.AddComponent<PlayerMotor>();
             motor.Configure(ProjectSetup.EnsureAsset<PlayerMovementConfig>("PlayerMovementConfig"));
 
-            root.AddComponent<PlayerFacingVisual>().Configure(motor, sr, sr.sprite,
+            // Con hojas de animación, el Animator pone el sprite; los marcadores de postura solo se usan sin arte.
+            if (idle != null) root.AddComponent<PlayerFacingVisual>().Configure(motor, sr);
+            else root.AddComponent<PlayerFacingVisual>().Configure(motor, sr, sr.sprite,
                 PlaceholderArt.Load(id == PlayerId.Alex ? PlaceholderArt.AlexCrouch : PlaceholderArt.EvaCrouch));
 
             // Animator listo para el arte definitivo (clips vacíos por ahora).
             var animator = visual.AddComponent<Animator>();
+            visual.AddComponent<LastDawn.Animation.AnimationEventRelay>();
             animator.runtimeAnimatorController = AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>(
                 Art.AnimatorBuilder.ControllerPath($"{Art.AnimatorBuilder.CharactersRoot}/{id}", id.ToString()));
             root.AddComponent<LastDawn.Animation.PlayerAnimatorDriver>().Configure(animator, motor);
