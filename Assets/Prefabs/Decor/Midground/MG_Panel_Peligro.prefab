@@ -105,8 +105,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: LastDawn.Runtime::LastDawn.Environment.ParallaxLayer
   targetCamera: {fileID: 0}
-  factorX: 0.6
-  factorY: 0.6
+  factorX: 0.4
+  factorY: 0.4
   lockY: 1
   anchor: {x: 0, y: 0}
   repeatX: 0

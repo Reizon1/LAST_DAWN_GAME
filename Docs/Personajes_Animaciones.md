@@ -192,7 +192,7 @@ Las animaciones se dividirán en movimientos generales, combate, interacción y 
 |---|---|
 | Idle | Personaje en reposo con el arma en la mano, con pequeños movimientos naturales. |
 | Walk | Caminata normal. |
-| Run | Carrera. |
+| Run | Carrera.|
 | Jump | Impulso y salto. |
 | Fall | Caída después de perder contacto con una plataforma. |
 | Land | Aterrizaje después de un salto o caída. |

@@ -13,7 +13,7 @@ namespace LastDawn.EditorTools.Builders
 {
     /// <summary>
     /// Integra las 4 capas de arte del búnker (secciones 1 a 5) sobre el nivel generado:
-    ///   Background_Far (tira repetida, parallax 0,92) · Background_Mid (piezas con parallax 0,6) ·
+    ///   Background_Far (tira repetida, parallax 0,92) · Background_Mid (piezas con parallax 0,4) ·
     ///   Playground (Tilemap con colisión en los mismos rectángulos que el suelo y el techo anteriores) ·
     ///   Props_Decor (decoración sin colisión) · Foreground (bordes, parallax -0,2) · Lighting · FX_Fog.
     /// Lo que se sustituye no se borra: se mueve desactivado a Level/_OLD.
@@ -24,7 +24,7 @@ namespace LastDawn.EditorTools.Builders
     {
         // Factores de parallax (0 = mundo, 1 = cámara; velocidad en pantalla = 1 - factor).
         public const float FarFactor = 0.92f;
-        public const float MidFactor = 0.6f;
+        public const float MidFactor = 0.4f;
         public const float ForegroundFactor = -0.2f;
         public const float FogBackFactor = 0.8f;
         public const float FogFrontFactor = -0.1f;

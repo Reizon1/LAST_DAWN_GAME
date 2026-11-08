@@ -46,7 +46,7 @@ Factor por eje: 0 = se mueve con el mundo, 1 = fijo a la cámara, negativo = pri
 |---|---|---|
 | Far Background | 0,92 (repetición infinita) | 0,08 |
 | Fog_Back | 0,8 (repetición + deriva) | 0,2 |
-| Midground | 0,6 | 0,4 |
+| Midground | 0,4 | 0,6 |
 | Playground | 0 | 1 |
 | Fog_Front | −0,1 | 1,1 |
 | Foreground | −0,2 | 1,2 |
