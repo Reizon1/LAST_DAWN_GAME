@@ -66,7 +66,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 7
   spritePivot: {x: 0.5, y: 0}
-  spritePixelsToUnits: 32
+  spritePixelsToUnits: 22.857143
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -133,7 +133,7 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -143,7 +143,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ceb98b810c311a14a832f595d4005be8
+      spriteID: 6732243ceff2df4459a3cfffe1661f56
       internalID: -7961967797258719463
       vertices: []
       indices: 
@@ -153,9 +153,9 @@ TextureImporter:
       name: alex_death_1
       rect:
         serializedVersion: 2
-        x: 64
+        x: 96
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -165,7 +165,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 217119f794626cb46b8252f37521ff9e
+      spriteID: 0b777c352def1cd4a9e876089d6bcdc6
       internalID: 6330431204231428292
       vertices: []
       indices: 
@@ -175,9 +175,9 @@ TextureImporter:
       name: alex_death_2
       rect:
         serializedVersion: 2
-        x: 128
+        x: 192
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -187,7 +187,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b7fa450a8e713794fb6791b7a18da3a1
+      spriteID: 5c028602bb2892444b47890c2ccaa91e
       internalID: 7454334526013458182
       vertices: []
       indices: 
@@ -197,9 +197,9 @@ TextureImporter:
       name: alex_death_3
       rect:
         serializedVersion: 2
-        x: 192
+        x: 288
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -209,7 +209,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 94fcd75d31a990b4992ee7dfa023e793
+      spriteID: 97598d37f7ec1e54d98c8aee29517956
       internalID: -7826276824563782493
       vertices: []
       indices: 
@@ -219,9 +219,9 @@ TextureImporter:
       name: alex_death_4
       rect:
         serializedVersion: 2
-        x: 256
+        x: 384
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -231,7 +231,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 379dd6f262cdd4c41b4e9f51279b1146
+      spriteID: 76db7600526f9ee4ba8750046a592ae3
       internalID: 8339428201708213094
       vertices: []
       indices: 
@@ -241,9 +241,9 @@ TextureImporter:
       name: alex_death_5
       rect:
         serializedVersion: 2
-        x: 320
+        x: 480
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -253,7 +253,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0fbfa4fb7e35ca144bb2d6890c66b56d
+      spriteID: 239dba44b4e312c4da17e4abd4f384a8
       internalID: 231364247043013289
       vertices: []
       indices: 
@@ -263,9 +263,9 @@ TextureImporter:
       name: alex_death_6
       rect:
         serializedVersion: 2
-        x: 384
+        x: 576
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -275,7 +275,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a563a22e489e5144fa30771f517e5b57
+      spriteID: 8a8414f3772728e4e97cc4da9a460005
       internalID: -1384630168
       vertices: []
       indices: 
@@ -285,9 +285,9 @@ TextureImporter:
       name: alex_death_7
       rect:
         serializedVersion: 2
-        x: 448
+        x: 672
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -297,7 +297,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c41e571587a7cee4ca9aa89e0bf0a550
+      spriteID: a81454623f3006d4cbfe26e7947ce418
       internalID: -1677714392
       vertices: []
       indices: 
@@ -307,9 +307,9 @@ TextureImporter:
       name: alex_death_8
       rect:
         serializedVersion: 2
-        x: 512
+        x: 768
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -319,7 +319,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1fc67a7462652304eb9045e8020973b7
+      spriteID: de28987a5aa074e4b8cd15dad74f5e93
       internalID: -692828467
       vertices: []
       indices: 
@@ -329,9 +329,9 @@ TextureImporter:
       name: alex_death_9
       rect:
         serializedVersion: 2
-        x: 576
+        x: 864
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -341,7 +341,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9863325cbff06b94ba68741ee80668fb
+      spriteID: c721ce8c93b61744b8ee297eb89230bd
       internalID: -763606281
       vertices: []
       indices: 
@@ -351,9 +351,9 @@ TextureImporter:
       name: alex_death_10
       rect:
         serializedVersion: 2
-        x: 640
+        x: 960
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -363,7 +363,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f17a160af1a2c53429eaf7fbe9b650f4
+      spriteID: 835c29976af18014ab3dccd3e469e719
       internalID: 1587771688
       vertices: []
       indices: 
@@ -373,9 +373,9 @@ TextureImporter:
       name: alex_death_11
       rect:
         serializedVersion: 2
-        x: 704
+        x: 1056
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -385,7 +385,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 24baecdf4f3a39c47ae793bdf0a4ac68
+      spriteID: 0a7677deeee64ad48932fdb00280c532
       internalID: 824453682
       vertices: []
       indices: 
@@ -395,9 +395,9 @@ TextureImporter:
       name: alex_death_12
       rect:
         serializedVersion: 2
-        x: 768
+        x: 1152
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -407,7 +407,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f1e71224d10dc574db07467d4ca0cc03
+      spriteID: 13540af33723ccc4992bbb4038038b4d
       internalID: 2045723339
       vertices: []
       indices: 
@@ -417,9 +417,9 @@ TextureImporter:
       name: alex_death_13
       rect:
         serializedVersion: 2
-        x: 832
+        x: 1248
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -429,7 +429,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 599f768c94512c9439534120fc6e44a1
+      spriteID: 5ffe38276b29e3c4183227ee3404957a
       internalID: -2135792992
       vertices: []
       indices: 

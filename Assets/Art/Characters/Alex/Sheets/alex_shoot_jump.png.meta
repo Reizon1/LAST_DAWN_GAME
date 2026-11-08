@@ -54,7 +54,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 7
   spritePivot: {x: 0.5, y: 0}
-  spritePixelsToUnits: 32
+  spritePixelsToUnits: 22.857143
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -121,7 +121,7 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -131,7 +131,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 46736541efc8a874fb9e79ce2810966f
+      spriteID: 6dcbba3fcbf9cbd44a45d008dbeb5702
       internalID: 7346449460330059433
       vertices: []
       indices: 
@@ -141,9 +141,9 @@ TextureImporter:
       name: alex_shoot_jump_1
       rect:
         serializedVersion: 2
-        x: 64
+        x: 96
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -153,7 +153,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4c4b166494b3d894eb78eb073d3c453d
+      spriteID: 52adb0db417d0df498d1d013da34b388
       internalID: 8602590840063647207
       vertices: []
       indices: 
@@ -163,9 +163,9 @@ TextureImporter:
       name: alex_shoot_jump_2
       rect:
         serializedVersion: 2
-        x: 128
+        x: 192
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -175,7 +175,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bbef888864bc99d47a2a559e57e5a06b
+      spriteID: 40371c0a7436ad040814da5a241454c7
       internalID: -2112159697
       vertices: []
       indices: 
@@ -185,9 +185,9 @@ TextureImporter:
       name: alex_shoot_jump_3
       rect:
         serializedVersion: 2
-        x: 192
+        x: 288
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -197,52 +197,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3e051c71970191b46afcddf61ff45080
+      spriteID: d4857b41541b7b143811535fd2bfcbf0
       internalID: 1979771441
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: alex_shoot_jump_4
-      rect:
-        serializedVersion: 2
-        x: 256
-        y: 0
-        width: 64
-        height: 64
-      alignment: 9
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 43eba6294d045c7449b4eb2a9f9a9aaa
-      internalID: 1396244013
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: alex_shoot_jump_5
-      rect:
-        serializedVersion: 2
-        x: 320
-        y: 0
-        width: 64
-        height: 64
-      alignment: 9
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 01fea99356adfbf4aad5e177e30ebae1
-      internalID: 1239204321
       vertices: []
       indices: 
       edges: []
@@ -265,8 +221,6 @@ TextureImporter:
       alex_shoot_jump_1: 8602590840063647207
       alex_shoot_jump_2: -2112159697
       alex_shoot_jump_3: 1979771441
-      alex_shoot_jump_4: 1396244013
-      alex_shoot_jump_5: 1239204321
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -60,7 +60,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 7
   spritePivot: {x: 0.5, y: 0}
-  spritePixelsToUnits: 32
+  spritePixelsToUnits: 22.857143
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -81,7 +81,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 2048
+    maxTextureSize: 8192
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 0
@@ -127,7 +127,7 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -137,8 +137,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6460ee3d9e90bf74f87c047ee367c86d
-      internalID: 449317609681572078
+      spriteID: afd3546b98a1bfd429041911288b7fb7
+      internalID: 282819595
       vertices: []
       indices: 
       edges: []
@@ -147,9 +147,9 @@ TextureImporter:
       name: eva_idle_1
       rect:
         serializedVersion: 2
-        x: 64
+        x: 96
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -159,8 +159,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: abffbbd26c766a84ca52124a608d69b7
-      internalID: -5856761661054032007
+      spriteID: 561112bb913b70b44ae46ea08a847fb5
+      internalID: -985388188
       vertices: []
       indices: 
       edges: []
@@ -169,9 +169,9 @@ TextureImporter:
       name: eva_idle_2
       rect:
         serializedVersion: 2
-        x: 128
+        x: 192
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -181,8 +181,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 92e6a0b98d12b5b46928c518ef6ec424
-      internalID: 5474010042523282418
+      spriteID: f315868a99d1c174cb22a2b40bed349e
+      internalID: 350980534
       vertices: []
       indices: 
       edges: []
@@ -191,9 +191,9 @@ TextureImporter:
       name: eva_idle_3
       rect:
         serializedVersion: 2
-        x: 192
+        x: 288
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -203,8 +203,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d22495fdcbcc28a4f83f517f865c7322
-      internalID: -7421560942836851109
+      spriteID: 82ee53f1006b5944ab565e02d439caa5
+      internalID: -1114513433
       vertices: []
       indices: 
       edges: []
@@ -213,9 +213,9 @@ TextureImporter:
       name: eva_idle_4
       rect:
         serializedVersion: 2
-        x: 256
+        x: 384
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -225,8 +225,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e78280c747270f14584813a89a38a4b6
-      internalID: -1461460086
+      spriteID: d6fe039cc7a416e4f8e5965a72826f4a
+      internalID: 881650369
       vertices: []
       indices: 
       edges: []
@@ -235,9 +235,9 @@ TextureImporter:
       name: eva_idle_5
       rect:
         serializedVersion: 2
-        x: 320
+        x: 480
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -247,8 +247,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5e89e1072204e684cbe53f794b40080f
-      internalID: 1236469355
+      spriteID: 2b3193306fdebd242aeead5fd15c69da
+      internalID: -2065434229
       vertices: []
       indices: 
       edges: []
@@ -257,9 +257,9 @@ TextureImporter:
       name: eva_idle_6
       rect:
         serializedVersion: 2
-        x: 384
+        x: 576
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -269,8 +269,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4832f14797cc8a24999480bfe0d060fa
-      internalID: 1246085054
+      spriteID: 310618c1d44646349b520dd911b754ba
+      internalID: 1821182046
       vertices: []
       indices: 
       edges: []
@@ -279,9 +279,9 @@ TextureImporter:
       name: eva_idle_7
       rect:
         serializedVersion: 2
-        x: 448
+        x: 672
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -291,8 +291,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: df03f074137e86442a70bde1da79e22e
-      internalID: -1225353649
+      spriteID: 8965844ef0940654d88ea49257b6c03d
+      internalID: 1906190587
       vertices: []
       indices: 
       edges: []
@@ -301,9 +301,9 @@ TextureImporter:
       name: eva_idle_8
       rect:
         serializedVersion: 2
-        x: 512
+        x: 768
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -313,8 +313,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1a93039caabebf841996b470028fc039
-      internalID: 1670898914
+      spriteID: 7f1eaa4cc2de057449de0d67f031c7bc
+      internalID: 236705196
       vertices: []
       indices: 
       edges: []
@@ -323,9 +323,9 @@ TextureImporter:
       name: eva_idle_9
       rect:
         serializedVersion: 2
-        x: 576
+        x: 864
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -335,8 +335,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7d643dba9dd43e846ac6b079d254c3c6
-      internalID: 1587549585
+      spriteID: 71ca2acef82e1cd41bb672b8a5ab260e
+      internalID: 1645748731
       vertices: []
       indices: 
       edges: []
@@ -345,9 +345,9 @@ TextureImporter:
       name: eva_idle_10
       rect:
         serializedVersion: 2
-        x: 640
+        x: 960
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -357,8 +357,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fffff41a840946040ba3e90fd77bb703
-      internalID: -1418942594
+      spriteID: a55ad96241704a049ad69ee1ba907982
+      internalID: -166535408
       vertices: []
       indices: 
       edges: []
@@ -367,9 +367,9 @@ TextureImporter:
       name: eva_idle_11
       rect:
         serializedVersion: 2
-        x: 704
+        x: 1056
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -379,8 +379,514 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 944929412df935d4ba9657bd94401e78
-      internalID: -1427142631
+      spriteID: d19b673ae6eac974bb9aeb6083a20a40
+      internalID: -878696088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eva_idle_12
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: db29c6d36e1455d459df0dc10ee2f7df
+      internalID: -209707442
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eva_idle_13
+      rect:
+        serializedVersion: 2
+        x: 1248
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c7705bcfcd7ea9c428a559bff3c1c3b6
+      internalID: 1503567509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eva_idle_14
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9d409f14742a0954dafbcac7aa8d48f0
+      internalID: 781205793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eva_idle_15
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 52d036f2ce2ca854e97bb641bb066a5b
+      internalID: 1362878192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eva_idle_16
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0629931a0dd6fbc4a9d57c423e326da5
+      internalID: -2013399807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eva_idle_17
+      rect:
+        serializedVersion: 2
+        x: 1632
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2fc4a74ae7366034c8bf5a226e8468a6
+      internalID: -2126121490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eva_idle_18
+      rect:
+        serializedVersion: 2
+        x: 1728
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b48041d2c5a814c4395b15fec6f59585
+      internalID: 349079800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eva_idle_19
+      rect:
+        serializedVersion: 2
+        x: 1824
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8d3fea9756ae2db41bbbda153bf69f27
+      internalID: 1099952283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eva_idle_20
+      rect:
+        serializedVersion: 2
+        x: 1920
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 80fcb8d476a02284ea49f91f33fd2bcf
+      internalID: 1147114682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eva_idle_21
+      rect:
+        serializedVersion: 2
+        x: 2016
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 59268e38df175114899fc192e66b16b0
+      internalID: 867350906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eva_idle_22
+      rect:
+        serializedVersion: 2
+        x: 2112
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ecb8f045034814947ad1f15adee91998
+      internalID: 154191992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eva_idle_23
+      rect:
+        serializedVersion: 2
+        x: 2208
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aeee639432f18fe47a2940b3179cef71
+      internalID: -304451693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eva_idle_24
+      rect:
+        serializedVersion: 2
+        x: 2304
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4bb8ee3d0b50ebb4c9c16576b30c1e2e
+      internalID: 2010240259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eva_idle_25
+      rect:
+        serializedVersion: 2
+        x: 2400
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 975fb10bba2579d47adbf785fbab8a80
+      internalID: 1586893538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eva_idle_26
+      rect:
+        serializedVersion: 2
+        x: 2496
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 02e43e72c6697dd45b0a81fb5d522dfe
+      internalID: -654046336
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eva_idle_27
+      rect:
+        serializedVersion: 2
+        x: 2592
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 86f755d7b45fa404e87bf25c485677cf
+      internalID: 63645713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eva_idle_28
+      rect:
+        serializedVersion: 2
+        x: 2688
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2e46b6bece4d57346aecece01b732c1d
+      internalID: 941111657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eva_idle_29
+      rect:
+        serializedVersion: 2
+        x: 2784
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c20f9e04b429d3b4781c11214f167603
+      internalID: -1315148696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eva_idle_30
+      rect:
+        serializedVersion: 2
+        x: 2880
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fd0904aede370b04e889c72e1e6408f4
+      internalID: -97410967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eva_idle_31
+      rect:
+        serializedVersion: 2
+        x: 2976
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6680957d4924bb7438a27b250c64a2d2
+      internalID: -1132831363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eva_idle_32
+      rect:
+        serializedVersion: 2
+        x: 3072
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ca64e20d5a4682142a0f41302e0c3702
+      internalID: -461145767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eva_idle_33
+      rect:
+        serializedVersion: 2
+        x: 3168
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f5fd753bcbbd1414e81479d46cde3dbf
+      internalID: 1156672015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eva_idle_34
+      rect:
+        serializedVersion: 2
+        x: 3264
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 02b289bcecc3fd5408e2e1756eef719c
+      internalID: 1897874680
       vertices: []
       indices: 
       edges: []
@@ -399,18 +905,41 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      eva_idle_0: 449317609681572078
-      eva_idle_1: -5856761661054032007
-      eva_idle_10: -1418942594
-      eva_idle_11: -1427142631
-      eva_idle_2: 5474010042523282418
-      eva_idle_3: -7421560942836851109
-      eva_idle_4: -1461460086
-      eva_idle_5: 1236469355
-      eva_idle_6: 1246085054
-      eva_idle_7: -1225353649
-      eva_idle_8: 1670898914
-      eva_idle_9: 1587549585
+      eva_idle_0: 282819595
+      eva_idle_1: -985388188
+      eva_idle_10: -166535408
+      eva_idle_11: -878696088
+      eva_idle_12: -209707442
+      eva_idle_13: 1503567509
+      eva_idle_14: 781205793
+      eva_idle_15: 1362878192
+      eva_idle_16: -2013399807
+      eva_idle_17: -2126121490
+      eva_idle_18: 349079800
+      eva_idle_19: 1099952283
+      eva_idle_2: 350980534
+      eva_idle_20: 1147114682
+      eva_idle_21: 867350906
+      eva_idle_22: 154191992
+      eva_idle_23: -304451693
+      eva_idle_24: 2010240259
+      eva_idle_25: 1586893538
+      eva_idle_26: -654046336
+      eva_idle_27: 63645713
+      eva_idle_28: 941111657
+      eva_idle_29: -1315148696
+      eva_idle_3: -1114513433
+      eva_idle_30: -97410967
+      eva_idle_31: -1132831363
+      eva_idle_32: -461145767
+      eva_idle_33: 1156672015
+      eva_idle_34: 1897874680
+      eva_idle_4: 881650369
+      eva_idle_5: -2065434229
+      eva_idle_6: 1821182046
+      eva_idle_7: 1906190587
+      eva_idle_8: 236705196
+      eva_idle_9: 1645748731
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

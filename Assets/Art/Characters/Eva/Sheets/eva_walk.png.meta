@@ -66,7 +66,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 7
   spritePivot: {x: 0.5, y: 0}
-  spritePixelsToUnits: 32
+  spritePixelsToUnits: 22.857143
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -87,7 +87,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 2048
+    maxTextureSize: 8192
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 0
@@ -133,7 +133,7 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -143,8 +143,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 185216c34d083c54688a71b02cda321b
-      internalID: 6122306260975180467
+      spriteID: c720d88d31fef5045b244eacc3572593
+      internalID: -353876078
       vertices: []
       indices: 
       edges: []
@@ -153,9 +153,9 @@ TextureImporter:
       name: eva_walk_1
       rect:
         serializedVersion: 2
-        x: 64
+        x: 96
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -165,8 +165,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7986bf8b2c19fed4b836b38d306bac7e
-      internalID: 4569336006478560907
+      spriteID: a033fc9c32b395a4e999e6528dc1213c
+      internalID: 348267215
       vertices: []
       indices: 
       edges: []
@@ -175,9 +175,9 @@ TextureImporter:
       name: eva_walk_2
       rect:
         serializedVersion: 2
-        x: 128
+        x: 192
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -187,8 +187,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 207c964909fa60c4b8326037dd785391
-      internalID: -1770494123989579211
+      spriteID: 3c4c3a958d3bfb4408771e812fce49df
+      internalID: 1032401765
       vertices: []
       indices: 
       edges: []
@@ -197,9 +197,9 @@ TextureImporter:
       name: eva_walk_3
       rect:
         serializedVersion: 2
-        x: 192
+        x: 288
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -209,8 +209,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2d542ec665fbb85488a679e4956b4858
-      internalID: -5143599532821102077
+      spriteID: 15a9aa6b3e3155d4abb827bde906b349
+      internalID: -1624995406
       vertices: []
       indices: 
       edges: []
@@ -219,9 +219,9 @@ TextureImporter:
       name: eva_walk_4
       rect:
         serializedVersion: 2
-        x: 256
+        x: 384
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -231,8 +231,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 001b9cb42463c4b44ab1d6bab9175268
-      internalID: 3515647514682135945
+      spriteID: 823c7fe33f412be42afe8d6cd84e8be0
+      internalID: -526935820
       vertices: []
       indices: 
       edges: []
@@ -241,9 +241,9 @@ TextureImporter:
       name: eva_walk_5
       rect:
         serializedVersion: 2
-        x: 320
+        x: 480
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -253,8 +253,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 071864d9edb638646aebba0be1792e2a
-      internalID: -6249071104807104560
+      spriteID: 7b7f8404866dc9048bba1608b9f9c703
+      internalID: 1645641832
       vertices: []
       indices: 
       edges: []
@@ -263,9 +263,9 @@ TextureImporter:
       name: eva_walk_6
       rect:
         serializedVersion: 2
-        x: 384
+        x: 576
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -275,8 +275,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: dfb137fe5aa27c645b4440100d5a691c
-      internalID: 141840245
+      spriteID: d01da367a1dfc5243a193cca4397dbc5
+      internalID: -1003917296
       vertices: []
       indices: 
       edges: []
@@ -285,9 +285,9 @@ TextureImporter:
       name: eva_walk_7
       rect:
         serializedVersion: 2
-        x: 448
+        x: 672
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -297,8 +297,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ecfcd6d15bef09d408c801e3c684f8bd
-      internalID: 1342401623
+      spriteID: 7c8b0c20261a11e4bb516f9ec6e277fe
+      internalID: -1452698262
       vertices: []
       indices: 
       edges: []
@@ -307,9 +307,9 @@ TextureImporter:
       name: eva_walk_8
       rect:
         serializedVersion: 2
-        x: 512
+        x: 768
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -319,8 +319,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 86f50d5695be479438d3c070f79f5ab6
-      internalID: -446639815
+      spriteID: 21b20b6a9cc6e6b46a7996ea4702d48e
+      internalID: 1091130265
       vertices: []
       indices: 
       edges: []
@@ -329,9 +329,9 @@ TextureImporter:
       name: eva_walk_9
       rect:
         serializedVersion: 2
-        x: 576
+        x: 864
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -341,8 +341,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 00c8ac41e8bd4514b82169d7bed57a9d
-      internalID: 1733598194
+      spriteID: af1dfa24b2c0f8d418aca4f1a0376c79
+      internalID: -1607416322
       vertices: []
       indices: 
       edges: []
@@ -351,9 +351,9 @@ TextureImporter:
       name: eva_walk_10
       rect:
         serializedVersion: 2
-        x: 640
+        x: 960
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -363,8 +363,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: eda931cc41a5c984586a257ab6977e7f
-      internalID: 1190133000
+      spriteID: 2a15d2932563f7d4e89a2615988e92de
+      internalID: -14380665
       vertices: []
       indices: 
       edges: []
@@ -373,9 +373,9 @@ TextureImporter:
       name: eva_walk_11
       rect:
         serializedVersion: 2
-        x: 704
+        x: 1056
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -385,8 +385,404 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3da7b5957bb5ac24c97f126509f445ad
-      internalID: -1756235268
+      spriteID: 3e63429b0c13eb548abbee5e447e628a
+      internalID: -464720813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eva_walk_12
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 36887d9b6a1e6914f86f2748492a9d7e
+      internalID: 459194030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eva_walk_13
+      rect:
+        serializedVersion: 2
+        x: 1248
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a96c5542517f87143a67ee585a829192
+      internalID: -1017401475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eva_walk_14
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 21b3354fa116f5542b63435f07719043
+      internalID: 1768365546
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eva_walk_15
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 139e0b3806fb4fe4a83d6b695ea43eff
+      internalID: 893682482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eva_walk_16
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5cec1701d956be84b897698ae5b7c17f
+      internalID: -2098804379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eva_walk_17
+      rect:
+        serializedVersion: 2
+        x: 1632
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ce00fdb21a51f5f48a603931dea72fdd
+      internalID: 1859308592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eva_walk_18
+      rect:
+        serializedVersion: 2
+        x: 1728
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dbb05f9dc1c2bd14da8dff6c4b37d34b
+      internalID: 551391688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eva_walk_19
+      rect:
+        serializedVersion: 2
+        x: 1824
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6a97861dc5606b74c9cf513c2e7fc986
+      internalID: -770242308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eva_walk_20
+      rect:
+        serializedVersion: 2
+        x: 1920
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6ea222c5383f4cd48bf1768de472557c
+      internalID: 1153295219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eva_walk_21
+      rect:
+        serializedVersion: 2
+        x: 2016
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a14763263c1c64c4dbb014683a576a3f
+      internalID: 1968315203
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eva_walk_22
+      rect:
+        serializedVersion: 2
+        x: 2112
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9abc598b723db6e4e96b16433ead6e72
+      internalID: 1451242215
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eva_walk_23
+      rect:
+        serializedVersion: 2
+        x: 2208
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a3c58ca9a38fc774a9fb395c07dc711c
+      internalID: -1408415366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eva_walk_24
+      rect:
+        serializedVersion: 2
+        x: 2304
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e7340c7fe6ba78a469aa17c2e0be76c3
+      internalID: 1250315240
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eva_walk_25
+      rect:
+        serializedVersion: 2
+        x: 2400
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 47123f4f025d95c4793f820a493a14d6
+      internalID: 1994339091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eva_walk_26
+      rect:
+        serializedVersion: 2
+        x: 2496
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9e4dd14faa8e3164793426d1401ca4ae
+      internalID: 904013200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eva_walk_27
+      rect:
+        serializedVersion: 2
+        x: 2592
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ea34d2dd381dfb94fa670f6381bafd3a
+      internalID: -1867938178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eva_walk_28
+      rect:
+        serializedVersion: 2
+        x: 2688
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 59d61cd4306f1944a87bc836c14eac64
+      internalID: 197803772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eva_walk_29
+      rect:
+        serializedVersion: 2
+        x: 2784
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e15dcd8e53dfbd442a586a6a2ea49b73
+      internalID: 1246445267
       vertices: []
       indices: 
       edges: []
@@ -405,18 +801,36 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      eva_walk_0: 6122306260975180467
-      eva_walk_1: 4569336006478560907
-      eva_walk_10: 1190133000
-      eva_walk_11: -1756235268
-      eva_walk_2: -1770494123989579211
-      eva_walk_3: -5143599532821102077
-      eva_walk_4: 3515647514682135945
-      eva_walk_5: -6249071104807104560
-      eva_walk_6: 141840245
-      eva_walk_7: 1342401623
-      eva_walk_8: -446639815
-      eva_walk_9: 1733598194
+      eva_walk_0: -353876078
+      eva_walk_1: 348267215
+      eva_walk_10: -14380665
+      eva_walk_11: -464720813
+      eva_walk_12: 459194030
+      eva_walk_13: -1017401475
+      eva_walk_14: 1768365546
+      eva_walk_15: 893682482
+      eva_walk_16: -2098804379
+      eva_walk_17: 1859308592
+      eva_walk_18: 551391688
+      eva_walk_19: -770242308
+      eva_walk_2: 1032401765
+      eva_walk_20: 1153295219
+      eva_walk_21: 1968315203
+      eva_walk_22: 1451242215
+      eva_walk_23: -1408415366
+      eva_walk_24: 1250315240
+      eva_walk_25: 1994339091
+      eva_walk_26: 904013200
+      eva_walk_27: -1867938178
+      eva_walk_28: 197803772
+      eva_walk_29: 1246445267
+      eva_walk_3: -1624995406
+      eva_walk_4: -526935820
+      eva_walk_5: 1645641832
+      eva_walk_6: -1003917296
+      eva_walk_7: -1452698262
+      eva_walk_8: 1091130265
+      eva_walk_9: -1607416322
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

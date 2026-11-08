@@ -57,7 +57,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 7
   spritePivot: {x: 0.5, y: 0}
-  spritePixelsToUnits: 32
+  spritePixelsToUnits: 22.857143
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -124,7 +124,7 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -134,7 +134,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 689914a56eede3c48bae2e8cd8cb8e21
+      spriteID: 74f1311d744abd8409cc1bb4ddd5d6ec
       internalID: -9005374885775334724
       vertices: []
       indices: 
@@ -144,9 +144,9 @@ TextureImporter:
       name: alex_shoot_run_1
       rect:
         serializedVersion: 2
-        x: 64
+        x: 96
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -156,7 +156,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 76c6b418e9236b94983c886b91efee39
+      spriteID: 2f044d5bcac13be44bec4c1ea71603e7
       internalID: -8538815582738997762
       vertices: []
       indices: 
@@ -166,9 +166,9 @@ TextureImporter:
       name: alex_shoot_run_2
       rect:
         serializedVersion: 2
-        x: 128
+        x: 192
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -178,7 +178,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a5cc1d586aac3014f83dbdbcaec3f45d
+      spriteID: 37375c13ef4b5dd469bd4ecde8fa14d1
       internalID: 1538242629
       vertices: []
       indices: 
@@ -188,9 +188,9 @@ TextureImporter:
       name: alex_shoot_run_3
       rect:
         serializedVersion: 2
-        x: 192
+        x: 288
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -200,7 +200,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8d7b40128a84d8642bdabf902ae47b0b
+      spriteID: 2e5c652f1748d7845900b3e4e7b6230c
       internalID: 738349464
       vertices: []
       indices: 
@@ -210,9 +210,9 @@ TextureImporter:
       name: alex_shoot_run_4
       rect:
         serializedVersion: 2
-        x: 256
+        x: 384
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -222,7 +222,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 67f50b3242bfa8a44903c3a84d795e9c
+      spriteID: 797fe28d6fa3cf348a1dbc0f97430606
       internalID: 1645222938
       vertices: []
       indices: 
@@ -232,9 +232,9 @@ TextureImporter:
       name: alex_shoot_run_5
       rect:
         serializedVersion: 2
-        x: 320
+        x: 480
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -244,7 +244,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9d5e8d05d0204a6418f82e65e194022a
+      spriteID: a118acf821e0f344c9d9121bceb3f721
       internalID: -835233333
       vertices: []
       indices: 
@@ -254,9 +254,9 @@ TextureImporter:
       name: alex_shoot_run_6
       rect:
         serializedVersion: 2
-        x: 384
+        x: 576
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -266,7 +266,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1d4a01a5efb5c3c4ea07571dd9aab2fb
+      spriteID: b1fb1094b57c6904ab7370d35fa3638c
       internalID: 2019064712
       vertices: []
       indices: 
@@ -276,9 +276,9 @@ TextureImporter:
       name: alex_shoot_run_7
       rect:
         serializedVersion: 2
-        x: 448
+        x: 672
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -288,7 +288,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 251af3617b0e349408eafe4ce5cd38b6
+      spriteID: c79f82d1183292b47879ba2bf2ae7a75
       internalID: 1080669051
       vertices: []
       indices: 

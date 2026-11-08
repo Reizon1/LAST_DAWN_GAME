@@ -54,7 +54,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 7
   spritePivot: {x: 0.5, y: 0}
-  spritePixelsToUnits: 32
+  spritePixelsToUnits: 22.857143
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -121,7 +121,7 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -131,7 +131,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3a3490461759f9f44b1acd4fa4e9ec29
+      spriteID: c70a7206a05faea44a21901d328e7f38
       internalID: -8489784630031915953
       vertices: []
       indices: 
@@ -141,9 +141,9 @@ TextureImporter:
       name: alex_shoot_recovery_1
       rect:
         serializedVersion: 2
-        x: 64
+        x: 96
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -153,7 +153,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 631a3e455998d544392035d6eec68240
+      spriteID: 3d7e1fc0610f7884cb131abe7b95f0cd
       internalID: -9041561603266753146
       vertices: []
       indices: 
@@ -163,31 +163,9 @@ TextureImporter:
       name: alex_shoot_recovery_2
       rect:
         serializedVersion: 2
-        x: 128
-        y: 0
-        width: 64
-        height: 64
-      alignment: 9
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 7a0c4230112e4b24b9a9d48ee03f2476
-      internalID: -1568999253
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: alex_shoot_recovery_3
-      rect:
-        serializedVersion: 2
         x: 192
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -197,8 +175,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0c9a38ce9993a66409edcd1da04ef062
-      internalID: -706346469
+      spriteID: 7e95ea0f677b16b478c388cbdf8715fc
+      internalID: -1568999253
       vertices: []
       indices: 
       edges: []
@@ -220,7 +198,6 @@ TextureImporter:
       alex_shoot_recovery_0: -8489784630031915953
       alex_shoot_recovery_1: -9041561603266753146
       alex_shoot_recovery_2: -1568999253
-      alex_shoot_recovery_3: -706346469
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

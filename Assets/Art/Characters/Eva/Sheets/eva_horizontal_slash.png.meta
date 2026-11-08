@@ -60,7 +60,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 7
   spritePivot: {x: 0.5, y: 0}
-  spritePixelsToUnits: 32
+  spritePixelsToUnits: 22.857143
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -127,7 +127,7 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -137,7 +137,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bb58249dc20eb894baac6c42fc4d25d5
+      spriteID: e976aa45bbfed934ea098fe280d15d7d
       internalID: 5578621790448738152
       vertices: []
       indices: 
@@ -147,9 +147,9 @@ TextureImporter:
       name: eva_horizontal_slash_1
       rect:
         serializedVersion: 2
-        x: 64
+        x: 96
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -159,7 +159,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9a7042351174eee4cb244366be05f687
+      spriteID: bebf26db40d94564695af9bcb41a65cb
       internalID: 6982497636886874829
       vertices: []
       indices: 
@@ -169,9 +169,9 @@ TextureImporter:
       name: eva_horizontal_slash_2
       rect:
         serializedVersion: 2
-        x: 128
+        x: 192
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -181,7 +181,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 27ac89ec8f72f2d48adcf16eb96c54b6
+      spriteID: a5261f1529d2ec54480579c8e979940c
       internalID: -7260007397725019700
       vertices: []
       indices: 
@@ -191,9 +191,9 @@ TextureImporter:
       name: eva_horizontal_slash_3
       rect:
         serializedVersion: 2
-        x: 192
+        x: 288
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -203,7 +203,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 25d994b290b3eb1439847f40170f5f5e
+      spriteID: 8ce4bc5fa19ec6245a91a1324c77cdb7
       internalID: -3904919176334867605
       vertices: []
       indices: 
@@ -213,9 +213,9 @@ TextureImporter:
       name: eva_horizontal_slash_4
       rect:
         serializedVersion: 2
-        x: 256
+        x: 384
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -225,7 +225,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b04c8fbd8ebfb7a4296dd6f26b421d93
+      spriteID: 11643c30e4afe664a95b1f36543028e9
       internalID: -526123869
       vertices: []
       indices: 
@@ -235,9 +235,9 @@ TextureImporter:
       name: eva_horizontal_slash_5
       rect:
         serializedVersion: 2
-        x: 320
+        x: 480
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -247,7 +247,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: eab8f3e8993f2604495005b4417e5159
+      spriteID: 7f52622cde2de844abeb6325515c2e6b
       internalID: -2036515649
       vertices: []
       indices: 
@@ -257,9 +257,9 @@ TextureImporter:
       name: eva_horizontal_slash_6
       rect:
         serializedVersion: 2
-        x: 384
+        x: 576
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -269,7 +269,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 62218a82331f0114cb93a7c8d8877e12
+      spriteID: 10cba9110900b2c4eba3523ac7f56af7
       internalID: 1801549132
       vertices: []
       indices: 
@@ -279,9 +279,9 @@ TextureImporter:
       name: eva_horizontal_slash_7
       rect:
         serializedVersion: 2
-        x: 448
+        x: 672
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -291,96 +291,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: eecaec747cf97474ab0f8e69a27aac10
+      spriteID: 59da5f6075839da4e93598508a51e6bc
       internalID: 759631825
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: eva_horizontal_slash_8
-      rect:
-        serializedVersion: 2
-        x: 512
-        y: 0
-        width: 64
-        height: 64
-      alignment: 9
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 365be9f640a640541965679db240269e
-      internalID: 175683349
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: eva_horizontal_slash_9
-      rect:
-        serializedVersion: 2
-        x: 576
-        y: 0
-        width: 64
-        height: 64
-      alignment: 9
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 3e0ec3b9bb883644187179b2bf3eb243
-      internalID: 1446421458
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: eva_horizontal_slash_10
-      rect:
-        serializedVersion: 2
-        x: 640
-        y: 0
-        width: 64
-        height: 64
-      alignment: 9
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e37ad0ac4da550e4d93ba81555da1c26
-      internalID: -1933134530
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: eva_horizontal_slash_11
-      rect:
-        serializedVersion: 2
-        x: 704
-        y: 0
-        width: 64
-        height: 64
-      alignment: 9
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0604d4507ef82cd408e05a5d1cd81f5a
-      internalID: 723158494
       vertices: []
       indices: 
       edges: []
@@ -401,16 +313,12 @@ TextureImporter:
     nameFileIdTable:
       eva_horizontal_slash_0: 5578621790448738152
       eva_horizontal_slash_1: 6982497636886874829
-      eva_horizontal_slash_10: -1933134530
-      eva_horizontal_slash_11: 723158494
       eva_horizontal_slash_2: -7260007397725019700
       eva_horizontal_slash_3: -3904919176334867605
       eva_horizontal_slash_4: -526123869
       eva_horizontal_slash_5: -2036515649
       eva_horizontal_slash_6: 1801549132
       eva_horizontal_slash_7: 759631825
-      eva_horizontal_slash_8: 175683349
-      eva_horizontal_slash_9: 1446421458
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

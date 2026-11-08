@@ -54,7 +54,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 7
   spritePivot: {x: 0.5, y: 0}
-  spritePixelsToUnits: 32
+  spritePixelsToUnits: 22.857143
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -121,7 +121,7 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -131,7 +131,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5110d42ea3bf06a46a745d7fa7ea23e7
+      spriteID: 08c14fbac1ff9de41abe5f8e87f4910b
       internalID: 2506678717506602578
       vertices: []
       indices: 
@@ -141,9 +141,9 @@ TextureImporter:
       name: eva_fall_1
       rect:
         serializedVersion: 2
-        x: 64
+        x: 96
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -153,7 +153,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 60191e6bccc999f4e8356e56a4cf01f0
+      spriteID: 86ffeb0af8a673546aabb599cb78eec0
       internalID: 176872321190469278
       vertices: []
       indices: 
@@ -163,9 +163,9 @@ TextureImporter:
       name: eva_fall_2
       rect:
         serializedVersion: 2
-        x: 128
+        x: 192
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -175,7 +175,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 929932224a7a3ba43b7a585cc4632cc3
+      spriteID: aeba824d856abd444bcc2afc79d5daf7
       internalID: -1936416838
       vertices: []
       indices: 
@@ -185,9 +185,9 @@ TextureImporter:
       name: eva_fall_3
       rect:
         serializedVersion: 2
-        x: 192
+        x: 288
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -197,52 +197,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 66135ee66678cd34eb0578ff582cf20c
+      spriteID: aa9556de8d151544da6a893a41837f54
       internalID: -929729637
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: eva_fall_4
-      rect:
-        serializedVersion: 2
-        x: 256
-        y: 0
-        width: 64
-        height: 64
-      alignment: 9
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 7d79a289579ad724dadfb324f0496de0
-      internalID: -1194650464
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: eva_fall_5
-      rect:
-        serializedVersion: 2
-        x: 320
-        y: 0
-        width: 64
-        height: 64
-      alignment: 9
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 42301c63c2a891b4b9833c639ad32ab6
-      internalID: 1055714574
       vertices: []
       indices: 
       edges: []
@@ -265,8 +221,6 @@ TextureImporter:
       eva_fall_1: 176872321190469278
       eva_fall_2: -1936416838
       eva_fall_3: -929729637
-      eva_fall_4: -1194650464
-      eva_fall_5: 1055714574
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

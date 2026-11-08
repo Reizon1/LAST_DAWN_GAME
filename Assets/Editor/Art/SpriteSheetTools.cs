@@ -16,24 +16,42 @@ namespace LastDawn.EditorTools.Art
     /// </summary>
     public static class SpriteSheetTools
     {
-        /// <summary>Tamaño de lienzo por fotograma según la carpeta (Personajes_Animaciones.md §8.4).</summary>
+        /// <summary>
+        /// Escala de Alex y Eva: su arte definitivo mide 40 px de alto y se muestra a 56 px (1,75 u, §8.5) para no
+        /// cambiar el colisionador ni la jugabilidad (decisión del usuario, nov. 2026). 32 / 1,4 ≈ 22,86 PPU.
+        /// </summary>
+        public const float CharacterPixelsPerUnit = 32f / 1.4f;
+
+        /// <summary>Tamaño de lienzo por fotograma según la carpeta (Personajes_Animaciones.md §8.4).
+        /// Alex y Eva: 96×64, ancho de sobra para la katana extendida (Tools/art/import_characters.py).</summary>
         public static Vector2Int CanvasFor(string assetPath)
         {
             if (assetPath.Contains("/MutatedRat/")) return new Vector2Int(48, 32);
             if (assetPath.Contains("/GiantCockroach/")) return new Vector2Int(64, 40);
+            if (IsCharacter(assetPath)) return new Vector2Int(96, 64);
             return new Vector2Int(64, 64);
         }
+
+        /// <summary>Pixels Per Unit de una hoja: 32 en general y <see cref="CharacterPixelsPerUnit"/> para Alex y Eva.</summary>
+        public static float PixelsPerUnitFor(string assetPath) =>
+            IsCharacter(assetPath) ? CharacterPixelsPerUnit : SpriteImportPostprocessor.PixelsPerUnit;
+
+        static bool IsCharacter(string assetPath) => assetPath.Contains("/Characters/") && assetPath.Contains("/Sheets/");
 
         /// <summary>Corta un spritesheet horizontal/en rejilla en fotogramas del lienzo de su personaje. Devuelve el número de fotogramas.</summary>
         public static int Slice(string assetPath)
         {
             var importer = (TextureImporter)AssetImporter.GetAtPath(assetPath);
             importer.spriteImportMode = SpriteImportMode.Multiple;
+            importer.spritePixelsPerUnit = PixelsPerUnitFor(assetPath);
+            // Las hojas largas (p. ej. 35 fotogramas de 96 px) superan los 2048 px por defecto: sin esto Unity las
+            // reduciría y los fotogramas dejarían de coincidir con el lienzo.
+            importer.maxTextureSize = 8192;
             importer.SaveAndReimport();
-            var tex = AssetDatabase.LoadAssetAtPath<Texture2D>(assetPath);
+            importer.GetSourceTextureWidthAndHeight(out var width, out var height);
             var cell = CanvasFor(assetPath);
-            var cols = tex.width / cell.x;
-            var rows = tex.height / cell.y;
+            var cols = width / cell.x;
+            var rows = height / cell.y;
             var baseName = System.IO.Path.GetFileNameWithoutExtension(assetPath);
             var rects = new List<SpriteRect>();
             var i = 0;

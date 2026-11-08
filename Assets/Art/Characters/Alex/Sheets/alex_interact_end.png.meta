@@ -54,7 +54,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 7
   spritePivot: {x: 0.5, y: 0}
-  spritePixelsToUnits: 32
+  spritePixelsToUnits: 22.857143
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -121,7 +121,7 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -131,7 +131,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1df233f1208fa7344bc8ff8958425093
+      spriteID: a2889bd7936a3164a8b3d887b4100047
       internalID: 6894683029457399173
       vertices: []
       indices: 
@@ -141,9 +141,9 @@ TextureImporter:
       name: alex_interact_end_1
       rect:
         serializedVersion: 2
-        x: 64
+        x: 96
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -153,7 +153,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 74d7c9fab36fc124daadb721fa4f16ac
+      spriteID: 5b0b75cf8c4b1134cb1c915f2baf0039
       internalID: 7535482215248020428
       vertices: []
       indices: 
@@ -163,9 +163,9 @@ TextureImporter:
       name: alex_interact_end_2
       rect:
         serializedVersion: 2
-        x: 128
+        x: 192
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -175,7 +175,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 62d41dbaaba307b4386c99deef668db4
+      spriteID: 6dc780e58d3f20d4aa66fc51e73e0cea
       internalID: -605903003
       vertices: []
       indices: 
@@ -185,9 +185,9 @@ TextureImporter:
       name: alex_interact_end_3
       rect:
         serializedVersion: 2
-        x: 192
+        x: 288
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -197,8 +197,30 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9f05e46211f9f7c40af80af0a0caf2c1
+      spriteID: f5abb6604debd7b48835d63bb687f090
       internalID: -1939724226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: alex_interact_end_4
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0ed9d72da0b6a104ab9e43f723b470be
+      internalID: 526073802
       vertices: []
       indices: 
       edges: []
@@ -221,6 +243,7 @@ TextureImporter:
       alex_interact_end_1: 7535482215248020428
       alex_interact_end_2: -605903003
       alex_interact_end_3: -1939724226
+      alex_interact_end_4: 526073802
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

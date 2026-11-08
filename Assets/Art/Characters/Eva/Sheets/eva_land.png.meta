@@ -54,7 +54,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 7
   spritePivot: {x: 0.5, y: 0}
-  spritePixelsToUnits: 32
+  spritePixelsToUnits: 22.857143
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -121,7 +121,7 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -131,7 +131,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1c60d58bf83778b4898e31602a35d397
+      spriteID: 1d55a4d8e858538408a7549988c83290
       internalID: 6601740170998425632
       vertices: []
       indices: 
@@ -141,9 +141,9 @@ TextureImporter:
       name: eva_land_1
       rect:
         serializedVersion: 2
-        x: 64
+        x: 96
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -153,7 +153,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9462cc322b0dc6548b7e4092361905d9
+      spriteID: 9073d7d0f63a4a4458787bda5e0a4777
       internalID: -8715878190500576964
       vertices: []
       indices: 
@@ -163,9 +163,9 @@ TextureImporter:
       name: eva_land_2
       rect:
         serializedVersion: 2
-        x: 128
+        x: 192
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -175,7 +175,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1a6ee2d2d6b35af4c90b6b97be318899
+      spriteID: 5fc395f413a1d6544ac7ac545826dc58
       internalID: -947159993
       vertices: []
       indices: 
@@ -185,9 +185,9 @@ TextureImporter:
       name: eva_land_3
       rect:
         serializedVersion: 2
-        x: 192
+        x: 288
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -197,52 +197,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: da399631f47516444bc5f46fd0c0e9df
+      spriteID: a8c426845e3a9b540b6c482fc2f9d100
       internalID: 1529867455
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: eva_land_4
-      rect:
-        serializedVersion: 2
-        x: 256
-        y: 0
-        width: 64
-        height: 64
-      alignment: 9
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a9c4e8678d8ed4c4f96535fc4b78b0a2
-      internalID: 2144024653
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: eva_land_5
-      rect:
-        serializedVersion: 2
-        x: 320
-        y: 0
-        width: 64
-        height: 64
-      alignment: 9
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 9299e7c26de9aef47a7210385d2e9592
-      internalID: 1774750613
       vertices: []
       indices: 
       edges: []
@@ -265,8 +221,6 @@ TextureImporter:
       eva_land_1: -8715878190500576964
       eva_land_2: -947159993
       eva_land_3: 1529867455
-      eva_land_4: 2144024653
-      eva_land_5: 1774750613
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

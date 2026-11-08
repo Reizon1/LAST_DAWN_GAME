@@ -5,7 +5,7 @@
 **Estilo visual:** Pixel art detallado Hi-Bit  
 **Tipo de juego:** Acción y plataformas 2D cooperativo local  
 **Personajes principales:** Alex y Eva  
-**Estado:** Documento de diseño y planificación. Todavía no se han generado ni integrado los sprites o las animaciones.
+**Estado:** Arte definitivo de Alex y Eva integrado (noviembre de 2026). Ver «Integración del arte definitivo» más abajo.
 
 ---
 
@@ -18,6 +18,33 @@
 | Interacción cooperativa | Se mantiene pulsado el botón de interactuar mientras dura la operación, así que la animación Interact necesita inicio, bucle y salida. |
 | Controles | Teclado compartido para dos jugadores, sin mandos (ver «Nivel1Bunker.md», sección 11). |
 | Escala y resolución | 640×360 px de referencia y 32 PPU (ver sección 8.5). |
+
+---
+
+## Integración del arte definitivo (noviembre de 2026)
+
+El arte entregado por el usuario (zip «Personajes e Animaciones») se integra con `Tools/art/import_characters.py`. Los originales, sin modificar, están en `Tools/art/source/personajes`.
+
+- **Asignación:** la tiradora con abrigo y pistola de plasma es Alex; el combatiente con katana es Eva (§3: el arma define el personaje).
+- **Píxeles:** el arte nativo mide 32×40 px por fotograma. Varias hojas llegaron ampliadas a escalas no enteras; el script recupera los píxeles originales y solo usa la mitad de cada hoja que mira a la derecha (el juego voltea con flipX).
+- **Escala:** el personaje mide 40 px y se muestra a 1,75 u (56 px de pantalla) con 22,86 PPU, para no cambiar el colisionador ni la jugabilidad (decisión del usuario). Lienzo de 96×64 px con los pies en el borde inferior.
+- **Agacharse:** ahora tiene tres estados, como la interacción: `Crouch_Start` (bajar), `Crouch` (bucle) y `Crouch_End` (levantarse).
+- **Para ajustar una animación:** se cambia la tabla `CLIPS` del script (fotogramas, fps y eventos), se ejecuta y se reconstruye el nivel.
+
+| Clip | Origen en el zip |
+|---|---|
+| Idle, Walk | Hojas de idle y caminata de cada personaje |
+| Run | La caminata a más fps (no hay hoja de carrera) |
+| Jump, Fall, Land | Hoja de salto: impulso, tramo en el aire y aterrizaje |
+| Crouch (y Shoot Crouch de Alex) | Hoja de agacharse: bajar, bucle y levantarse |
+| Shoot Pistol, Aim, Recovery | Hoja de disparo de Alex |
+| Shoot Walk / Shoot Run | Torso del disparo sobre las piernas de la caminata |
+| Shoot Jump | Fotogramas del salto con la pistola al frente |
+| Horizontal Slash, Air Slash, Attack Recovery | Hoja de ataque de Eva; impacto con chispas a 0,08 s |
+| Take Damage, Death | Alex: hoja «Muerte y daño». Eva: hoja de muerte (los primeros fotogramas de tambaleo sirven como daño) |
+| Interact (inicio, bucle, salida) | Hoja de agacharse: no hay hoja de interacción |
+
+**Faltan en el arte entregado (provisional hasta que exista):** carrera, interacción, daño de Eva, tajo aéreo propio y disparo en carrera o agachado.
 
 ---
 

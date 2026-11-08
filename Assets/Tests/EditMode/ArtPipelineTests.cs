@@ -26,7 +26,7 @@ namespace LastDawn.Tests.EditMode
                          AnimParams.Attack, AnimParams.Hurt, AnimParams.Dead, AnimParams.Interacting, AnimParams.Crouched })
                 Assert.Contains(required, p);
             var states = AnimatorBuilder.StateNames(c).ToList();
-            foreach (var s in new[] { "Idle", "Walk", "Run", "Jump", "Fall", "Land", "TakeDamage", "Death", "Interact_Start", "Interact_Loop", "Interact_End", "Crouch" })
+            foreach (var s in new[] { "Idle", "Walk", "Run", "Jump", "Fall", "Land", "TakeDamage", "Death", "Interact_Start", "Interact_Loop", "Interact_End", "Crouch", "Crouch_Start", "Crouch_End" })
                 Assert.Contains(s, states);
             if (name == "Alex")
                 foreach (var s in new[] { "ShootPistol", "ShootWalk", "ShootRun", "ShootJump", "ShootRecovery", "ShootCrouch" }) Assert.Contains(s, states);
@@ -65,20 +65,20 @@ namespace LastDawn.Tests.EditMode
             const string folder = "Assets/Art/Characters/Alex/Sheets";
             var path = folder + "/test_sheet_tmp.png";
             Directory.CreateDirectory(folder);
-            var tex = new Texture2D(192, 64);
+            var tex = new Texture2D(288, 64);
             File.WriteAllBytes(path, tex.EncodeToPNG());
             Object.DestroyImmediate(tex);
             AssetDatabase.ImportAsset(path);
             try
             {
                 var importer = (TextureImporter)AssetImporter.GetAtPath(path);
-                Assert.AreEqual(32f, importer.spritePixelsPerUnit);
+                Assert.AreEqual(SpriteSheetTools.CharacterPixelsPerUnit, importer.spritePixelsPerUnit, 1e-4f);
                 Assert.AreEqual(FilterMode.Point, importer.filterMode);
                 Assert.AreEqual(TextureImporterCompression.Uncompressed, importer.textureCompression);
-                Assert.AreEqual(3, SpriteSheetTools.Slice(path), "3 fotogramas de 64×64");
+                Assert.AreEqual(3, SpriteSheetTools.Slice(path), "3 fotogramas de 96×64");
                 var sprites = AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>().ToList();
                 Assert.AreEqual(3, sprites.Count);
-                foreach (var s in sprites) Assert.AreEqual(new Vector2(32f, 0f), s.pivot, "pivote en los pies");
+                foreach (var s in sprites) Assert.AreEqual(new Vector2(48f, 0f), s.pivot, "pivote en los pies");
                 var clip = new AnimationClip();
                 Assert.AreEqual(3, SpriteSheetTools.FillClip(clip, path));
                 Object.DestroyImmediate(clip);

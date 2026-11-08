@@ -22,20 +22,26 @@ AnimationClip:
     curve:
     - time: 0
       value: {fileID: -4230095160559676790, guid: 2b4819e17eab1f94dbd95d723b402be8, type: 3}
-    - time: 0.0625
+    - time: 0.055555556
       value: {fileID: 5840085396534601138, guid: 2b4819e17eab1f94dbd95d723b402be8, type: 3}
-    - time: 0.125
+    - time: 0.11111111
       value: {fileID: 86418544, guid: 2b4819e17eab1f94dbd95d723b402be8, type: 3}
-    - time: 0.1875
+    - time: 0.16666667
       value: {fileID: 2030705099, guid: 2b4819e17eab1f94dbd95d723b402be8, type: 3}
-    - time: 0.25
-      value: {fileID: 2030705099, guid: 2b4819e17eab1f94dbd95d723b402be8, type: 3}
+    - time: 0.22222222
+      value: {fileID: -1263523217, guid: 2b4819e17eab1f94dbd95d723b402be8, type: 3}
+    - time: 0.2777778
+      value: {fileID: -446555829, guid: 2b4819e17eab1f94dbd95d723b402be8, type: 3}
+    - time: 0.33333334
+      value: {fileID: 1985487005, guid: 2b4819e17eab1f94dbd95d723b402be8, type: 3}
+    - time: 0.3888889
+      value: {fileID: 1985487005, guid: 2b4819e17eab1f94dbd95d723b402be8, type: 3}
     attribute: m_Sprite
     path: 
     classID: 212
     script: {fileID: 0}
     flags: 2
-  m_SampleRate: 16
+  m_SampleRate: 18
   m_WrapMode: 0
   m_Bounds:
     m_Center: {x: 0, y: 0, z: 0}
@@ -56,13 +62,16 @@ AnimationClip:
     - {fileID: 5840085396534601138, guid: 2b4819e17eab1f94dbd95d723b402be8, type: 3}
     - {fileID: 86418544, guid: 2b4819e17eab1f94dbd95d723b402be8, type: 3}
     - {fileID: 2030705099, guid: 2b4819e17eab1f94dbd95d723b402be8, type: 3}
-    - {fileID: 2030705099, guid: 2b4819e17eab1f94dbd95d723b402be8, type: 3}
+    - {fileID: -1263523217, guid: 2b4819e17eab1f94dbd95d723b402be8, type: 3}
+    - {fileID: -446555829, guid: 2b4819e17eab1f94dbd95d723b402be8, type: 3}
+    - {fileID: 1985487005, guid: 2b4819e17eab1f94dbd95d723b402be8, type: 3}
+    - {fileID: 1985487005, guid: 2b4819e17eab1f94dbd95d723b402be8, type: 3}
   m_AnimationClipSettings:
     serializedVersion: 2
     m_AdditiveReferencePoseClip: {fileID: 0}
     m_AdditiveReferencePoseTime: 0
     m_StartTime: 0
-    m_StopTime: 0.3125
+    m_StopTime: 0.44444445
     m_OrientationOffsetY: 0
     m_Level: 0
     m_CycleOffset: 0

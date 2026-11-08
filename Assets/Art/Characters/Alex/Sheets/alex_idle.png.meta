@@ -60,7 +60,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 7
   spritePivot: {x: 0.5, y: 0}
-  spritePixelsToUnits: 32
+  spritePixelsToUnits: 22.857143
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -127,7 +127,7 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -137,7 +137,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 935c1261dd3956a43a3fa396dc50160a
+      spriteID: a570cb29cb5cfe149be2301733a143ea
       internalID: -2724827099777396447
       vertices: []
       indices: 
@@ -147,9 +147,9 @@ TextureImporter:
       name: alex_idle_1
       rect:
         serializedVersion: 2
-        x: 64
+        x: 96
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -159,7 +159,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d1496d6d05b87e540a6e2b6226f5bd04
+      spriteID: 33658dc0a92803e44a36bc3bff9ec5b3
       internalID: -7969659037498466372
       vertices: []
       indices: 
@@ -169,9 +169,9 @@ TextureImporter:
       name: alex_idle_2
       rect:
         serializedVersion: 2
-        x: 128
+        x: 192
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -181,7 +181,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3b6b83bc2aea2c24fac26fe317092a73
+      spriteID: e2a4f06f8c5c7f74eb6f08fd374858fc
       internalID: -9121242707517424378
       vertices: []
       indices: 
@@ -191,9 +191,9 @@ TextureImporter:
       name: alex_idle_3
       rect:
         serializedVersion: 2
-        x: 192
+        x: 288
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -203,7 +203,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0960d358e7aa5fe448682132fb9761d1
+      spriteID: 462fe68ef31b33d489c45f0d91eef4c2
       internalID: 174300310272252508
       vertices: []
       indices: 
@@ -213,9 +213,9 @@ TextureImporter:
       name: alex_idle_4
       rect:
         serializedVersion: 2
-        x: 256
+        x: 384
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -225,7 +225,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7563f7b61a6c0cc49bd26ee0d1dfd775
+      spriteID: 1a1ae01875cb72349b34565405dc785f
       internalID: 367466146
       vertices: []
       indices: 
@@ -235,9 +235,9 @@ TextureImporter:
       name: alex_idle_5
       rect:
         serializedVersion: 2
-        x: 320
+        x: 480
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -247,7 +247,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2eaf8c08d5f05084a90ea42be5e19a19
+      spriteID: c2c3341f3fe633346942887195e93fe9
       internalID: 1760797107
       vertices: []
       indices: 
@@ -257,9 +257,9 @@ TextureImporter:
       name: alex_idle_6
       rect:
         serializedVersion: 2
-        x: 384
+        x: 576
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -269,7 +269,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2649fc2bf86e63f4785809d8c3c73c27
+      spriteID: c575fa4947a39dc4ba76672a504a08bc
       internalID: 636907586
       vertices: []
       indices: 
@@ -279,9 +279,9 @@ TextureImporter:
       name: alex_idle_7
       rect:
         serializedVersion: 2
-        x: 448
+        x: 672
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -291,96 +291,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c4581d4eea4c40941bbbad2c44198e4f
+      spriteID: 48c248c0dca9a3e44a3149ca6295cc52
       internalID: -1282761989
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: alex_idle_8
-      rect:
-        serializedVersion: 2
-        x: 512
-        y: 0
-        width: 64
-        height: 64
-      alignment: 9
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8ce3bcf640fb3a54c90735545c5ede14
-      internalID: 1383961317
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: alex_idle_9
-      rect:
-        serializedVersion: 2
-        x: 576
-        y: 0
-        width: 64
-        height: 64
-      alignment: 9
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 7c17c51368d231f4c8e8554279fa7887
-      internalID: 259898598
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: alex_idle_10
-      rect:
-        serializedVersion: 2
-        x: 640
-        y: 0
-        width: 64
-        height: 64
-      alignment: 9
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c485b7051c4905440addb0e9ff6c3959
-      internalID: -410001158
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: alex_idle_11
-      rect:
-        serializedVersion: 2
-        x: 704
-        y: 0
-        width: 64
-        height: 64
-      alignment: 9
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c997c9927b9c4314ab0aa8e8fd5723cd
-      internalID: 1852262974
       vertices: []
       indices: 
       edges: []
@@ -401,16 +313,12 @@ TextureImporter:
     nameFileIdTable:
       alex_idle_0: -2724827099777396447
       alex_idle_1: -7969659037498466372
-      alex_idle_10: -410001158
-      alex_idle_11: 1852262974
       alex_idle_2: -9121242707517424378
       alex_idle_3: 174300310272252508
       alex_idle_4: 367466146
       alex_idle_5: 1760797107
       alex_idle_6: 636907586
       alex_idle_7: -1282761989
-      alex_idle_8: 1383961317
-      alex_idle_9: 259898598
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

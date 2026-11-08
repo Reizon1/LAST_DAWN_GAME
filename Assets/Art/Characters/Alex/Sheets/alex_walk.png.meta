@@ -66,7 +66,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 7
   spritePivot: {x: 0.5, y: 0}
-  spritePixelsToUnits: 32
+  spritePixelsToUnits: 22.857143
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -133,7 +133,7 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -143,7 +143,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: afdd6a69ed8609f4fb3d81836f1fa8c2
+      spriteID: 8e667efa8155f734b8c5aa3375d2d690
       internalID: 1054234538055238516
       vertices: []
       indices: 
@@ -153,9 +153,9 @@ TextureImporter:
       name: alex_walk_1
       rect:
         serializedVersion: 2
-        x: 64
+        x: 96
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -165,7 +165,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8021039956b1a774ebf9fcae8d7e7762
+      spriteID: 62909529af449344e9b1f2e326dc0638
       internalID: 4765146978179278519
       vertices: []
       indices: 
@@ -175,9 +175,9 @@ TextureImporter:
       name: alex_walk_2
       rect:
         serializedVersion: 2
-        x: 128
+        x: 192
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -187,7 +187,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 670a32b9f4d605149a5f6ca6c2756927
+      spriteID: 4e01250be1751cd49a8c7b7f433ef91a
       internalID: 8720258983469473965
       vertices: []
       indices: 
@@ -197,9 +197,9 @@ TextureImporter:
       name: alex_walk_3
       rect:
         serializedVersion: 2
-        x: 192
+        x: 288
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -209,7 +209,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c7e367e1e0068d54cb57fad6fd8a5e27
+      spriteID: d8067d85ac623fc47b8113621333c13a
       internalID: -5211979582070052332
       vertices: []
       indices: 
@@ -219,9 +219,9 @@ TextureImporter:
       name: alex_walk_4
       rect:
         serializedVersion: 2
-        x: 256
+        x: 384
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -231,7 +231,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 992f2f62e09827c40a1a8f6f5b257ef2
+      spriteID: b5e96206f38c68744ab3ec4f3d0abe77
       internalID: -2986073240855950587
       vertices: []
       indices: 
@@ -241,9 +241,9 @@ TextureImporter:
       name: alex_walk_5
       rect:
         serializedVersion: 2
-        x: 320
+        x: 480
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -253,7 +253,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5157f062c79f77a4680d5bcd14503fca
+      spriteID: fa651658018c7044db0169e314570ab3
       internalID: -8157906084922223740
       vertices: []
       indices: 
@@ -263,9 +263,9 @@ TextureImporter:
       name: alex_walk_6
       rect:
         serializedVersion: 2
-        x: 384
+        x: 576
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -275,7 +275,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e3c79bf38f872b04b8d8a931dde0f51d
+      spriteID: f64fef07d1736c54cb0fa78cb3e5c252
       internalID: -145091532
       vertices: []
       indices: 
@@ -285,9 +285,9 @@ TextureImporter:
       name: alex_walk_7
       rect:
         serializedVersion: 2
-        x: 448
+        x: 672
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -297,7 +297,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 904da4ff32dd1c949b6b3f466f6353c7
+      spriteID: 1b50e1e253407064395313a2ff43aa5f
       internalID: -2098329011
       vertices: []
       indices: 
@@ -307,9 +307,9 @@ TextureImporter:
       name: alex_walk_8
       rect:
         serializedVersion: 2
-        x: 512
+        x: 768
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -319,7 +319,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 400eea71ec217c54dbd6eb2c728a080e
+      spriteID: d3147e45fadb67548b67398021a4861d
       internalID: 288895332
       vertices: []
       indices: 
@@ -329,9 +329,9 @@ TextureImporter:
       name: alex_walk_9
       rect:
         serializedVersion: 2
-        x: 576
+        x: 864
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -341,7 +341,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 300271977a9e24d42bab4a19827e9ee1
+      spriteID: acd809ec342360f4dbcb5c8a73bb01d7
       internalID: 1378135074
       vertices: []
       indices: 
@@ -351,9 +351,9 @@ TextureImporter:
       name: alex_walk_10
       rect:
         serializedVersion: 2
-        x: 640
+        x: 960
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -363,7 +363,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 41f1e8af53439324eade9b9a6cd67eb7
+      spriteID: 4b87905ef1d260d43982da59d3ef3b0f
       internalID: -1976432271
       vertices: []
       indices: 
@@ -373,9 +373,9 @@ TextureImporter:
       name: alex_walk_11
       rect:
         serializedVersion: 2
-        x: 704
+        x: 1056
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -385,8 +385,96 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3bb0e45686eea024fb7103effe69926a
+      spriteID: 4da329612552bb9498fd5924d6a4d755
       internalID: -1873880909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: alex_walk_12
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2dfbcb877db047a4ea8b730b15db601a
+      internalID: -1991940646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: alex_walk_13
+      rect:
+        serializedVersion: 2
+        x: 1248
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f403a45ef81b33d4194633ac6101fe21
+      internalID: 1765143871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: alex_walk_14
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 44f999b8ef76b6d46a0d951d5f726c70
+      internalID: -1843775327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: alex_walk_15
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 50b0fb630cde5f94b8c6a51d35f59fd7
+      internalID: -1958405603
       vertices: []
       indices: 
       edges: []
@@ -409,6 +497,10 @@ TextureImporter:
       alex_walk_1: 4765146978179278519
       alex_walk_10: -1976432271
       alex_walk_11: -1873880909
+      alex_walk_12: -1991940646
+      alex_walk_13: 1765143871
+      alex_walk_14: -1843775327
+      alex_walk_15: -1958405603
       alex_walk_2: 8720258983469473965
       alex_walk_3: -5211979582070052332
       alex_walk_4: -2986073240855950587

@@ -54,7 +54,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 7
   spritePivot: {x: 0.5, y: 0}
-  spritePixelsToUnits: 32
+  spritePixelsToUnits: 22.857143
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -121,7 +121,7 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -131,7 +131,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9dd2bfcc95e610749aaaedf03c6502a9
+      spriteID: 719e5360937006a4aaea6b8133b28f04
       internalID: -8900784037785189133
       vertices: []
       indices: 
@@ -141,9 +141,9 @@ TextureImporter:
       name: eva_interact_loop_1
       rect:
         serializedVersion: 2
-        x: 64
+        x: 96
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -153,7 +153,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f69bd857abb838a47aba8b0909f23f07
+      spriteID: 2ef14be0aa8e2c64ea2b9d8e68d774fe
       internalID: -8608652813526186533
       vertices: []
       indices: 
@@ -163,9 +163,9 @@ TextureImporter:
       name: eva_interact_loop_2
       rect:
         serializedVersion: 2
-        x: 128
+        x: 192
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -175,7 +175,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9243bbaa9bf5bc74fac61ce85a6efaf0
+      spriteID: a76f1954a3911ad449efa8df97c1807b
       internalID: 1525516626
       vertices: []
       indices: 
@@ -185,9 +185,9 @@ TextureImporter:
       name: eva_interact_loop_3
       rect:
         serializedVersion: 2
-        x: 192
+        x: 288
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -197,7 +197,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3ae197cd3cf3ad449b8507ade62913c3
+      spriteID: cc9c9477c47f23b459b37e6db6c7cc21
       internalID: -659789881
       vertices: []
       indices: 
@@ -207,9 +207,9 @@ TextureImporter:
       name: eva_interact_loop_4
       rect:
         serializedVersion: 2
-        x: 256
+        x: 384
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -219,7 +219,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: eb3cd06f661b8f541acc74ea796ab3b8
+      spriteID: 93e88e1da827a1e48bb7c97713018226
       internalID: -86237702
       vertices: []
       indices: 
@@ -229,9 +229,9 @@ TextureImporter:
       name: eva_interact_loop_5
       rect:
         serializedVersion: 2
-        x: 320
+        x: 480
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -241,7 +241,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8ee8be758bcbf95408d61133d5e6b969
+      spriteID: 2bfc37e3d70398547af90cee3a19fda1
       internalID: -2143257811
       vertices: []
       indices: 
@@ -251,9 +251,9 @@ TextureImporter:
       name: eva_interact_loop_6
       rect:
         serializedVersion: 2
-        x: 384
+        x: 576
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -263,7 +263,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: faa0a42828e712d4aaa5eb5fc8624a54
+      spriteID: 134d8c5186256ab4a8fa40f7507609ab
       internalID: -1061131881
       vertices: []
       indices: 
@@ -273,9 +273,9 @@ TextureImporter:
       name: eva_interact_loop_7
       rect:
         serializedVersion: 2
-        x: 448
+        x: 672
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -285,8 +285,96 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0fbb36d46da55554daf90e21b5fc2157
+      spriteID: 882d5f7f8233bc5458f8559134b0e87c
       internalID: -448266756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eva_interact_loop_8
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aab422a11299a984986f6d9988b83867
+      internalID: 262696542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eva_interact_loop_9
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 099b2333ffb3033489c26667beae5c84
+      internalID: -165695020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eva_interact_loop_10
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ecf1bb22fd30a8648b07138f45f2bc79
+      internalID: 962489373
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eva_interact_loop_11
+      rect:
+        serializedVersion: 2
+        x: 1056
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 91d347ed6aad99d4fbc7fb4564b0fed0
+      internalID: 394063774
       vertices: []
       indices: 
       edges: []
@@ -307,12 +395,16 @@ TextureImporter:
     nameFileIdTable:
       eva_interact_loop_0: -8900784037785189133
       eva_interact_loop_1: -8608652813526186533
+      eva_interact_loop_10: 962489373
+      eva_interact_loop_11: 394063774
       eva_interact_loop_2: 1525516626
       eva_interact_loop_3: -659789881
       eva_interact_loop_4: -86237702
       eva_interact_loop_5: -2143257811
       eva_interact_loop_6: -1061131881
       eva_interact_loop_7: -448266756
+      eva_interact_loop_8: 262696542
+      eva_interact_loop_9: -165695020
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

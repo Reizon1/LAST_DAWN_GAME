@@ -54,7 +54,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 7
   spritePivot: {x: 0.5, y: 0}
-  spritePixelsToUnits: 32
+  spritePixelsToUnits: 22.857143
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -121,7 +121,7 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -131,7 +131,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1969c9be94bc04547b23c80577dfdf1e
+      spriteID: 65dfea1f8b05c48478339c7c524cc144
       internalID: -7444779524398661344
       vertices: []
       indices: 
@@ -141,9 +141,9 @@ TextureImporter:
       name: alex_damage_1
       rect:
         serializedVersion: 2
-        x: 64
+        x: 96
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -153,7 +153,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b706820eb15965f4ea7ebd437b475570
+      spriteID: b521494d3d760134bb2649a3d1a50757
       internalID: 2554079427346052685
       vertices: []
       indices: 
@@ -163,9 +163,9 @@ TextureImporter:
       name: alex_damage_2
       rect:
         serializedVersion: 2
-        x: 128
+        x: 192
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -175,7 +175,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e606b3cf3605f02439ab6f1b565be3cd
+      spriteID: d9cb1fdc4028df049a1ef29430a25cb0
       internalID: -529049697
       vertices: []
       indices: 
@@ -185,9 +185,9 @@ TextureImporter:
       name: alex_damage_3
       rect:
         serializedVersion: 2
-        x: 192
+        x: 288
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -197,52 +197,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 27524824c4d2b844390fc4b81fe90089
+      spriteID: 1919a880d8a275f4c9a4f8f5d9ad4e2a
       internalID: -1790074424
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: alex_damage_4
-      rect:
-        serializedVersion: 2
-        x: 256
-        y: 0
-        width: 64
-        height: 64
-      alignment: 9
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ab39bb4b9ee9aac47ae5a72f0994fdbd
-      internalID: -603539960
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: alex_damage_5
-      rect:
-        serializedVersion: 2
-        x: 320
-        y: 0
-        width: 64
-        height: 64
-      alignment: 9
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 7d2d0a6ec7028b142b5cd51a7847ecce
-      internalID: 1092878658
       vertices: []
       indices: 
       edges: []
@@ -265,8 +221,6 @@ TextureImporter:
       alex_damage_1: 2554079427346052685
       alex_damage_2: -529049697
       alex_damage_3: -1790074424
-      alex_damage_4: -603539960
-      alex_damage_5: 1092878658
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -54,7 +54,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 7
   spritePivot: {x: 0.5, y: 0}
-  spritePixelsToUnits: 32
+  spritePixelsToUnits: 22.857143
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -121,7 +121,7 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -131,7 +131,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ef2512207feaa0e40a9297a382c9153d
+      spriteID: b2839400e66a66d4e918412182366db2
       internalID: -3157889725189667620
       vertices: []
       indices: 
@@ -141,9 +141,9 @@ TextureImporter:
       name: alex_shoot_crouch_1
       rect:
         serializedVersion: 2
-        x: 64
+        x: 96
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -153,7 +153,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6cfa644fb2f14af42b6c427b05c9e10e
+      spriteID: 32555f5149273034f8ad7c65a79ea031
       internalID: 3612065038343115848
       vertices: []
       indices: 
@@ -163,31 +163,9 @@ TextureImporter:
       name: alex_shoot_crouch_2
       rect:
         serializedVersion: 2
-        x: 128
-        y: 0
-        width: 64
-        height: 64
-      alignment: 9
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 6a2c785b821d17f4488a400702a1da62
-      internalID: 108103586
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: alex_shoot_crouch_3
-      rect:
-        serializedVersion: 2
         x: 192
         y: 0
-        width: 64
+        width: 96
         height: 64
       alignment: 9
       pivot: {x: 0.5, y: 0}
@@ -197,52 +175,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f474381eb9c62d846a6634620a45bf65
-      internalID: 1802528166
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: alex_shoot_crouch_4
-      rect:
-        serializedVersion: 2
-        x: 256
-        y: 0
-        width: 64
-        height: 64
-      alignment: 9
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 9cf4bb08f4ca22d469505878b9d8aae6
-      internalID: -2060581297
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: alex_shoot_crouch_5
-      rect:
-        serializedVersion: 2
-        x: 320
-        y: 0
-        width: 64
-        height: 64
-      alignment: 9
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e812acbe4fce0e1439a4f08a9e06d4b1
-      internalID: 611921116
+      spriteID: 35f545e2b0331504d91224d8ea47e3bb
+      internalID: 108103586
       vertices: []
       indices: 
       edges: []
@@ -264,9 +198,6 @@ TextureImporter:
       alex_shoot_crouch_0: -3157889725189667620
       alex_shoot_crouch_1: 3612065038343115848
       alex_shoot_crouch_2: 108103586
-      alex_shoot_crouch_3: 1802528166
-      alex_shoot_crouch_4: -2060581297
-      alex_shoot_crouch_5: 611921116
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

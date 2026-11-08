@@ -25,7 +25,7 @@ namespace LastDawn.EditorTools
 
             importer.textureType = TextureImporterType.Sprite;
             importer.spriteImportMode = assetPath.Contains("/Sheets/") ? SpriteImportMode.Multiple : SpriteImportMode.Single;
-            importer.spritePixelsPerUnit = PixelsPerUnit;
+            importer.spritePixelsPerUnit = Art.SpriteSheetTools.PixelsPerUnitFor(assetPath);
             importer.filterMode = FilterMode.Point;
             importer.textureCompression = TextureImporterCompression.Uncompressed;
             importer.mipmapEnabled = false;
