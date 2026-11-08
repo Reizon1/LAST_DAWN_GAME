@@ -59,7 +59,7 @@ TextureImporter:
   spriteExtrude: 1
   spriteMeshType: 0
   alignment: 7
-  spritePivot: {x: 0.5, y: 0.5}
+  spritePivot: {x: 0.5, y: 0}
   spritePixelsToUnits: 32
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
@@ -127,17 +127,17 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 65
+        width: 64
         height: 40
-      alignment: 0
-      pivot: {x: 0, y: 0}
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: d7e83e0cfed061ac0800000000000000
+      spriteID: c6b11982603958c4d9f2a49882c12bf1
       internalID: -3884902305175990659
       vertices: []
       indices: 
@@ -147,19 +147,19 @@ TextureImporter:
       name: roach_walk_1
       rect:
         serializedVersion: 2
-        x: 63
+        x: 64
         y: 0
-        width: 66
+        width: 64
         height: 40
-      alignment: 0
-      pivot: {x: 0, y: 0}
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 6a2031006bc942a70800000000000000
+      spriteID: 859cea833bb0a4b458ed08d2045f49e2
       internalID: 8801331877288018598
       vertices: []
       indices: 
@@ -169,19 +169,19 @@ TextureImporter:
       name: roach_walk_2
       rect:
         serializedVersion: 2
-        x: 127
+        x: 128
         y: 0
-        width: 66
+        width: 64
         height: 40
-      alignment: 0
-      pivot: {x: 0, y: 0}
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 3f8238bb56be293e0800000000000000
+      spriteID: 42398545f47e70849b79647221805f39
       internalID: -2048316058329995021
       vertices: []
       indices: 
@@ -191,19 +191,19 @@ TextureImporter:
       name: roach_walk_3
       rect:
         serializedVersion: 2
-        x: 191
+        x: 192
         y: 0
-        width: 65
+        width: 64
         height: 40
-      alignment: 0
-      pivot: {x: 0, y: 0}
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: de68b5aa63fcaa010800000000000000
+      spriteID: d499be243e2f7ec43a565a1c0a06f028
       internalID: 1201000084340967149
       vertices: []
       indices: 
@@ -213,7 +213,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 02d5d86fcb752f84b99ca8dea057a1a8
     internalID: 0
     vertices: []
     indices: 

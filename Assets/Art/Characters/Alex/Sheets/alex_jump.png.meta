@@ -53,7 +53,7 @@ TextureImporter:
   spriteExtrude: 1
   spriteMeshType: 0
   alignment: 7
-  spritePivot: {x: 0.5, y: 0.5}
+  spritePivot: {x: 0.5, y: 0}
   spritePixelsToUnits: 32
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
@@ -119,19 +119,19 @@ TextureImporter:
       name: alex_jump_0
       rect:
         serializedVersion: 2
-        x: 14
+        x: 0
         y: 0
-        width: 36
-        height: 54
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 7f9a34835a716e240800000000000000
+      spriteID: 74221e313f239584298d95f62696ebc4
       internalID: 4820566449527695863
       vertices: []
       indices: 
@@ -141,19 +141,19 @@ TextureImporter:
       name: alex_jump_1
       rect:
         serializedVersion: 2
-        x: 78
+        x: 64
         y: 0
-        width: 36
-        height: 51
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c9bcfc33022355c10800000000000000
+      spriteID: 704fccb8b8ddcbe46a6e353eb75ca383
       internalID: 2041593119971986332
       vertices: []
       indices: 
@@ -163,7 +163,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: e2a7929609512f34bad2defde9ed1cad
     internalID: 0
     vertices: []
     indices: 

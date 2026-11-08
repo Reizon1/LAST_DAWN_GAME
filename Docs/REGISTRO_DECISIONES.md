@@ -70,3 +70,12 @@ Formato: duda · elección · motivo. Siempre la opción más simple y reversibl
 | 64 | 2026-11-07 | Agacharse: movimiento | Agachado no se camina ni se salta; sí se puede girar para apuntar | Lo más simple; el usuario pidió agacharse para disparar. |
 | 65 | 2026-11-07 | Agacharse: tamaño y disparo | Cuerpo de 1,1 u (de pie 1,7 u); Alex dispara a 0,45 u de altura | Alcanza a ratas (0,7 u) y cucarachas (0,85 u). Valores en `PlayerMovementConfig` y `PlasmaPistolConfig`. |
 | 66 | 2026-11-07 | ¿Qué hace Eva agachada? | Solo baja la postura; su tajo es el mismo | Su área de corte ya alcanza a los enemigos bajos; no se inventa un ataque nuevo. |
+| 67 | 2026-11-07 | Créditos de Pixel Engine (28) | 4 referencias con pe_image_v1 (24 créditos): Alex, Eva, rata y cucaracha. No alcanzan para animaciones (20–26 cada una) | Las referencias son el primer paso que pide §8.1. |
+| 68 | 2026-11-07 | Animaciones sin créditos | Hojas procedurales a partir de las referencias (Tools/art/generate_art.py): respiración, balanceo de piernas, agachado, fogonazo, arco del tajo, daño y muerte | Funcionales y coherentes; sustituibles por arte hecho a mano con el mismo nombre de archivo. |
+| 69 | 2026-11-07 | Altura de la figura | Referencias reducidas a 56 px de alto (vecino más cercano) en lienzo de 64×64 | §12: personaje de 56 px. |
+| 70 | 2026-11-07 | Tileset, decoración, fondos, interfaz y VFX | Generados por código en pixel art (16×16 px por tile); no se instala LibreSprite ni se descargan paquetes | Gratuito, reproducible y sin licencias de terceros. |
+| 71 | 2026-11-07 | Audio | Efectos y música sintetizados por código (estilo sfxr) en vez de Bfxr o Kenney | Mismo resultado retro, sin descargas ni licencias. |
+| 72 | 2026-11-07 | AudioMixer | Grupos Master, Music, SFX y Ambience; volúmenes expuestos; creado con la API interna del editor | No hay API pública para crear grupos. |
+| 73 | 2026-11-07 | Eventos de animación | Disparo en el fotograma 0, tajo en 1/12 s (= anticipación 0,08 s), mordisco de rata a 0,2 s, embestida a 0,33 s; pasos y aterrizajes | El sonido y los efectos coinciden con la lógica. |
+| 74 | 2026-11-07 | Opciones | Volumen general, música y efectos (pasos del 10 %), reasignación de las 12 teclas de juego y restablecer; guardado en settings.json | Pedido por el usuario; Esc reservada para la pausa y sin teclas repetidas. |
+| 75 | 2026-11-07 | Ejecutable | Windows x64, pantalla completa en ventana a 1920×1080 por defecto (Builds/Windows/LastDawn.exe) | Build pedido; la carpeta Builds está en .gitignore. |

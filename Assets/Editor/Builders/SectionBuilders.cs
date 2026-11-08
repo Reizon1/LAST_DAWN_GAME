@@ -45,6 +45,14 @@ namespace LastDawn.EditorTools.Builders
             if (topGap > 0f) Blockout.Visual(g, "Dintel", x, height - topGap, w, topGap, DoorColor, "Props", 2);
         }
 
+        public static void Sparks(Transform parent, float x, float y)
+        {
+            var go = new GameObject("ChispasCable");
+            go.transform.SetParent(parent, false);
+            go.transform.position = new Vector3(x, y, 0f);
+            go.AddComponent<LastDawn.VFX.AmbientSparks>();
+        }
+
         public static Light2D PointLight(Transform parent, string name, float x, float y, Color color, float intensity, float radius, bool flicker = false)
         {
             var go = new GameObject(name);
@@ -158,6 +166,8 @@ namespace LastDawn.EditorTools.Builders
             Blockout.Visual(props, "Generador_1", x + 34f, 0f, 1.5f, 3f, Industrial, "BackgroundNear", 2);
             Blockout.Visual(props, "TuberiasGrandes", x + 33f, 6.5f, 31f, 0.75f, Pipe, "BackgroundNear", 2);
             Blockout.Visual(props, "PanelElectrico", x + 50f, 2f, 1f, 1.5f, new Color32(50, 55, 60, 255), "Props", 0);
+            Sparks(props, x + 50.5f, 3.3f);
+            Sparks(props, x + 29f, 0.2f);
             Blockout.Visual(props, "Generador_2", x + 57f, 0f, 1.5f, 3f, Industrial, "BackgroundNear", 2);
             Blockout.Visual(props, "ConductoVapor_B", x + 51f, 6f, 1f, 2f, Pipe, "Props", 0);
 
@@ -187,6 +197,7 @@ namespace LastDawn.EditorTools.Builders
             Blockout.Visual(props, "ConductoVentilacion", s.XStart + 30f, 5.5f, 10f, 1f, Blockout.Metal, "BackgroundNear", 2);
             Blockout.Visual(props, "CajasMetalicas", s.XStart + 52f, 0f, 1.5f, 1f, Industrial, "BackgroundNear", 2);
             Blockout.Visual(props, "PanelesAveriados", s.XStart + 60f, 2f, 1.25f, 1.5f, new Color32(50, 55, 60, 255), "BackgroundNear", 2);
+            Sparks(props, s.XStart + 60.6f, 3.4f);
             var lights = Blockout.Group(root, "Lights");
             for (var i = 0; i < 4; i++)
                 PointLight(lights, $"LuzEmergencia_{i}", s.XStart + 10f + i * 18f, 7f, EmergencyRed, 1f, 7f, i % 2 == 1);

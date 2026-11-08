@@ -65,7 +65,7 @@ TextureImporter:
   spriteExtrude: 1
   spriteMeshType: 0
   alignment: 7
-  spritePivot: {x: 0.5, y: 0.5}
+  spritePivot: {x: 0.5, y: 0}
   spritePixelsToUnits: 32
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
@@ -131,19 +131,19 @@ TextureImporter:
       name: eva_death_0
       rect:
         serializedVersion: 2
-        x: 10
+        x: 0
         y: 0
-        width: 43
-        height: 57
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: d23787ee65a7ff060800000000000000
+      spriteID: 1bb5c5aeb3a46214b8b983fc42b1d443
       internalID: 6989439660488946477
       vertices: []
       indices: 
@@ -153,19 +153,19 @@ TextureImporter:
       name: eva_death_1
       rect:
         serializedVersion: 2
-        x: 73
+        x: 64
         y: 0
-        width: 44
-        height: 53
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 93b9479196068eb20800000000000000
+      spriteID: 2645833cde9260b4fb16bac397a35466
       internalID: 3163884742742678329
       vertices: []
       indices: 
@@ -175,19 +175,19 @@ TextureImporter:
       name: eva_death_2
       rect:
         serializedVersion: 2
-        x: 136
+        x: 128
         y: 0
-        width: 45
-        height: 50
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: b0b546e0c13d5f5d0800000000000000
+      spriteID: 3bd6b2c73cc0f1c4587e9024b25f95f2
       internalID: -3029283056882787573
       vertices: []
       indices: 
@@ -197,19 +197,19 @@ TextureImporter:
       name: eva_death_3
       rect:
         serializedVersion: 2
-        x: 195
+        x: 192
         y: 0
-        width: 58
-        height: 42
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: feb05e70e057e0f60800000000000000
+      spriteID: e0ad87e400432ed4293bc99fe6b9c361
       internalID: 8002462291006393327
       vertices: []
       indices: 
@@ -219,19 +219,19 @@ TextureImporter:
       name: eva_death_4
       rect:
         serializedVersion: 2
-        x: 259
+        x: 256
         y: 0
-        width: 58
-        height: 42
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 4d2dab912158017c0800000000000000
+      spriteID: a8559eba112ce4940b2fd7c7bc3cf841
       internalID: -4102632947746942252
       vertices: []
       indices: 
@@ -241,19 +241,19 @@ TextureImporter:
       name: eva_death_5
       rect:
         serializedVersion: 2
-        x: 323
+        x: 320
         y: 0
-        width: 58
-        height: 42
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: bcd12d1ec5fb8de80800000000000000
+      spriteID: e48749a656f91fb40979eef6c86ecb3d
       internalID: -8153556719707742773
       vertices: []
       indices: 
@@ -263,7 +263,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 6ba989d12ab2ce946a9ba017706a5974
     internalID: 0
     vertices: []
     indices: 

@@ -53,7 +53,7 @@ TextureImporter:
   spriteExtrude: 1
   spriteMeshType: 0
   alignment: 7
-  spritePivot: {x: 0.5, y: 0.5}
+  spritePivot: {x: 0.5, y: 0}
   spritePixelsToUnits: 32
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
@@ -119,19 +119,19 @@ TextureImporter:
       name: alex_crouch_0
       rect:
         serializedVersion: 2
-        x: 14
+        x: 0
         y: 0
-        width: 36
-        height: 44
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 7697194e50320eaf0800000000000000
+      spriteID: 2c7508e79dd30124eaae9e7797fdab9a
       internalID: -369256661227832985
       vertices: []
       indices: 
@@ -141,19 +141,19 @@ TextureImporter:
       name: alex_crouch_1
       rect:
         serializedVersion: 2
-        x: 78
+        x: 64
         y: 0
-        width: 36
-        height: 43
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: b6f27045c7bea3010800000000000000
+      spriteID: 367324e2e2c72f3408801960bbe9f6e2
       internalID: 1169505972474294123
       vertices: []
       indices: 
@@ -163,7 +163,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: a73f7b28d66aa7d48bc10cc433de5179
     internalID: 0
     vertices: []
     indices: 

@@ -76,3 +76,19 @@ El detalle completo está en `Docs/REGISTRO_DECISIONES.md`. Las más relevantes:
 - **PENDIENTE de diseño (no implementado):** saltar cinemáticas, pantallas que no sean 16:9, ataques extra de Eva, modo de un jugador e interactuables definitivos de las secciones 1 y 2.
 - **El puente `ClaudeBridge`** es una herramienta de desarrollo solo para el editor. Se puede borrar (`Assets/Editor/ClaudeBridge`, `Tools/`) sin afectar al juego.
 - **Regeneración:** la escena y los prefabs se regeneran desde código; si se editan a mano, `Construir nivel 1` sobrescribe esos cambios.
+
+## 6. Pulido (noviembre de 2026)
+
+| Área | Estado |
+|---|---|
+| Arte de personajes y enemigos | Referencias de Pixel Engine + 44 animaciones procedurales con eventos sincronizados. Revisables y sustituibles por arte a mano. |
+| Escenario | Tileset del búnker, decoración, fondos de parallax y ciudad destruida en pixel art (generados). |
+| Iluminación | Luces 2D de emergencia, parpadeos, luz del proyectil, destellos de disparo, impactos y chispas, luz exterior final. |
+| VFX | Fogonazo, impacto, chispas, polvo, filo de katana, escombros y vapor (partículas con hojas de sprites). |
+| Audio | 34 sonidos y músicas propios, AudioMixer y música por zona. |
+| Opciones | Volúmenes y reasignación de teclas con guardado persistente. |
+| Build | `Builds/Windows/LastDawn.exe` (menú Last Dawn → Build → Windows). |
+| Playtesting | Guía en `Docs/PLAYTEST.md` (lo tienen que hacer personas). |
+
+Regenerar el arte: `python -I Tools/art/generate_art.py` y luego `Last Dawn → Construir nivel 1`.
+Regenerar el audio: `python -I Tools/audio/generate_audio.py` y luego `Last Dawn → Audio → Construir audio`.

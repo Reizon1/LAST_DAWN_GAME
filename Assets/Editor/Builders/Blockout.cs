@@ -82,7 +82,11 @@ namespace LastDawn.EditorTools.Builders
         {
             var go = Visual(parent, name, x, y, w, h, color, sortingLayer, order);
             go.layer = layer < 0 ? Layer.Ground : layer;
-            go.AddComponent<BoxCollider2D>().size = new Vector2(w, h);
+            var box = go.AddComponent<BoxCollider2D>();
+            // Unity ajusta el colisionador al sprite al añadirlo; se fija al bloque exacto.
+            box.autoTiling = false;
+            box.size = new Vector2(w, h);
+            box.offset = Vector2.zero;
             return go;
         }
 

@@ -113,6 +113,7 @@ namespace LastDawn.EditorTools.Builders
 
             // Terminal de aviso y alarma de inicio.
             var props = Blockout.Group(root, "Props");
+            foreach (var sx in new[] { 6f, 27f, 50f, 66f }) SectionBuilders.Sparks(props, x0 + sx, s.Height - 0.5f);
             Blockout.Visual(props, "TerminalAviso", x0 + 3f, 0f, 1f, 1.5f, new Color32(160, 40, 40, 255), "Props", 0);
             var alarm = root.gameObject.AddComponent<CollapseAlarm>();
             alarm.Configure(x0 + 1f, s.XEnd, impulse);

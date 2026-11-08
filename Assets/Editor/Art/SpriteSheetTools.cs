@@ -43,7 +43,7 @@ namespace LastDawn.EditorTools.Art
                 {
                     name = $"{baseName}_{i++}",
                     rect = new Rect(c * cell.x, r * cell.y, cell.x, cell.y),
-                    alignment = SpriteAlignment.BottomCenter,
+                    alignment = SpriteAlignment.Custom,
                     pivot = new Vector2(0.5f, 0f),
                     spriteID = GUID.Generate()
                 });

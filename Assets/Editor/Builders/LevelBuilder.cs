@@ -43,6 +43,7 @@ namespace LastDawn.EditorTools.Builders
             BuildLighting(systems);
             AudioTools.AudioBuilder.AddManager(systems);
             new GameObject("GameAudioHooks").AddComponent<LastDawn.Audio.GameAudioHooks>().transform.SetParent(systems);
+            VFXTools.VfxBuilder.AddToScene(systems);
             var ratPrefab = EnemyFactory.BuildRat();
             var roachPrefab = EnemyFactory.BuildRoach();
             var refs = BuildSectors(level, ratPrefab, roachPrefab);

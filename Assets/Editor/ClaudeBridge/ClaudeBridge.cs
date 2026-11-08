@@ -183,8 +183,10 @@ namespace LastDawn.EditorTools.Bridge
             {
                 case "compile":
                     var start = double.Parse(p[2], inv);
-                    if (now - start < 2.0 || EditorApplication.isCompiling || EditorApplication.isUpdating) return;
+                    if (now - start < 4.0 || EditorApplication.isCompiling || EditorApplication.isUpdating) return;
                     var errs = SessionState.GetString(KErrors, "");
+                    // Si la compilación falló y no se capturaron los mensajes, se avisa igualmente.
+                    if (errs.Length == 0 && EditorUtility.scriptCompilationFailed) errs = "La compilación ha fallado (ver Editor.log)\n";
                     var res = errs.Length == 0 ? "COMPILE OK" : "COMPILE ERRORS\n" + errs;
                     res += $"\nwarnings={SessionState.GetInt(KWarnCount, 0)}\n--- console ---\n" + LogSince();
                     SessionState.SetString(KPending, "");

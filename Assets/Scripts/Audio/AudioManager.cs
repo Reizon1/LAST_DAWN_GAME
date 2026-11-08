@@ -23,6 +23,8 @@ namespace LastDawn.Audio
         [SerializeField] AudioMixerGroup ambienceGroup;
         [SerializeField, Min(1)] int poolSize = 16;
         [SerializeField, Min(0f)] float musicFade = 1.5f;
+        [Tooltip("Los efectos situados más lejos de la cámara (en x) no suenan (u).")]
+        [SerializeField, Min(1f)] float audibleDistance = 14f;
 
         readonly List<AudioSource> _pool = new List<AudioSource>();
         readonly Dictionary<string, AudioSource> _loops = new Dictionary<string, AudioSource>();
@@ -33,6 +35,8 @@ namespace LastDawn.Audio
         public string CurrentMusic { get; private set; }
         public int PlayedCount { get; private set; }
         public string LastPlayed { get; private set; }
+        /// <summary>Últimos sonidos reproducidos (pruebas y depuración).</summary>
+        public readonly System.Collections.Generic.List<string> Recent = new System.Collections.Generic.List<string>();
         public AudioCueLibrary Library => library;
 
         public void Configure(AudioCueLibrary cueLibrary, AudioMixer audioMixer, AudioMixerGroup music, AudioMixerGroup sfx, AudioMixerGroup ambience)
@@ -100,6 +104,8 @@ namespace LastDawn.Audio
         {
             var cue = library != null ? library.Get(cueName) : null;
             if (cue == null || cue.clips == null || cue.clips.Length == 0) return;
+            var cam = Camera.main;
+            if (position != null && cam != null && Mathf.Abs(position.Value.x - cam.transform.position.x) > audibleDistance) return;
             var src = _pool[_next];
             _next = (_next + 1) % _pool.Count;
             src.clip = cue.clips[Random.Range(0, cue.clips.Length)];
@@ -111,6 +117,8 @@ namespace LastDawn.Audio
             src.Play();
             PlayedCount++;
             LastPlayed = cueName;
+            Recent.Add(cueName);
+            if (Recent.Count > 16) Recent.RemoveAt(0);
         }
 
         static float Pan(Vector3? position)

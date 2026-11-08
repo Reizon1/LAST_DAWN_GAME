@@ -53,7 +53,7 @@ TextureImporter:
   spriteExtrude: 1
   spriteMeshType: 0
   alignment: 7
-  spritePivot: {x: 0.5, y: 0.5}
+  spritePivot: {x: 0.5, y: 0}
   spritePixelsToUnits: 32
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
@@ -119,19 +119,19 @@ TextureImporter:
       name: eva_damage_0
       rect:
         serializedVersion: 2
-        x: 8
+        x: 0
         y: 0
-        width: 45
-        height: 57
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 63aaaeb8e25e6dd20800000000000000
+      spriteID: dc5190aae4d156c4a8408b6bc1584799
       internalID: 3303079364801505846
       vertices: []
       indices: 
@@ -141,19 +141,19 @@ TextureImporter:
       name: eva_damage_1
       rect:
         serializedVersion: 2
-        x: 73
+        x: 64
         y: 0
-        width: 44
-        height: 57
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 7cda283af391449e0800000000000000
+      spriteID: 1ef1ef828496584429c0940c035d4aa3
       internalID: -1638156603339133497
       vertices: []
       indices: 
@@ -163,7 +163,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 43fbc6697313ea64d8f68b9652866c34
     internalID: 0
     vertices: []
     indices: 

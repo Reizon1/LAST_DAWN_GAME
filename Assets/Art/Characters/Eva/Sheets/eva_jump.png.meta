@@ -53,7 +53,7 @@ TextureImporter:
   spriteExtrude: 1
   spriteMeshType: 0
   alignment: 7
-  spritePivot: {x: 0.5, y: 0.5}
+  spritePivot: {x: 0.5, y: 0}
   spritePixelsToUnits: 32
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
@@ -119,19 +119,19 @@ TextureImporter:
       name: eva_jump_0
       rect:
         serializedVersion: 2
-        x: 10
+        x: 0
         y: 0
-        width: 43
-        height: 54
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: d32d54224665f8010800000000000000
+      spriteID: c0defe77d467b314b8ac14bc1d47a288
       internalID: 1193267414348190269
       vertices: []
       indices: 
@@ -141,19 +141,19 @@ TextureImporter:
       name: eva_jump_1
       rect:
         serializedVersion: 2
-        x: 74
+        x: 64
         y: 0
-        width: 43
-        height: 51
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 979e4ff02f1b737b0800000000000000
+      spriteID: 1f5fc7ab150763640937a7a5a5000602
       internalID: -5244527587841742471
       vertices: []
       indices: 
@@ -163,7 +163,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 6aa2ca3bbec858144a467d083ec1a03e
     internalID: 0
     vertices: []
     indices: 

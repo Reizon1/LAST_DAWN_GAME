@@ -55,8 +55,9 @@ namespace LastDawn.EditorTools.Art
             {
                 var sheet = SheetPath(clipName);
                 if (!File.Exists(sheet)) continue;
-                var sprites = AssetDatabase.LoadAllAssetsAtPath(sheet).OfType<Sprite>().Count();
-                if (sprites != count) SpriteSheetTools.Slice(sheet);
+                var sprites = AssetDatabase.LoadAllAssetsAtPath(sheet).OfType<Sprite>().ToList();
+                // Se vuelve a cortar si cambia el número de fotogramas o si el pivote no está en los pies.
+                if (sprites.Count != count || sprites.Any(s => s.pivot.y > 0.5f)) SpriteSheetTools.Slice(sheet);
                 var clip = AssetDatabase.LoadAssetAtPath<AnimationClip>(ClipPath(clipName));
                 if (clip == null) continue;
                 SpriteSheetTools.FillClip(clip, sheet, FpsFor(clipName));

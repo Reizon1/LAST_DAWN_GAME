@@ -17,6 +17,7 @@ namespace LastDawn.Combat
         float _nextShot;
 
         public System.Action Fired;
+        public Vector3 LastMuzzlePosition { get; private set; }
 
         public void Configure(PlasmaPistolConfig pistolConfig, PlasmaProjectile prefab)
         {
@@ -48,6 +49,7 @@ namespace LastDawn.Combat
             var dir = _motor.Facing;
             var offset = _motor.IsCrouching ? config.crouchMuzzleOffset : config.muzzleOffset;
             var origin = (Vector2)transform.position + new Vector2(offset.x * dir, offset.y);
+            LastMuzzlePosition = origin;
             var p = Instantiate(projectilePrefab, origin, Quaternion.identity);
             p.Launch(dir, config.projectileSpeed, config.damage, config.maxLifetime, Team.Players);
             Fired?.Invoke();

@@ -85,8 +85,17 @@ namespace LastDawn.EditorTools.Builders
             col.isTrigger = true;
             col.size = new Vector2(0.25f, 0.125f);
             var sr = root.AddComponent<SpriteRenderer>();
-            sr.sprite = PlaceholderArt.Load(PlaceholderArt.Projectile);
+            var bolt = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Art/VFX/vfx_plasma_bolt.png");
+            sr.sprite = bolt != null ? bolt : PlaceholderArt.Load(PlaceholderArt.Projectile);
             sr.sortingLayerName = "Effects";
+            // Luz dinámica del proyectil (plasma cian).
+            var light = new GameObject("Luz").AddComponent<UnityEngine.Rendering.Universal.Light2D>();
+            light.transform.SetParent(root.transform, false);
+            light.lightType = UnityEngine.Rendering.Universal.Light2D.LightType.Point;
+            light.color = new Color(0.4f, 0.93f, 0.96f);
+            light.intensity = 0.9f;
+            light.pointLightOuterRadius = 1.5f;
+            light.pointLightInnerRadius = 0.2f;
             var projectile = root.AddComponent<PlasmaProjectile>();
             var so = new SerializedObject(projectile);
             so.FindProperty("visual").objectReferenceValue = sr;
