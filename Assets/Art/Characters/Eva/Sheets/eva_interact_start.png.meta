@@ -131,7 +131,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d11c534f161b4d646aa475796a1f514b
+      spriteID: da6f781d705cd234fa5180f855203b9c
       internalID: 7520157819279425055
       vertices: []
       indices: 
@@ -153,8 +153,52 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 20068e9d69835f74d9578d55cb41e78f
+      spriteID: 79f07e75a6f324941b72835437479e5f
       internalID: -1025357159132817653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eva_interact_start_2
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8b9558b209e5df94ba16837261f66467
+      internalID: 1248378161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eva_interact_start_3
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 20643360b44313849b3c2fa3ad515061
+      internalID: 999204110
       vertices: []
       indices: 
       edges: []
@@ -175,6 +219,8 @@ TextureImporter:
     nameFileIdTable:
       eva_interact_start_0: 7520157819279425055
       eva_interact_start_1: -1025357159132817653
+      eva_interact_start_2: 1248378161
+      eva_interact_start_3: 999204110
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

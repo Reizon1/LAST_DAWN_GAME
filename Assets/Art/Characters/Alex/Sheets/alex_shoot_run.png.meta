@@ -126,7 +126,7 @@ TextureImporter:
         y: 0
         width: 64
         height: 64
-      alignment: 7
+      alignment: 9
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -134,7 +134,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f8305065d4836a14bbd25c9f362b4ab8
+      spriteID: 689914a56eede3c48bae2e8cd8cb8e21
       internalID: -9005374885775334724
       vertices: []
       indices: 
@@ -148,7 +148,7 @@ TextureImporter:
         y: 0
         width: 64
         height: 64
-      alignment: 7
+      alignment: 9
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -156,8 +156,140 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a689edc3389d3a3448b440f34fcdee56
+      spriteID: 76c6b418e9236b94983c886b91efee39
       internalID: -8538815582738997762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: alex_shoot_run_2
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a5cc1d586aac3014f83dbdbcaec3f45d
+      internalID: 1538242629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: alex_shoot_run_3
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8d7b40128a84d8642bdabf902ae47b0b
+      internalID: 738349464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: alex_shoot_run_4
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 67f50b3242bfa8a44903c3a84d795e9c
+      internalID: 1645222938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: alex_shoot_run_5
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9d5e8d05d0204a6418f82e65e194022a
+      internalID: -835233333
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: alex_shoot_run_6
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1d4a01a5efb5c3c4ea07571dd9aab2fb
+      internalID: 2019064712
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: alex_shoot_run_7
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 251af3617b0e349408eafe4ce5cd38b6
+      internalID: 1080669051
       vertices: []
       indices: 
       edges: []
@@ -178,6 +310,12 @@ TextureImporter:
     nameFileIdTable:
       alex_shoot_run_0: -9005374885775334724
       alex_shoot_run_1: -8538815582738997762
+      alex_shoot_run_2: 1538242629
+      alex_shoot_run_3: 738349464
+      alex_shoot_run_4: 1645222938
+      alex_shoot_run_5: -835233333
+      alex_shoot_run_6: 2019064712
+      alex_shoot_run_7: 1080669051
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

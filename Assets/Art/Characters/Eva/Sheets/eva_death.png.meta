@@ -143,7 +143,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1bb5c5aeb3a46214b8b983fc42b1d443
+      spriteID: c0cb9531575faf341a81edd89ebc33e3
       internalID: 6989439660488946477
       vertices: []
       indices: 
@@ -165,7 +165,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2645833cde9260b4fb16bac397a35466
+      spriteID: e1cd719282227f9458ffbcbbd159c02d
       internalID: 3163884742742678329
       vertices: []
       indices: 
@@ -187,7 +187,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3bd6b2c73cc0f1c4587e9024b25f95f2
+      spriteID: c5b7a8e9adecdd64abd0884932978dc7
       internalID: -3029283056882787573
       vertices: []
       indices: 
@@ -209,7 +209,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e0ad87e400432ed4293bc99fe6b9c361
+      spriteID: e066cec1a2a23f74f9ba6a39223f8b6b
       internalID: 8002462291006393327
       vertices: []
       indices: 
@@ -231,7 +231,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a8559eba112ce4940b2fd7c7bc3cf841
+      spriteID: 6cbd1baf52626ab4cb45aed70095b59b
       internalID: -4102632947746942252
       vertices: []
       indices: 
@@ -253,8 +253,184 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e48749a656f91fb40979eef6c86ecb3d
+      spriteID: ecd77a13a761a8d4596da7241fc9c061
       internalID: -8153556719707742773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eva_death_6
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8c064092d12b1c4439cd6f115751623e
+      internalID: 182138959
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eva_death_7
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6e5fe2e084e057042bd3ba4fd9b29624
+      internalID: 2105080561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eva_death_8
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 825292f1f18f1f6459ff064ed0b6a30a
+      internalID: 1200088619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eva_death_9
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d8e38beebb3d0744baf14d04d6aa9557
+      internalID: 270952352
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eva_death_10
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1c628db208eb08841bc38083679a02d4
+      internalID: -1970924274
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eva_death_11
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4a0dd37942d17fc4394422ccc36373b1
+      internalID: -1745903493
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eva_death_12
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 399b3e47e10fce74f8ca89be03b2c6aa
+      internalID: -152637406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eva_death_13
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5ffed1cdf927ec142b2093e96a26a7b7
+      internalID: -1528010382
       vertices: []
       indices: 
       edges: []
@@ -275,10 +451,18 @@ TextureImporter:
     nameFileIdTable:
       eva_death_0: 6989439660488946477
       eva_death_1: 3163884742742678329
+      eva_death_10: -1970924274
+      eva_death_11: -1745903493
+      eva_death_12: -152637406
+      eva_death_13: -1528010382
       eva_death_2: -3029283056882787573
       eva_death_3: 8002462291006393327
       eva_death_4: -4102632947746942252
       eva_death_5: -8153556719707742773
+      eva_death_6: 182138959
+      eva_death_7: 2105080561
+      eva_death_8: 1200088619
+      eva_death_9: 270952352
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

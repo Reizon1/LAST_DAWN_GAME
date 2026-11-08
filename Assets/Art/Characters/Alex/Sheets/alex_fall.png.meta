@@ -131,7 +131,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 557f71ae0cda6d840b5fa749c8decd46
+      spriteID: 242f9cf53c02c974496a6747ff236d5c
       internalID: -5100509758766396928
       vertices: []
       indices: 
@@ -153,8 +153,96 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 56f99b5fe171ac8498e6d62213986b0f
+      spriteID: 121539e8e75abab49a58fdd53954a772
       internalID: -3710665688897694779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: alex_fall_2
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e09bd741eadaa8743a701c66a76ed71c
+      internalID: -810779355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: alex_fall_3
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c6bbfddbdc9171e499e45d877fc9030f
+      internalID: -954143645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: alex_fall_4
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c33ada746c665fa4f992784d05654297
+      internalID: 585277161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: alex_fall_5
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 492e579d28adc724095f51ceabd5361b
+      internalID: 316659452
       vertices: []
       indices: 
       edges: []
@@ -175,6 +263,10 @@ TextureImporter:
     nameFileIdTable:
       alex_fall_0: -5100509758766396928
       alex_fall_1: -3710665688897694779
+      alex_fall_2: -810779355
+      alex_fall_3: -954143645
+      alex_fall_4: 585277161
+      alex_fall_5: 316659452
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -129,7 +129,7 @@ TextureImporter:
         y: 0
         width: 64
         height: 64
-      alignment: 7
+      alignment: 9
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -137,7 +137,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: add2a70cebbd7914cb6d68004d290ed2
+      spriteID: 62ffcbbc1765d2344b0008f4be0f990b
       internalID: 6170358882331995602
       vertices: []
       indices: 
@@ -151,7 +151,7 @@ TextureImporter:
         y: 0
         width: 64
         height: 64
-      alignment: 7
+      alignment: 9
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -159,7 +159,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: aa49c430b80ca414bb3bc62b53adf69d
+      spriteID: 71a7e3dbcaefe0d49ae05998389100e5
       internalID: -5200684440174210098
       vertices: []
       indices: 
@@ -173,7 +173,7 @@ TextureImporter:
         y: 0
         width: 64
         height: 64
-      alignment: 7
+      alignment: 9
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -181,8 +181,118 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6bb99e031369e4a4c94602ee97065a53
+      spriteID: 7d2750c9522223847981dda971322b45
       internalID: 6559221333778129863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: alex_shoot_pistol_3
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 87c267ea00c6c014fb49f9e6c8e415c9
+      internalID: 570955479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: alex_shoot_pistol_4
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4935661a86b4b8b42aeb59392b74156b
+      internalID: 137951348
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: alex_shoot_pistol_5
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d08cf0540364dc646906c01aa7892ec5
+      internalID: 1644347597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: alex_shoot_pistol_6
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 881f38586d6e4004facb9d83f8b45a20
+      internalID: -529071366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: alex_shoot_pistol_7
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 640ca8f3d0a211a48825dc36423f8e89
+      internalID: 484683079
       vertices: []
       indices: 
       edges: []
@@ -204,6 +314,11 @@ TextureImporter:
       alex_shoot_pistol_0: 6170358882331995602
       alex_shoot_pistol_1: -5200684440174210098
       alex_shoot_pistol_2: 6559221333778129863
+      alex_shoot_pistol_3: 570955479
+      alex_shoot_pistol_4: 137951348
+      alex_shoot_pistol_5: 1644347597
+      alex_shoot_pistol_6: -529071366
+      alex_shoot_pistol_7: 484683079
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -134,7 +134,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d64d54c52cb3a114bb897fe6bf0d07c2
+      spriteID: ba139bd5987047245849a76b09a8b55d
       internalID: 4926898022734814855
       vertices: []
       indices: 
@@ -156,7 +156,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a13c7dd3c6d92564fb8af850df0ba0dc
+      spriteID: e4f9ab6ba1bbba746900c824160cb3dc
       internalID: -6381177599958471083
       vertices: []
       indices: 
@@ -178,8 +178,140 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 44217f9750f66ab4e9a1c5d7b49abc09
+      spriteID: af70faa508672ad429fc7e06ebe740c6
       internalID: 5351000703303711307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eva_air_slash_3
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3145f326e09cc8e43afe1b3115da54f9
+      internalID: 2137810975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eva_air_slash_4
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 456bb8dc9bc46a14a9a69fe45a10ac5b
+      internalID: -182540862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eva_air_slash_5
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 11256363f2c2f7449b20f48bdb2d9420
+      internalID: 1726068458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eva_air_slash_6
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: af160500fece13f4f8870b0bfbbce99d
+      internalID: -420739711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eva_air_slash_7
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 29e20fff21c1ff64cb69e8720a96d15b
+      internalID: -2029887500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eva_air_slash_8
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2925dea9182fd3b438696421e1daa3e4
+      internalID: 993840354
       vertices: []
       indices: 
       edges: []
@@ -201,6 +333,12 @@ TextureImporter:
       eva_air_slash_0: 4926898022734814855
       eva_air_slash_1: -6381177599958471083
       eva_air_slash_2: 5351000703303711307
+      eva_air_slash_3: 2137810975
+      eva_air_slash_4: -182540862
+      eva_air_slash_5: 1726068458
+      eva_air_slash_6: -420739711
+      eva_air_slash_7: -2029887500
+      eva_air_slash_8: 993840354
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

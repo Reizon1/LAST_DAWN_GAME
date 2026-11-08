@@ -131,7 +131,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c0defe77d467b314b8ac14bc1d47a288
+      spriteID: 72b00612f2825d848ac3f5f09effa09d
       internalID: 1193267414348190269
       vertices: []
       indices: 
@@ -153,8 +153,96 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1f5fc7ab150763640937a7a5a5000602
+      spriteID: cf3363f78675e734a813465d4c99141d
       internalID: -5244527587841742471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eva_jump_2
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5dc2a0ec26e91cf4f8ed94d62c260eb1
+      internalID: 1402770042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eva_jump_3
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 658d334583ea8cd4cbab3ab2b83ca545
+      internalID: 235521761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eva_jump_4
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 937a45be746ad104992e59a3525a004e
+      internalID: -560761758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eva_jump_5
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 47f6e50305e051645b8195aed08c1c4c
+      internalID: 915358672
       vertices: []
       indices: 
       edges: []
@@ -175,6 +263,10 @@ TextureImporter:
     nameFileIdTable:
       eva_jump_0: 1193267414348190269
       eva_jump_1: -5244527587841742471
+      eva_jump_2: 1402770042
+      eva_jump_3: 235521761
+      eva_jump_4: -560761758
+      eva_jump_5: 915358672
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

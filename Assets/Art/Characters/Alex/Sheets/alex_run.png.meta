@@ -143,7 +143,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 38641bce177a3c44e9f21c1e6aa22b40
+      spriteID: c264423395711e848864b4d1f507cfd5
       internalID: -8327112671805984306
       vertices: []
       indices: 
@@ -165,7 +165,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c54da53da067b534c92c4a885688d131
+      spriteID: 544200354e7d61c4e967eab32b831d15
       internalID: -2848394499030148136
       vertices: []
       indices: 
@@ -187,7 +187,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c2a39b4df215cf44a9c8b5b24d507892
+      spriteID: e4396a5786e35a4498b2923711b09029
       internalID: -5510843285008877295
       vertices: []
       indices: 
@@ -209,7 +209,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5e6b7574c8018744598a9b5fc1333241
+      spriteID: 73af7eb654ba9994d9e3f5e7610319d0
       internalID: -4241689944083533859
       vertices: []
       indices: 
@@ -231,7 +231,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2da247c3ee0908d4ba342427146c672a
+      spriteID: 401baefe5e7c1bc48a1ef7ddc98bc6db
       internalID: -3825493387649513349
       vertices: []
       indices: 
@@ -253,8 +253,140 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f682751cd6dfb6049bd0273ba88cd082
+      spriteID: 3dbc1654be55dbd4791dee65a879ad08
       internalID: 218437661856536771
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: alex_run_6
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 73bc26d428f86074386921b87df471e5
+      internalID: 1016908905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: alex_run_7
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 941f3db079a190d479436497cd81e821
+      internalID: -459332715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: alex_run_8
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4b0134d2841643e43833e1c68b34f307
+      internalID: -588293429
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: alex_run_9
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4c858abf2774dfb4580c3de24e8a4aad
+      internalID: 531021739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: alex_run_10
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b12571c441cdf5c4fbe4fca4aaa58f88
+      internalID: 929963546
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: alex_run_11
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d40c6a1e34d2e2640b6cb7d92517163b
+      internalID: -2078490056
       vertices: []
       indices: 
       edges: []
@@ -275,10 +407,16 @@ TextureImporter:
     nameFileIdTable:
       alex_run_0: -8327112671805984306
       alex_run_1: -2848394499030148136
+      alex_run_10: 929963546
+      alex_run_11: -2078490056
       alex_run_2: -5510843285008877295
       alex_run_3: -4241689944083533859
       alex_run_4: -3825493387649513349
       alex_run_5: 218437661856536771
+      alex_run_6: 1016908905
+      alex_run_7: -459332715
+      alex_run_8: -588293429
+      alex_run_9: 531021739
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

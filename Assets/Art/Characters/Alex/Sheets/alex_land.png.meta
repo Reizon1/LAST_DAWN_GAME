@@ -131,7 +131,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7a9d9843a9fb63944af03c946d238147
+      spriteID: dd6d11e489f8dac4e8689e1d4173621d
       internalID: -793958423817449721
       vertices: []
       indices: 
@@ -153,8 +153,96 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 57b2be55ffe2f4c409c246a875cef2d7
+      spriteID: f010e448c29753a4b97b742bcb1edbef
       internalID: -6080318846512037289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: alex_land_2
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f3208a1aac5b8b643bee94582d1a1644
+      internalID: 834557132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: alex_land_3
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6cebef2746cd31d4db0d7558b5376065
+      internalID: 244939144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: alex_land_4
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 72e7310d064b154468b4d114b22c391e
+      internalID: 641524782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: alex_land_5
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 88824770f5ba2f640be84da17fb0b73a
+      internalID: -1012164792
       vertices: []
       indices: 
       edges: []
@@ -175,6 +263,10 @@ TextureImporter:
     nameFileIdTable:
       alex_land_0: -793958423817449721
       alex_land_1: -6080318846512037289
+      alex_land_2: 834557132
+      alex_land_3: 244939144
+      alex_land_4: 641524782
+      alex_land_5: -1012164792
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

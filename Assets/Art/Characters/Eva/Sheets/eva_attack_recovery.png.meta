@@ -131,7 +131,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e1a64011cdd4f0d40858aba817026922
+      spriteID: 4ee08bbc1ea886a4198e536e627e22ac
       internalID: -1514896927618725939
       vertices: []
       indices: 
@@ -153,8 +153,52 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 482ff37479c62eb409bdb4e080ffcef6
+      spriteID: 76e95c6f6a933d64a8016f93697eda73
       internalID: -8095995022073361903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eva_attack_recovery_2
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 15eefc664c9c9b543886343dac717596
+      internalID: -1994021884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eva_attack_recovery_3
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e91949ab1bf5cf74989477e927cf187c
+      internalID: -582487256
       vertices: []
       indices: 
       edges: []
@@ -175,6 +219,8 @@ TextureImporter:
     nameFileIdTable:
       eva_attack_recovery_0: -1514896927618725939
       eva_attack_recovery_1: -8095995022073361903
+      eva_attack_recovery_2: -1994021884
+      eva_attack_recovery_3: -582487256
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -131,7 +131,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: dc5190aae4d156c4a8408b6bc1584799
+      spriteID: d446d02802197f94394538ef9553756d
       internalID: 3303079364801505846
       vertices: []
       indices: 
@@ -153,8 +153,96 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1ef1ef828496584429c0940c035d4aa3
+      spriteID: 194156425f30f8c4d93e80c009651a0c
       internalID: -1638156603339133497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eva_damage_2
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4ebd647caf987634f91aa2e97773c847
+      internalID: -480148350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eva_damage_3
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6131eb75ecdb7f045b956b928d6cbb74
+      internalID: -573408583
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eva_damage_4
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a1ab8beea33118647bfa75d1570c2328
+      internalID: 677097478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eva_damage_5
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f895606215952ba4eb9b7b0cfb5b2680
+      internalID: -1111329413
       vertices: []
       indices: 
       edges: []
@@ -175,6 +263,10 @@ TextureImporter:
     nameFileIdTable:
       eva_damage_0: 3303079364801505846
       eva_damage_1: -1638156603339133497
+      eva_damage_2: -480148350
+      eva_damage_3: -573408583
+      eva_damage_4: 677097478
+      eva_damage_5: -1111329413
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

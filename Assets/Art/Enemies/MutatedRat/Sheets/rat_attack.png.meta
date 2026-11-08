@@ -126,7 +126,7 @@ TextureImporter:
         y: 0
         width: 48
         height: 32
-      alignment: 7
+      alignment: 9
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -134,7 +134,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a2a7a2e258ad6994b924558b2c50a824
+      spriteID: adb238d3e645f384b90c7bd9811a7724
       internalID: -8822117901480265671
       vertices: []
       indices: 
@@ -148,7 +148,7 @@ TextureImporter:
         y: 0
         width: 48
         height: 32
-      alignment: 7
+      alignment: 9
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -156,7 +156,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7bbaec43d27ff97469e02e0f1b5ebfbd
+      spriteID: a18263838382ba84a997c57ba5ef9c16
       internalID: 1532475634663860125
       vertices: []
       indices: 
@@ -170,7 +170,7 @@ TextureImporter:
         y: 0
         width: 48
         height: 32
-      alignment: 7
+      alignment: 9
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -178,7 +178,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e7c6fce9261c28b44b4fe4006417ce2f
+      spriteID: 2a5b23a45bb79f4438ce42c3af97c886
       internalID: -3222210576193103614
       vertices: []
       indices: 
@@ -192,7 +192,7 @@ TextureImporter:
         y: 0
         width: 48
         height: 32
-      alignment: 7
+      alignment: 9
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -200,7 +200,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fa0e3ca7aea1afa4abc4280766d26081
+      spriteID: 31a03530484f50545a281c5517086a33
       internalID: 491920229
       vertices: []
       indices: 
@@ -214,7 +214,7 @@ TextureImporter:
         y: 0
         width: 48
         height: 32
-      alignment: 7
+      alignment: 9
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -222,8 +222,118 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d004ace2db5e1ab45a3404f70706fc6a
+      spriteID: a3ca6ac1e1afae642bd25373a60476a8
       internalID: 432078941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rat_attack_5
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 0
+        width: 48
+        height: 32
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a40fe2ccd9cc65b4590b342e246ccc4a
+      internalID: 1887354444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rat_attack_6
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 0
+        width: 48
+        height: 32
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cd521ca2db2a0ed419fed70d58386dc1
+      internalID: -1696987303
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rat_attack_7
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 0
+        width: 48
+        height: 32
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 737200a348d44ec499520dd9f570f725
+      internalID: -193165683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rat_attack_8
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 48
+        height: 32
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 15a627cdb2f5c824f9f635bf963fac5a
+      internalID: -1213457980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rat_attack_9
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 0
+        width: 48
+        height: 32
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d1fed78401fcc3d478b2f4d7c26d8ac4
+      internalID: -2124002938
       vertices: []
       indices: 
       edges: []
@@ -247,6 +357,11 @@ TextureImporter:
       rat_attack_2: -3222210576193103614
       rat_attack_3: 491920229
       rat_attack_4: 432078941
+      rat_attack_5: 1887354444
+      rat_attack_6: -1696987303
+      rat_attack_7: -193165683
+      rat_attack_8: -1213457980
+      rat_attack_9: -2124002938
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

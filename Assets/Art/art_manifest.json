@@ -1,49 +1,95 @@
 {
   "frames": {
-    "alex_idle": 4,
-    "alex_walk": 6,
-    "alex_run": 6,
-    "alex_jump": 2,
-    "alex_fall": 2,
-    "alex_land": 2,
-    "alex_crouch": 2,
-    "alex_damage": 2,
-    "alex_death": 6,
-    "alex_interact_start": 2,
-    "alex_interact_loop": 2,
-    "alex_interact_end": 2,
-    "alex_aim_pistol": 1,
-    "alex_shoot_pistol": 3,
-    "alex_shoot_recovery": 2,
-    "alex_shoot_walk": 2,
-    "alex_shoot_run": 2,
-    "alex_shoot_jump": 2,
-    "alex_shoot_crouch": 2,
-    "eva_idle": 4,
-    "eva_walk": 6,
-    "eva_run": 6,
-    "eva_jump": 2,
-    "eva_fall": 2,
-    "eva_land": 2,
-    "eva_crouch": 2,
-    "eva_damage": 2,
-    "eva_death": 6,
-    "eva_interact_start": 2,
-    "eva_interact_loop": 2,
-    "eva_interact_end": 2,
-    "eva_horizontal_slash": 4,
-    "eva_air_slash": 3,
-    "eva_attack_recovery": 2,
-    "rat_idle": 2,
-    "rat_run": 4,
-    "rat_attack": 5,
-    "rat_damage": 2,
-    "rat_death": 4,
-    "roach_idle": 2,
-    "roach_walk": 4,
-    "roach_attack": 5,
-    "roach_damage": 2,
-    "roach_death": 4
+    "alex_idle": 12,
+    "alex_walk": 12,
+    "alex_run": 12,
+    "alex_jump": 6,
+    "alex_fall": 6,
+    "alex_land": 6,
+    "alex_crouch": 8,
+    "alex_damage": 6,
+    "alex_death": 14,
+    "alex_interact_start": 4,
+    "alex_interact_loop": 8,
+    "alex_interact_end": 4,
+    "alex_aim_pistol": 4,
+    "alex_shoot_pistol": 8,
+    "alex_shoot_recovery": 4,
+    "alex_shoot_walk": 8,
+    "alex_shoot_run": 8,
+    "alex_shoot_jump": 6,
+    "alex_shoot_crouch": 6,
+    "eva_idle": 12,
+    "eva_walk": 12,
+    "eva_run": 12,
+    "eva_jump": 6,
+    "eva_fall": 6,
+    "eva_land": 6,
+    "eva_crouch": 8,
+    "eva_damage": 6,
+    "eva_death": 14,
+    "eva_interact_start": 4,
+    "eva_interact_loop": 8,
+    "eva_interact_end": 4,
+    "eva_horizontal_slash": 12,
+    "eva_air_slash": 9,
+    "eva_attack_recovery": 4,
+    "rat_idle": 10,
+    "rat_run": 12,
+    "rat_attack": 10,
+    "rat_damage": 6,
+    "rat_death": 10,
+    "roach_idle": 10,
+    "roach_walk": 12,
+    "roach_attack": 14,
+    "roach_damage": 6,
+    "roach_death": 10
+  },
+  "fps": {
+    "alex_idle": 10,
+    "alex_walk": 16,
+    "alex_run": 20,
+    "alex_jump": 16,
+    "alex_fall": 12,
+    "alex_land": 20,
+    "alex_crouch": 10,
+    "alex_damage": 16,
+    "alex_death": 14,
+    "alex_interact_start": 16,
+    "alex_interact_loop": 12,
+    "alex_interact_end": 16,
+    "alex_aim_pistol": 20,
+    "alex_shoot_pistol": 24,
+    "alex_shoot_recovery": 16,
+    "alex_shoot_walk": 16,
+    "alex_shoot_run": 20,
+    "alex_shoot_jump": 20,
+    "alex_shoot_crouch": 20,
+    "eva_idle": 10,
+    "eva_walk": 16,
+    "eva_run": 20,
+    "eva_jump": 16,
+    "eva_fall": 12,
+    "eva_land": 20,
+    "eva_crouch": 10,
+    "eva_damage": 16,
+    "eva_death": 14,
+    "eva_interact_start": 16,
+    "eva_interact_loop": 12,
+    "eva_interact_end": 16,
+    "eva_horizontal_slash": 24,
+    "eva_air_slash": 24,
+    "eva_attack_recovery": 16,
+    "rat_idle": 10,
+    "rat_run": 18,
+    "rat_damage": 16,
+    "rat_death": 14,
+    "rat_attack": 15,
+    "roach_idle": 10,
+    "roach_walk": 12,
+    "roach_damage": 16,
+    "roach_death": 14,
+    "roach_attack": 20
   },
   "events": {
     "alex_shoot_pistol": [
@@ -78,21 +124,21 @@
     ],
     "alex_walk": [
       {
-        "frame": 1,
+        "frame": 3,
         "function": "OnFootstep"
       },
       {
-        "frame": 4,
+        "frame": 9,
         "function": "OnFootstep"
       }
     ],
     "alex_run": [
       {
-        "frame": 1,
+        "frame": 3,
         "function": "OnFootstep"
       },
       {
-        "frame": 4,
+        "frame": 9,
         "function": "OnFootstep"
       }
     ],
@@ -104,33 +150,33 @@
     ],
     "eva_horizontal_slash": [
       {
-        "frame": 1,
+        "frame": 2,
         "function": "OnSlashFrame"
       }
     ],
     "eva_air_slash": [
       {
-        "frame": 1,
+        "frame": 2,
         "function": "OnSlashFrame"
       }
     ],
     "eva_walk": [
       {
-        "frame": 1,
+        "frame": 3,
         "function": "OnFootstep"
       },
       {
-        "frame": 4,
+        "frame": 9,
         "function": "OnFootstep"
       }
     ],
     "eva_run": [
       {
-        "frame": 1,
+        "frame": 3,
         "function": "OnFootstep"
       },
       {
-        "frame": 4,
+        "frame": 9,
         "function": "OnFootstep"
       }
     ],
@@ -142,13 +188,13 @@
     ],
     "rat_attack": [
       {
-        "frame": 2,
+        "frame": 3,
         "function": "OnAttackFrame"
       }
     ],
     "roach_attack": [
       {
-        "frame": 2,
+        "frame": 7,
         "function": "OnAttackFrame"
       }
     ]

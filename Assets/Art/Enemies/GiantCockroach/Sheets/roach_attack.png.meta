@@ -126,7 +126,7 @@ TextureImporter:
         y: 0
         width: 64
         height: 40
-      alignment: 7
+      alignment: 9
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -134,7 +134,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1f7d7f2349c68bf46b72e59d305e8754
+      spriteID: 2d0ed6896b795844da08ba0702fd7fc2
       internalID: 3069802785862359494
       vertices: []
       indices: 
@@ -148,7 +148,7 @@ TextureImporter:
         y: 0
         width: 64
         height: 40
-      alignment: 7
+      alignment: 9
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -156,7 +156,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fd63c1872ca68034297fa4c0f925e863
+      spriteID: 94bae72cd31c29444bca8eaf2f69e203
       internalID: 3048381936612592793
       vertices: []
       indices: 
@@ -170,7 +170,7 @@ TextureImporter:
         y: 0
         width: 64
         height: 40
-      alignment: 7
+      alignment: 9
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -178,7 +178,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1ca99fd3db6f4f64da46767f9f38b773
+      spriteID: 19ecb7419c380f343b5d75a8042d1fe3
       internalID: -5075924946409799048
       vertices: []
       indices: 
@@ -192,7 +192,7 @@ TextureImporter:
         y: 0
         width: 64
         height: 40
-      alignment: 7
+      alignment: 9
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -200,7 +200,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 25777ff8ba3e9384abe372d5412c8cd4
+      spriteID: 7f2655c938d21a946ae0531afad0dece
       internalID: -234643233
       vertices: []
       indices: 
@@ -214,7 +214,7 @@ TextureImporter:
         y: 0
         width: 64
         height: 40
-      alignment: 7
+      alignment: 9
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -222,8 +222,206 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e2f42d7eee460be48ace054763ff5405
+      spriteID: 617844d25ea80a140aa236183add2c74
       internalID: -162629626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roach_attack_5
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 0
+        width: 64
+        height: 40
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b70d015d5992d3e4c9f77b406d0de3a6
+      internalID: 1226349936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roach_attack_6
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 64
+        height: 40
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d72e0420665043543ae6c3056fcd9bac
+      internalID: -933780570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roach_attack_7
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 0
+        width: 64
+        height: 40
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8d88095ed1deee14cacf79d8905d13bb
+      internalID: -1212476000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roach_attack_8
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 64
+        height: 40
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f08f7425a67cf8c44bb4bbad55ad5106
+      internalID: -1311287944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roach_attack_9
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 0
+        width: 64
+        height: 40
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f0fd0d4bc0817da40aa60ad008bb47c0
+      internalID: -690767929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roach_attack_10
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 0
+        width: 64
+        height: 40
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ae431e0958240c44ea44633350b47ba5
+      internalID: -880568172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roach_attack_11
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 0
+        width: 64
+        height: 40
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6ccdc0ef314cf744d86e93201bdc0a58
+      internalID: -211193515
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roach_attack_12
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 0
+        width: 64
+        height: 40
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 21c748fc1ba3d1540a182fde4227ce3c
+      internalID: 745943319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roach_attack_13
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 0
+        width: 64
+        height: 40
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d6a3d1d1e952f6646a8f6f5568382245
+      internalID: 1963041071
       vertices: []
       indices: 
       edges: []
@@ -244,9 +442,18 @@ TextureImporter:
     nameFileIdTable:
       roach_attack_0: 3069802785862359494
       roach_attack_1: 3048381936612592793
+      roach_attack_10: -880568172
+      roach_attack_11: -211193515
+      roach_attack_12: 745943319
+      roach_attack_13: 1963041071
       roach_attack_2: -5075924946409799048
       roach_attack_3: -234643233
       roach_attack_4: -162629626
+      roach_attack_5: 1226349936
+      roach_attack_6: -933780570
+      roach_attack_7: -1212476000
+      roach_attack_8: -1311287944
+      roach_attack_9: -690767929
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

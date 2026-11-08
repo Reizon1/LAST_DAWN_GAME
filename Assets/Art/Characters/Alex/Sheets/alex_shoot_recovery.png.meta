@@ -131,7 +131,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 10ba5a2c14f8f764fbd3b927c7962eff
+      spriteID: 3a3490461759f9f44b1acd4fa4e9ec29
       internalID: -8489784630031915953
       vertices: []
       indices: 
@@ -153,8 +153,52 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0b4426abb5c17e34ab2b77f37b319e50
+      spriteID: 631a3e455998d544392035d6eec68240
       internalID: -9041561603266753146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: alex_shoot_recovery_2
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7a0c4230112e4b24b9a9d48ee03f2476
+      internalID: -1568999253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: alex_shoot_recovery_3
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0c9a38ce9993a66409edcd1da04ef062
+      internalID: -706346469
       vertices: []
       indices: 
       edges: []
@@ -175,6 +219,8 @@ TextureImporter:
     nameFileIdTable:
       alex_shoot_recovery_0: -8489784630031915953
       alex_shoot_recovery_1: -9041561603266753146
+      alex_shoot_recovery_2: -1568999253
+      alex_shoot_recovery_3: -706346469
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

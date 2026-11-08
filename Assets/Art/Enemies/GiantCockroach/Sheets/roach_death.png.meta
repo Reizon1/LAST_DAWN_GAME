@@ -126,7 +126,7 @@ TextureImporter:
         y: 0
         width: 64
         height: 40
-      alignment: 7
+      alignment: 9
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -134,7 +134,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 98179a5fe4b7f9f4d8ef2650c2439da5
+      spriteID: d771369d7c4381d4cb0aebe203401a02
       internalID: -1678365320091116780
       vertices: []
       indices: 
@@ -148,7 +148,7 @@ TextureImporter:
         y: 0
         width: 64
         height: 40
-      alignment: 7
+      alignment: 9
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -156,7 +156,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bc9135aeef007f544ae8169ddf15e53d
+      spriteID: ceaf6c1a198bd5441bad3036f679d476
       internalID: -7397300494140626503
       vertices: []
       indices: 
@@ -170,7 +170,7 @@ TextureImporter:
         y: 0
         width: 64
         height: 40
-      alignment: 7
+      alignment: 9
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -178,7 +178,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7bc286ee9542ad346bfba07936b54cf1
+      spriteID: 1a314ffb31a492442926ee823f5cc2d0
       internalID: -2590825769225455214
       vertices: []
       indices: 
@@ -192,7 +192,7 @@ TextureImporter:
         y: 0
         width: 64
         height: 40
-      alignment: 7
+      alignment: 9
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -200,8 +200,140 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 326f291220d5f444d98d63bafa1917b6
+      spriteID: b3576dbc819d16947a4fac8912f0908d
       internalID: -978274237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roach_death_4
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 64
+        height: 40
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 67f0c15776445ec4b8306cb4822ea881
+      internalID: -285613474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roach_death_5
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 0
+        width: 64
+        height: 40
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: af7225875c9e9e745be4db4a879479c2
+      internalID: -1575591842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roach_death_6
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 64
+        height: 40
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 094862c50786b864aa7c09578776db86
+      internalID: 771866106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roach_death_7
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 0
+        width: 64
+        height: 40
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bcec247c4f5363d449f0dc5dc1559da4
+      internalID: -992397709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roach_death_8
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 64
+        height: 40
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 86fc11370b0effe4db79a839597a5f62
+      internalID: -1423480844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roach_death_9
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 0
+        width: 64
+        height: 40
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a43846ed57b686e44963bb2f3ac6279f
+      internalID: -1301600528
       vertices: []
       indices: 
       edges: []
@@ -224,6 +356,12 @@ TextureImporter:
       roach_death_1: -7397300494140626503
       roach_death_2: -2590825769225455214
       roach_death_3: -978274237
+      roach_death_4: -285613474
+      roach_death_5: -1575591842
+      roach_death_6: 771866106
+      roach_death_7: -992397709
+      roach_death_8: -1423480844
+      roach_death_9: -1301600528
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

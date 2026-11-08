@@ -120,7 +120,7 @@ TextureImporter:
         y: 0
         width: 48
         height: 32
-      alignment: 7
+      alignment: 9
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -128,7 +128,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d522f86c749956145bf539198ddb3e3a
+      spriteID: f4fdfba6871b9c54ab5af8d64b3f22f7
       internalID: -4155455128548989990
       vertices: []
       indices: 
@@ -142,7 +142,7 @@ TextureImporter:
         y: 0
         width: 48
         height: 32
-      alignment: 7
+      alignment: 9
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -150,7 +150,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d9c9f7517794fc3438edb62e892738a5
+      spriteID: 6ec403d6eecbe034e9d6c9b25f9c1a0a
       internalID: -829085271
       vertices: []
       indices: 
@@ -164,7 +164,7 @@ TextureImporter:
         y: 0
         width: 48
         height: 32
-      alignment: 7
+      alignment: 9
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -172,7 +172,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 66f4328a4bd33244c82364736c4fd0ae
+      spriteID: 4e80b9f4c08b01b4eabeb9ddb46da7e6
       internalID: -2114376448
       vertices: []
       indices: 
@@ -186,7 +186,7 @@ TextureImporter:
         y: 0
         width: 48
         height: 32
-      alignment: 7
+      alignment: 9
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -194,8 +194,140 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e95b21606ab02764289a77b134e1eeeb
+      spriteID: 1f7531577d07dc84f9686bd8a723ffca
       internalID: -454042247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rat_death_4
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 48
+        height: 32
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9b93c30823d768445893b9c2d86a7a08
+      internalID: -1868409445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rat_death_5
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 0
+        width: 48
+        height: 32
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c3efa8d4c0f2fa84f94b19049406ef2c
+      internalID: -824934694
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rat_death_6
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 0
+        width: 48
+        height: 32
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f8680b0241a7bd94a81e491c4ac5cb77
+      internalID: 1551152969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rat_death_7
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 0
+        width: 48
+        height: 32
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 07aebfc7128724147a8030bb20ad6163
+      internalID: 1069686320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rat_death_8
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 48
+        height: 32
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 65415b97c34525640b04b4e90e396ea7
+      internalID: 829280546
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rat_death_9
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 0
+        width: 48
+        height: 32
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f7b13eee6c9dd51438c72260390a3a25
+      internalID: 1321405593
       vertices: []
       indices: 
       edges: []
@@ -218,6 +350,12 @@ TextureImporter:
       rat_death_1: -829085271
       rat_death_2: -2114376448
       rat_death_3: -454042247
+      rat_death_4: -1868409445
+      rat_death_5: -824934694
+      rat_death_6: 1551152969
+      rat_death_7: 1069686320
+      rat_death_8: 829280546
+      rat_death_9: 1321405593
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

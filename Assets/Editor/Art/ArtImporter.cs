@@ -48,6 +48,7 @@ namespace LastDawn.EditorTools.Art
             if (!File.Exists(ManifestPath)) return "Sin manifiesto de arte";
             var json = File.ReadAllText(ManifestPath);
             var frames = ParseFrames(json);
+            var fpsTable = ParseFrames(json, "\"fps\"").ToDictionary(x => x.Item1, x => (float)x.Item2);
             var events = ParseEvents(json);
             var done = 0;
             AssetDatabase.Refresh();
@@ -60,8 +61,8 @@ namespace LastDawn.EditorTools.Art
                 if (sprites.Count != count || sprites.Any(s => s.pivot.y > 0.5f)) SpriteSheetTools.Slice(sheet);
                 var clip = AssetDatabase.LoadAssetAtPath<AnimationClip>(ClipPath(clipName));
                 if (clip == null) continue;
-                SpriteSheetTools.FillClip(clip, sheet, FpsFor(clipName));
-                var fps = FpsFor(clipName);
+                var fps = fpsTable.TryGetValue(clipName, out var f) ? f : FpsFor(clipName);
+                SpriteSheetTools.FillClip(clip, sheet, fps);
                 var list = events.TryGetValue(clipName, out var e) ? e : new List<EventSpec>();
                 AnimationUtility.SetAnimationEvents(clip, list.Select(x => new AnimationEvent
                 {
@@ -79,16 +80,17 @@ namespace LastDawn.EditorTools.Art
             AssetDatabase.LoadAllAssetsAtPath(SheetPath(clipName)).OfType<Sprite>().FirstOrDefault(s => s.name.EndsWith("_0"));
 
         // JsonUtility no lee diccionarios: análisis mínimo del manifiesto.
-        static List<(string, int)> ParseFrames(string json)
+        static List<(string, int)> ParseFrames(string json, string key = "\"frames\"")
         {
             var list = new List<(string, int)>();
-            var block = Section(json, "\"frames\"");
+            if (!json.Contains(key)) return list;
+            var block = Section(json, key);
             foreach (var line in block.Split('\n'))
             {
                 var t = line.Trim().TrimEnd(',');
                 if (!t.StartsWith("\"")) continue;
                 var parts = t.Split(':');
-                list.Add((parts[0].Trim().Trim('"'), int.Parse(parts[1].Trim())));
+                list.Add((parts[0].Trim().Trim('"'), (int)float.Parse(parts[1].Trim(), System.Globalization.CultureInfo.InvariantCulture)));
             }
             return list;
         }

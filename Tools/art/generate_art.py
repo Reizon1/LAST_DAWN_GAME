@@ -564,4 +564,9 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    # La animación v2 (más fotogramas) está en anim_v2.py; main() de este archivo es la versión anterior.
+    import importlib.util as _u
+    _s = _u.spec_from_file_location("ld_anim_v2", os.path.join(os.path.dirname(os.path.abspath(__file__)), "anim_v2.py"))
+    _m = _u.module_from_spec(_s)
+    _s.loader.exec_module(_m)
+    _m.main()
