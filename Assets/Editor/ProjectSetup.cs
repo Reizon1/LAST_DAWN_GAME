@@ -23,7 +23,11 @@ namespace LastDawn.EditorTools
         };
 
         public static readonly string[] SortingLayers =
-            { "BackgroundFar", "BackgroundNear", "Default", "Props", "Characters", "Effects", "Foreground" };
+        {
+            // De atrás hacia delante. BackgroundFar = Far Background; Characters = jugadores y enemigos.
+            "BackgroundFar", "Fog_Back", "Background_Mid", "BackgroundNear", "Default", "Props", "Characters", "Effects",
+            "Fog_Front", "Foreground"
+        };
 
         [MenuItem("Last Dawn/Configurar proyecto")]
         public static string Run()

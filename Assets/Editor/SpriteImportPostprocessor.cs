@@ -17,6 +17,11 @@ namespace LastDawn.EditorTools
             if (!assetPath.StartsWith("Assets/Art/")) return;
             var importer = (TextureImporter)assetImporter;
             if (!importer.importSettingsMissing) return;
+            if (assetPath.StartsWith(BunkerLayers.Root))
+            {
+                BunkerLayers.ApplyImportSettings(importer, assetPath);
+                return;
+            }
 
             importer.textureType = TextureImporterType.Sprite;
             importer.spriteImportMode = assetPath.Contains("/Sheets/") ? SpriteImportMode.Multiple : SpriteImportMode.Single;

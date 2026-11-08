@@ -24,12 +24,21 @@ namespace LastDawn.Tests.EditMode
         /// <summary>Tramos [xMin, xMax] de suelo sólido cuya superficie está en y = 0.</summary>
         List<(float min, float max)> FloorSpans(float surfaceY = 0f)
         {
-            return All<BoxCollider2D>()
-                .Where(c => c.gameObject.layer == Layer.Ground && !c.isTrigger)
+            // Bloques activos (los sustituidos están desactivados en _OLD) y celdas del Tilemap del suelo con colisión.
+            var spans = All<BoxCollider2D>()
+                .Where(c => c.gameObject.activeInHierarchy && c.gameObject.layer == Layer.Ground && !c.isTrigger)
                 .Select(c => (center: (Vector2)c.transform.position + c.offset, size: c.size))
                 .Where(b => Mathf.Abs(b.center.y + b.size.y / 2f - surfaceY) < 0.01f && b.size.y <= 1.01f)
                 .Select(b => (b.center.x - b.size.x / 2f, b.center.x + b.size.x / 2f))
-                .OrderBy(s => s.Item1).ToList();
+                .ToList();
+            foreach (var map in All<UnityEngine.Tilemaps.Tilemap>().Where(m => m.gameObject.activeInHierarchy
+                         && m.gameObject.layer == Layer.Ground && m.GetComponent<UnityEngine.Tilemaps.TilemapCollider2D>() != null))
+            {
+                var row = Mathf.RoundToInt(surfaceY) - 1;
+                foreach (var cell in map.cellBounds.allPositionsWithin)
+                    if (cell.y == row && map.HasTile(cell)) spans.Add((cell.x, cell.x + 1f));
+            }
+            return spans.OrderBy(s => s.Item1).ToList();
         }
 
         static bool Covers(List<(float min, float max)> spans, float from, float to, out float gapAt)

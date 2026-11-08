@@ -82,6 +82,8 @@ namespace LastDawn.EditorTools.Builders
             var bounds = BuildBounds(level);
             var brain = BuildCamera(systems, cameraConfig, alex.transform, eva.transform, bounds);
             var s6Coop = BuildCoop(level, systems, refs);
+            // Arte por capas del búnker (secciones 1 a 5): parallax, Tilemap del suelo, decoración, luces y niebla.
+            log.AppendLine(BunkerArtBuilder.Apply(level));
 
             var completion = new GameObject("LevelCompletion").AddComponent<LevelCompletion>();
             completion.transform.SetParent(systems);

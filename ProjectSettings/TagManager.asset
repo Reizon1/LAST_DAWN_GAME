@@ -41,6 +41,12 @@ TagManager:
   - name: BackgroundFar
     uniqueID: 928216374
     locked: 0
+  - name: Fog_Back
+    uniqueID: 887126523
+    locked: 0
+  - name: Background_Mid
+    uniqueID: 1591298340
+    locked: 0
   - name: BackgroundNear
     uniqueID: 190417783
     locked: 0
@@ -55,6 +61,9 @@ TagManager:
     locked: 0
   - name: Effects
     uniqueID: 1496308997
+    locked: 0
+  - name: Fog_Front
+    uniqueID: 521257127
     locked: 0
   - name: Foreground
     uniqueID: 1500198624

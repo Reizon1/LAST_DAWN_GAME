@@ -105,6 +105,38 @@ namespace LastDawn.EditorTools
             return State();
         }
 
+        /// <summary>Estado del colisionador compuesto del suelo (Tilemap).</summary>
+        public static string Ground()
+        {
+            var sb = new StringBuilder();
+            foreach (var c in Object.FindObjectsByType<CompositeCollider2D>(FindObjectsSortMode.None))
+                sb.AppendLine($"{c.name} paths={c.pathCount} points={c.pointCount} shapes={c.shapeCount} bounds={c.bounds} enabled={c.enabled} layer={c.gameObject.layer}");
+            foreach (var t in Object.FindObjectsByType<UnityEngine.Tilemaps.TilemapCollider2D>(FindObjectsSortMode.None))
+                sb.AppendLine($"tilemapCollider {t.name} op={t.compositeOperation} shapes={t.shapeCount}");
+            return sb.ToString();
+        }
+
+        public static string GroundDebug()
+        {
+            var t = Object.FindFirstObjectByType<UnityEngine.Tilemaps.TilemapCollider2D>();
+            var map = t.GetComponent<UnityEngine.Tilemaps.Tilemap>();
+            var cell = new Vector3Int(10, -1, 0);
+            var data = new UnityEngine.Tilemaps.TileData();
+            var tile = map.GetTile(cell);
+            tile.GetTileData(cell, map, ref data);
+            var sb = new StringBuilder($"tile={tile?.name} colliderType={map.GetColliderType(cell)} dataCollider={data.colliderType} sprite={map.GetSprite(cell)} ");
+            t.compositeOperation = Collider2D.CompositeOperation.None;
+            t.ProcessTilemapChanges();
+            Physics2D.SyncTransforms();
+            sb.Append($"sinComposite shapes={t.shapeCount} ");
+            t.compositeOperation = Collider2D.CompositeOperation.Merge;
+            t.ProcessTilemapChanges();
+            var comp = t.GetComponent<CompositeCollider2D>();
+            comp.GenerateGeometry();
+            sb.Append($"conComposite paths={comp.pathCount} shapes={comp.shapeCount} type={comp.geometryType} gen={comp.generationType}");
+            return sb.ToString();
+        }
+
         /// <summary>Lista los enemigos activos con su estado.</summary>
         public static string Enemies()
         {
