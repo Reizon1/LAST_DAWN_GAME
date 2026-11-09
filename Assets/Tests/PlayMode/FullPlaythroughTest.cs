@@ -172,12 +172,18 @@ namespace LastDawn.Tests.PlayMode
             }
             Assert.AreEqual(ElevatorState.Arrived, cabin.State, "el ascensor llega arriba");
 
-            // 7. Puerta blindada: puzle final.
-            var panelS6 = GameObject.Find("PanelElectrico_S6").transform.position.x;
-            var leverS6 = GameObject.Find("PalancaApertura_S6").transform.position.x;
-            yield return Travel(panelS6, leverS6, 20f, "planta superior");
+            // 7. Puerta blindada: puzle del contrapeso (Eva en la placa, Alex en la palanca) y escape.
+            var puzzle = S6Puzzle;
+            var plateS6 = puzzle.Plate.position.x;
+            var leverS6 = puzzle.Lever.transform.position.x;
+            yield return Travel(leverS6, plateS6, 20f, "planta superior");
             Assert.IsNull(_failure, _failure);
-            yield return Hold(3.4f);
+            AlexIn.interactHeld = true;
+            for (var t = 0f; t < 12f && puzzle.State != LastDawn.Interaction.CounterweightState.DoorOpen; t += Time.deltaTime) yield return null;
+            AlexIn.interactHeld = false;
+            Assert.AreEqual(LastDawn.Interaction.CounterweightState.DoorOpen, puzzle.State, "la puerta blindada se abre");
+            yield return EscapeThroughBlastDoor();
+            Assert.IsTrue(puzzle.IsComplete, "los dos atraviesan la puerta");
             var ending = GameObject.Find("Cinematica_Salida").GetComponent<CinematicEvents>();
             Assert.IsTrue(ending.IsPlaying, "cinemática de apertura");
 

@@ -26,7 +26,8 @@
 
 | # | Tema | Decisión | Estado |
 |---|---|---|---|
-| 1 | Puzles cooperativos (secciones 4 y 6) | Ambos jugadores mantienen pulsado «interactuar» a la vez; una barra de progreso compartida se completa en 3 s. Si cualquiera suelta el botón o se aleja, el progreso vuelve a cero. | DEFINIDO (3 s provisional) |
+| 1 | Puzle cooperativo de la sección 4 | Ambos jugadores mantienen pulsado «interactuar» a la vez; una barra de progreso compartida se completa en 3 s. Si cualquiera suelta el botón o se aleja, el progreso vuelve a cero. | DEFINIDO (3 s provisional) |
+| 1b | Puzle final de la sección 6 | Mecanismo de contrapeso con papeles distintos: Eva mantiene la placa de presión, Alex acciona la palanca, la puerta se abre y hay una ventana de escape (ver sección 6). | DEFINIDO (tiempos provisionales) |
 | 2 | Controles | Dos jugadores en el mismo teclado, sin mandos. Ver sección 11. | DEFINIDO (teclas reasignables) |
 | 3 | Ataques de Eva en el prototipo | Solo tajo horizontal (suelo y aire). Tajo ascendente y ataque fuerte quedan fuera del prototipo. | DEFINIDO |
 | 4 | Pistola de Alex | Munición infinita, sin recarga, solo dispara en horizontal hacia donde mira. | DEFINIDO |
@@ -399,19 +400,20 @@ La puerta está bloqueada.
 
 A un lado hay un panel eléctrico y un mecanismo manual.
 
-### Interacción cooperativa final
+### Interacción cooperativa final: mecanismo de contrapeso
 
-Funciona igual que el puzle de la sección 4:
+Sustituye al puzle anterior, que repetía la mecánica de la sección 4 (decisión del usuario, noviembre de 2026). Cada protagonista tiene un papel distinto:
 
-- Alex junto al panel eléctrico y Eva junto a la palanca de apertura mantienen pulsado el botón de interactuar a la vez.
-- Una barra de progreso compartida avanza durante 3 segundos (valor provisional). Si cualquiera suelta el botón o se aleja, vuelve a cero.
-- Al completarse, el mecanismo comienza a funcionar y los seguros de la puerta se desbloquean.
+1. **Eva activa la placa de presión.** Al colocarse encima, la placa se hunde y el contrapeso empieza a alinearse (1,2 s, provisional). Eva debe permanecer sobre la placa para mantener el mecanismo estabilizado.
+2. **Alex acciona la palanca** con su botón de interactuar (E), manteniéndolo 1 s (provisional). La palanca solo cede con la placa pulsada y el contrapeso alineado; si no, no se mueve y aparece un aviso. Si Alex suelta antes de tiempo, la palanca vuelve arriba.
+3. **La puerta blindada se levanta** (cerrada → abriéndose → abierta, 3 s provisional) mientras las cadenas, la polea y el contrapeso se mueven. Si Eva abandona la placa antes de que la puerta se abra del todo, el contrapeso cede, la puerta se cierra y el mecanismo vuelve al inicio.
+4. **Escape cooperativo.** Abierta del todo, la puerta queda bloqueada durante una ventana de 10 s (provisional), con aviso de cierre en los 3 s finales. Si los dos la atraviesan, empieza la cinemática de apertura. Si no, la puerta se cierra, quien esté bajo la puerta o al otro lado vuelve al interior y el mecanismo se reinicia; el puzle se puede repetir.
 
-La puerta empieza a abrirse lentamente.
+Los tiempos están en `CounterweightPuzzleConfig`. Estados: inactivo, placa activada, palanca accionada, puerta abriéndose, puerta abierta (escape), puerta cerrándose y completado.
 
 ### C. Cinemática de apertura
 
-En este momento se interrumpe temporalmente el control del jugador.
+Empieza cuando Alex y Eva atraviesan la puerta abierta. En este momento se interrumpe temporalmente el control del jugador.
 
 La cámara muestra los mecanismos de la puerta.
 

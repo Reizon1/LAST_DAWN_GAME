@@ -11,7 +11,7 @@ namespace LastDawn.Interaction
     /// <see cref="Completed"/>. Si cualquiera suelta o se aleja, el progreso vuelve a cero, sin penalización.
     /// Nunca se completa con un solo jugador.
     /// </summary>
-    public class CoopHoldInteraction : MonoBehaviour
+    public class CoopHoldInteraction : MonoBehaviour, IProgressSource, ICompletionSource
     {
         [SerializeField] CoopInteractionConfig config;
         [SerializeField] Interactable stationA;
@@ -28,6 +28,11 @@ namespace LastDawn.Interaction
         public bool BothHolding { get; private set; }
         public Interactable StationA => stationA;
         public Interactable StationB => stationB;
+
+        // Barra compartida (IProgressSource): visible si alguien está en su puesto o ya hay progreso.
+        public bool ShowProgress => !IsComplete && (Normalized > 0f ||
+                                    (stationA != null && stationA.HasAcceptedInRange()) || (stationB != null && stationB.HasAcceptedInRange()));
+        public Color ProgressColor => new Color(0.35f, 0.85f, 1f);
 
         public void Configure(CoopInteractionConfig coopConfig, Interactable a, Interactable b)
         {

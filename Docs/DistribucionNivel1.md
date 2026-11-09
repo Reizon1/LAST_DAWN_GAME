@@ -1128,14 +1128,12 @@ Elementos principales:
 7. Resolución del mecanismo cooperativo
 Para abrir la puerta, los dos personajes deberán participar.
 
-Secuencia de interacción:
-1. Alex se aproxima al panel eléctrico y Eva a la palanca mecánica.
-2. Ambos mantienen pulsado el botón de interactuar a la vez.
-3. Una barra de progreso compartida avanza durante 3 segundos (valor provisional). Si cualquiera suelta el botón o se aleja, vuelve a cero.
-4. Al completarse, los seguros de la puerta comienzan a desbloquearse.
-5. El mecanismo motorizado empieza a funcionar.
-6. La puerta comienza a abrirse lentamente.
-7. Alex y Eva pueden contemplar la salida hacia el exterior.
+Secuencia de interacción (mecanismo de contrapeso; sustituye a mantener dos botones a la vez, ver Nivel1Bunker.md):
+1. Eva se coloca sobre la placa de presión y la mantiene: el contrapeso se alinea.
+2. Alex acciona la palanca con su botón de interactuar; solo cede si Eva mantiene la placa.
+3. La puerta blindada se levanta mientras Eva siga en la placa; si la suelta antes, la puerta se cierra.
+4. Con la puerta abierta del todo hay una ventana de tiempo para que los dos la atraviesen; si no lo consiguen, se cierra y el mecanismo se reinicia.
+5. Al atravesarla, empieza la cinemática de apertura y Alex y Eva contemplan la salida hacia el exterior.
 La intención es reforzar nuevamente el concepto principal del juego: los protagonistas necesitan trabajar juntos para avanzar.
 
 Regla de diseño: la puerta no debe poder abrirse utilizando únicamente a uno de los personajes.

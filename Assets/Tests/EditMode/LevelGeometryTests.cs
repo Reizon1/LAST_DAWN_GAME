@@ -102,8 +102,9 @@ namespace LastDawn.Tests.EditMode
             var interactables = All<Interactable>().ToList();
             Assert.AreEqual(InteractorFilter.AlexOnly, interactables.Single(i => i.name == "PanelElectrico_S4").Filter);
             Assert.AreEqual(InteractorFilter.EvaOnly, interactables.Single(i => i.name == "PalancaMecanica_S4").Filter);
-            Assert.AreEqual(InteractorFilter.AlexOnly, interactables.Single(i => i.name == "PanelElectrico_S6").Filter);
-            Assert.AreEqual(InteractorFilter.EvaOnly, interactables.Single(i => i.name == "PalancaApertura_S6").Filter);
+            // Sección 6 (puzle del contrapeso): la palanca es de Alex; la placa de presión, de Eva.
+            Assert.AreEqual(InteractorFilter.AlexOnly, interactables.Single(i => i.name == "PalancaContrapeso_S6").Filter);
+            Assert.AreEqual(InteractorFilter.EvaOnly, All<CounterweightPuzzle>().Single().PlateFilter);
         }
 
         [Test]

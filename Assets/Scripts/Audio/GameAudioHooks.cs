@@ -77,6 +77,27 @@ namespace LastDawn.Audio
                 var door = d;
                 door.OpeningStarted += () => AudioManager.Play("door_heavy", door.transform.position);
             }
+            // Puzle del contrapeso (sección 6): solo sonidos que ya existen.
+            foreach (var cw in FindObjectsByType<CounterweightPuzzle>(all, none))
+            {
+                var puzzle = cw;
+                var plate = puzzle.Plate != null ? puzzle.Plate.position : puzzle.transform.position;
+                var lever = puzzle.Lever != null ? puzzle.Lever.transform.position : puzzle.transform.position;
+                puzzle.PlateChanged += pressed => AudioManager.Play(pressed ? "elevator_clunk" : "interact_beep", plate, pressed ? 0.5f : 0.4f);
+                puzzle.LeverDenied += () => AudioManager.Play("ui_back", lever);
+                puzzle.StateChanged += s =>
+                {
+                    if (s == CounterweightState.LeverPulled) AudioManager.Play("elevator_clunk", lever); // las cadenas se tensan
+                    if (s == CounterweightState.Completed) AudioManager.Play("coop_complete");
+                };
+                puzzle.WarningBeep += () => AudioManager.Play("coop_tick");
+            }
+            foreach (var bd in FindObjectsByType<BlastDoor>(all, none))
+            {
+                var door = bd;
+                door.StartedMoving += () => { AudioManager.Play("door_heavy", door.transform.position); AudioManager.Play("rumble", door.transform.position, 0.5f); };
+                door.FullyClosed += () => AudioManager.Play("debris_crash", door.transform.position, 0.5f);
+            }
             foreach (var cab in FindObjectsByType<ElevatorCabin>(all, none))
             {
                 cab.Started += () => { AudioManager.Play("elevator_clunk"); AudioManager.StartLoop("elevator", "elevator_hum"); AudioManager.StopLoop("alarm"); };

@@ -22,8 +22,55 @@ namespace LastDawn.EditorTools
         /// <summary>Niebla: banda de 128 px = 4 u de alto.</summary>
         public const float FogPPU = 32f;
 
+        /// <summary>
+        /// Ascensor y puzle final (sección 6): cada imagen original tenía su propia escala, así que el PPU va por
+        /// pieza para que mida lo que se indica (Tools/art/prepare_elevator_art.py genera las piezas).
+        /// Pivote: abajo-centro las apoyadas en el suelo, arriba-centro las colgadas.
+        /// </summary>
+        public static readonly (string name, float ppu, SpriteAlignment pivot)[] ElevatorPieces =
+        {
+            ("PG_Ascensor_Plataforma", 1061f / 6f, SpriteAlignment.BottomCenter),   // 6 u = ancho del hueco
+            ("MG_Hueco_Estructura", 1213f / 6f, SpriteAlignment.BottomCenter),      // 6 u de ancho, se repite en vertical
+            ("PG_Placa_Arriba", 277f, SpriteAlignment.BottomCenter),                // 1,7 u de ancho
+            ("PG_Placa_Pulsada", 277f, SpriteAlignment.BottomCenter),
+            ("PG_Palanca_Reposo", 394f, SpriteAlignment.BottomCenter),              // 1,5 u de alto
+            ("PG_Palanca_Activa", 394f, SpriteAlignment.BottomCenter),
+            ("PG_Polea", 245f, SpriteAlignment.TopCenter),                          // 1,3 u de ancho
+            ("PG_Contrapeso", 245f, SpriteAlignment.TopCenter),                     // 1,1 u de alto
+            ("PG_Cadena_Vertical", 200f, SpriteAlignment.Center),                   // eslabones de 0,1 u, modo Tiled; centrada (se estira entre dos puntos)
+            ("PG_Puerta_Cerrada", 133f, SpriteAlignment.BottomCenter),              // 3,6 u de alto (2 veces un personaje)
+            ("PG_Puerta_Abriendo", 133f, SpriteAlignment.BottomCenter),
+            ("PG_Puerta_Abierta", 133f, SpriteAlignment.BottomCenter),
+            ("PG_Cadena_Horizontal", 200f, SpriteAlignment.Center),
+            ("PG_Bloque_Poleas", 200f, SpriteAlignment.Center),
+            ("PG_Gancho", 200f, SpriteAlignment.TopCenter),
+            ("PG_Cable_Tenso", 200f, SpriteAlignment.Center),
+            ("FG_Tuberias_Codo", 110f, SpriteAlignment.Center),
+            ("FG_Cables_Colgantes", 110f, SpriteAlignment.TopCenter),
+            ("FG_Viga_Cruz", 110f, SpriteAlignment.TopCenter),
+            ("FG_Lampara_Jaula", 110f, SpriteAlignment.Center),
+            ("FG_Caja_Electrica", 110f, SpriteAlignment.Center),
+        };
+
+        static bool TryElevatorPiece(string path, out float ppu, out SpriteAlignment pivot)
+        {
+            ppu = FogPPU;
+            pivot = SpriteAlignment.Center;
+            if (!path.Contains("/Ascensor/")) return false;
+            var name = System.IO.Path.GetFileNameWithoutExtension(path);
+            foreach (var p in ElevatorPieces)
+                if (p.name == name)
+                {
+                    ppu = p.ppu;
+                    pivot = p.pivot;
+                    return true;
+                }
+            return false;
+        }
+
         public static float PpuFor(string path)
         {
+            if (TryElevatorPiece(path, out var elevatorPpu, out _)) return elevatorPpu;
             if (path.Contains("/FarBackground/")) return FarPPU;
             if (path.Contains("/Midground/")) return MidPPU;
             if (path.Contains("/Playground/")) return PlaygroundPPU;
@@ -34,6 +81,7 @@ namespace LastDawn.EditorTools
         /// <summary>Pivote según lo que representa la pieza: apoyada en el suelo, colgada del techo o centrada.</summary>
         public static SpriteAlignment PivotFor(string path)
         {
+            if (TryElevatorPiece(path, out _, out var elevatorPivot)) return elevatorPivot;
             var name = System.IO.Path.GetFileNameWithoutExtension(path);
             if (path.Contains("/Playground/") || path.Contains("/FarBackground/") || path.Contains("/FX/")) return SpriteAlignment.Center;
             string[] standing = { "Capsula", "Maquina", "Consola", "Escritorio", "Casillero", "Columna", "Tuberias_Valvulas", "TuberiaRota" };
@@ -55,8 +103,9 @@ namespace LastDawn.EditorTools
             importer.mipmapEnabled = false;
             importer.alphaIsTransparency = true;
             importer.maxTextureSize = 2048;
-            // La tira lejana y la niebla se repiten en horizontal (SpriteRenderer en modo Tiled).
-            importer.wrapMode = path.Contains("/FarBackground/") || path.Contains("/FX/") ? TextureWrapMode.Repeat : TextureWrapMode.Clamp;
+            // La tira lejana y la niebla se repiten en horizontal; la estructura del hueco y las cadenas, en vertical.
+            var repeats = path.Contains("/FarBackground/") || path.Contains("/FX/") || path.Contains("Hueco_Estructura") || path.Contains("Cadena_Vertical");
+            importer.wrapMode = repeats ? TextureWrapMode.Repeat : TextureWrapMode.Clamp;
             var settings = new TextureImporterSettings();
             importer.ReadTextureSettings(settings);
             settings.spriteMeshType = SpriteMeshType.FullRect;

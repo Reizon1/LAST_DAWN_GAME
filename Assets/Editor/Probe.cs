@@ -158,5 +158,30 @@ namespace LastDawn.EditorTools
             motor.transform.position = pos;
             return State();
         }
+
+        /// <summary>Termina al instante las cinemáticas en curso (pruebas desde el puente).</summary>
+        public static string SkipCinematics()
+        {
+            if (!Application.isPlaying) return "NOT PLAYING";
+            var n = 0;
+            foreach (var c in Object.FindObjectsByType<LastDawn.Cinematics.CinematicEvents>(FindObjectsSortMode.None))
+                if (c.IsPlaying) { c.FinishImmediatelyForTests(); n++; }
+            return $"cinemáticas terminadas: {n}";
+        }
+
+        /// <summary>Estado del puzle del contrapeso (sección 6) y del ascensor.</summary>
+        public static string Puzzle()
+        {
+            if (!Application.isPlaying) return "NOT PLAYING";
+            var sb = new StringBuilder();
+            var p = Object.FindFirstObjectByType<LastDawn.Interaction.CounterweightPuzzle>();
+            if (p != null)
+                sb.AppendLine($"puzle={p.State} t={p.StateTime:F2} placa={p.PlateHeld} alineacion={p.Alignment:F2} palanca={p.LeverProgress:F2} " +
+                              $"puerta={p.DoorOpenness:F2} escape={p.EscapeRemaining:F1} lineaEscape={p.EscapeLineX:F2}");
+            var cabin = Object.FindFirstObjectByType<LastDawn.Environment.ElevatorCabin>();
+            if (cabin != null) sb.AppendLine($"ascensor={cabin.State} y={cabin.transform.position.y:F2}");
+            sb.Append(State());
+            return sb.ToString();
+        }
     }
 }

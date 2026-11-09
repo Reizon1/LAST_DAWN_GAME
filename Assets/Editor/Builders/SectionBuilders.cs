@@ -238,7 +238,12 @@ namespace LastDawn.EditorTools.Builders
 
         // ---------------------------------------------------------------- Sección 6
         public const float S6ShaftX = 6f, S6ShaftWidth = 6f, S6UpperFloorY = 14f, S6UpperHeight = 8f;
-        public const float S6PanelX = 20f, S6LeverX = 23.5f, S6DoorX = 30f, S6DoorWidth = 1.5f, S6ExteriorEnd = 80f;
+        // Puerta blindada: 3 u de ancho (el sprite mide 3 × 3,6 u) y 3 u de colisión; encima, dintel del Tilemap.
+        public const float S6DoorX = 29f, S6DoorWidth = 3f, S6DoorHeight = 3f, S6ExteriorEnd = 80f;
+        // Puzle del contrapeso (x relativas a la sección): placa de Eva, palanca de Alex y contrapeso junto a la puerta.
+        public const float S6PlateX = 17.5f, S6PuzzleLeverX = 23.5f, S6CounterweightX = 26.5f;
+        // Puzle anterior (mantener dos botones): sus mecanismos se crean y se retiran a Level/_OLD.
+        public const float S6OldPanelX = 20f, S6OldLeverX = 23.5f;
 
         public static (Interactable panel, Interactable lever, GameObject door, Transform cabinStart) Section6(Transform root, LevelLayout.Sector s)
         {
@@ -259,21 +264,22 @@ namespace LastDawn.EditorTools.Builders
             Blockout.Visual(structure, "RielIzq", shaftL + 0.1f, 0f, 0.15f, top, Blockout.Metal, "BackgroundNear", 1);
             Blockout.Visual(structure, "RielDer", shaftR - 0.25f, 0f, 0.15f, top, Blockout.Metal, "BackgroundNear", 1);
 
-            // Planta superior: pasillo hasta la puerta blindada.
             var upper = Blockout.Group(structure, "PlantaSuperior");
-            Room(upper, shaftR, x + S6DoorX, S6UpperHeight, new Color32(42, 44, 48, 255), true, S6UpperFloorY);
+            // Planta superior: pasillo hasta la puerta blindada; el suelo del búnker sigue bajo la puerta.
+            Room(upper, shaftR, x + S6DoorX + S6DoorWidth, S6UpperHeight, new Color32(42, 44, 48, 255), true, S6UpperFloorY);
             // Exterior más allá de la puerta: calle (suelo) y muro de cierre lejano.
-            Blockout.Solid(upper, "SueloExterior", x + S6DoorX, S6UpperFloorY - 1f, S6ExteriorEnd - S6DoorX, 1f, new Color32(70, 66, 60, 255));
+            var streetX = S6DoorX + S6DoorWidth;
+            Blockout.Solid(upper, "SueloExterior", x + streetX, S6UpperFloorY - 1f, S6ExteriorEnd - streetX, 1f, new Color32(70, 66, 60, 255));
             Blockout.Solid(upper, "CierreExterior", x + S6ExteriorEnd, S6UpperFloorY - 1f, 1f, 12f, new Color32(70, 66, 60, 255));
 
             var props = Blockout.Group(root, "Props");
             Blockout.Visual(props, "CablesColgantes", shaftL + 1f, 9f, 0.1f, 4f, new Color32(20, 20, 20, 255), "Props", 0);
             Blockout.Visual(props, "TuberiasHueco", shaftR - 1f, 6f, 0.4f, 12f, Pipe, "BackgroundNear", 2);
-            var panel = MakeInteractable(props, "PanelElectrico_S6", x + S6PanelX, 1f, 1.5f, Panel, InteractorFilter.AlexOnly);
-            var lever = MakeInteractable(props, "PalancaApertura_S6", x + S6LeverX, 0.5f, 1.25f, Lever, InteractorFilter.EvaOnly);
+            var panel = MakeInteractable(props, "PanelElectrico_S6", x + S6OldPanelX, 1f, 1.5f, Panel, InteractorFilter.AlexOnly);
+            var lever = MakeInteractable(props, "PalancaApertura_S6", x + S6OldLeverX, 0.5f, 1.25f, Lever, InteractorFilter.EvaOnly);
             panel.transform.position += Vector3.up * S6UpperFloorY;
             lever.transform.position += Vector3.up * S6UpperFloorY;
-            var door = Blockout.Solid(upper, "PuertaBlindada_Superficie", x + S6DoorX, S6UpperFloorY, S6DoorWidth, S6UpperHeight, DoorColor, -1, "BackgroundNear", 3);
+            var door = Blockout.Solid(upper, "PuertaBlindada_Superficie", x + S6DoorX, S6UpperFloorY, S6DoorWidth, S6DoorHeight, DoorColor, -1, "BackgroundNear", 3);
 
             var cabinStart = new GameObject("CabinStart").transform;
             cabinStart.SetParent(root, false);

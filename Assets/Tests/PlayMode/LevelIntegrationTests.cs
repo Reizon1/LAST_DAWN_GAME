@@ -97,16 +97,12 @@ namespace LastDawn.Tests.PlayMode
             Assert.Greater(Alex.transform.position.y, 13.5f);
             Assert.Greater(Eva.transform.position.y, 13.5f);
 
-            var panel = GameObject.Find("PanelElectrico_S6").transform.position.x;
-            var lever = GameObject.Find("PalancaApertura_S6").transform.position.x;
-            yield return WalkBothTo(panel, 8f);
-            Place(Alex, panel, 14.05f);
-            Place(Eva, lever, 14.05f);
-            yield return new WaitForSeconds(0.3f);
-            var door = GameObject.Find("PuertaBlindada_Superficie").GetComponent<LastDawn.Environment.SlidingDoor>();
-            yield return HoldCoop(AlexIn, EvaIn, 3.3f);
-            for (var t = 0f; t < 5f && !(door.IsOpen || door.IsOpening); t += Time.deltaTime) yield return null;
-            Assert.IsTrue(door.IsOpen || door.IsOpening, "la puerta blindada se abre");
+            // Salen de la cabina caminando hacia la derecha, hasta la placa de presión.
+            yield return WalkBothTo(S6Puzzle.Plate.position.x, 8f);
+            Assert.Greater(Alex.transform.position.y, 13.5f);
+            var door = GameObject.Find("PuertaBlindada_Superficie").GetComponent<LastDawn.Environment.BlastDoor>();
+            yield return OpenBlastDoor();
+            Assert.IsTrue(door.IsOpen, "la puerta blindada se abre");
         }
 
         [UnityTest]

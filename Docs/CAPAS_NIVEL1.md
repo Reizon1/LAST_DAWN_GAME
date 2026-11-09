@@ -1,6 +1,6 @@
 # Capas de arte del Nivel 1 (búnker): parallax, Tilemap, luces y niebla
 
-Arte en alta resolución (decisión del usuario, nov. 2026), integrado en las secciones 1 a 5. La sección 6 (hueco del ascensor, planta superior y ciudad) no se toca: queda marcada en `Level/Vertical_Pendiente`.
+Arte en alta resolución (decisión del usuario, nov. 2026), integrado en las secciones 1 a 6. En la sección 6 se reutilizan el fondo, el suelo y la decoración del búnker y se añade el arte del ascensor y del puzle del contrapeso (ver «Sección 6» al final). La ciudad exterior no se toca.
 
 La escena se genera por código: `Last Dawn/Construir nivel 1` llama a `BunkerArtBuilder.Apply` (`Assets/Editor/Builders/BunkerArtBuilder.cs`). Los cambios hechos a mano en la escena se pierden al reconstruirla: se ajusta el constructor o los prefabs.
 
@@ -82,6 +82,24 @@ Las posiciones están en las tablas `Mid`, `Deco` y `Fg` de `BunkerArtBuilder` (
 
 `Level/FX_Fog/Fog_Back` (opacidad 0,18) y `Fog_Front` (0,06, muy tenue). `FogLayer`: color, opacidad, velocidad de deriva, variación y periodo.
 
+## Sección 6: ascensor y puzle del contrapeso
+
+Originales: 8 JPG del usuario sin canal alfa (el damero de «transparencia» venía pintado). Se conservan en `Tools/art/source/ascensor` (y siguen también en `Assets/Art/Nivel1_Bunker/*.jpg`, sin uso). `Tools/art/prepare_elevator_art.py` quita el damero, recorta las piezas y alinea la base de las piezas con estados. Salida: `Assets/Art/Nivel1_Bunker/Capas/Ascensor` (PPU y pivote por pieza en `BunkerLayers.ElevatorPieces`).
+
+| Pieza | Capa | Uso |
+|---|---|---|
+| `PG_Ascensor_Plataforma` (6 u de ancho) | Props | Arte de la cabina; el suelo del blockout conserva la colisión |
+| `MG_Hueco_Estructura` | Background_Mid (sin parallax) | Vigas y rieles del hueco, repetidos en vertical |
+| `PG_Placa_Arriba` / `PG_Placa_Pulsada` | Default (tras el suelo) | Placa de presión de Eva |
+| `PG_Palanca_Reposo` / `PG_Palanca_Activa` | Props | Palanca de Alex |
+| `PG_Polea`, `PG_Cadena_Vertical`, `PG_Contrapeso` | Props | Contrapeso: baja al subir la puerta, la cadena se alarga |
+| `PG_Puerta_Cerrada` / `_Abriendo` / `_Abierta` (3 × 3,6 u) | Props | Puerta blindada (`BlastDoor`) |
+| `PG_Cable_Tenso`, `PG_Bloque_Poleas`, `PG_Cadena_Horizontal`, `PG_Gancho` | Props | Transmisión al dintel; reserva |
+| `FG_Viga_Cruz`, `FG_Tuberias_Codo`, `FG_Cables_Colgantes` | Foreground (parallax −0,2) | Primer plano del pasillo |
+| `FG_Caja_Electrica`, `FG_Lampara_Jaula` | Props | Panel eléctrico decorativo y lámpara junto a la puerta |
+
+El fondo lejano se repite en tres tiras (y de 0 a 24) para cubrir el hueco y la planta superior; el suelo, el techo, las paredes del hueco y el dintel de la puerta son celdas del mismo Tilemap.
+
 ## Objetos retirados a `Level/_OLD` (desactivados, no borrados)
 
 Por sección:
@@ -91,6 +109,7 @@ Por sección:
 - **S3:** BackWall, FondoLejano, ConductoVentilacion, PanelesAveriados, MarcasPared_1, MarcasPared_2.
 - **S4:** BackWall, SenalizacionMilitar, CablesDanados.
 - **S5:** BackWall, FondoLejano, TerminalAviso, Relleno_0..4.
+- **S6:** BackWall (planta baja y superior), FondoHueco, RielIzq, RielDer, CablesColgantes, TuberiasHueco y los mecanismos del puzle anterior (PanelElectrico_S6, PalancaApertura_S6). Suelo, techo, paredes del hueco y TechoHueco: sustituidos por el Tilemap.
 - **Suelo y techo** de S1-S5 y `LevelCaps/WallStart`: sustituidos por el Tilemap.
 
 Para recuperar uno: quitarlo de la tabla `RetireList` (o del bloque del Tilemap) en `BunkerArtBuilder` y reconstruir.

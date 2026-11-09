@@ -12,12 +12,14 @@ using Object = UnityEngine.Object;
 namespace LastDawn.EditorTools.Builders
 {
     /// <summary>
-    /// Integra las 4 capas de arte del búnker (secciones 1 a 5) sobre el nivel generado:
+    /// Integra las 4 capas de arte del búnker (secciones 1 a 6) sobre el nivel generado:
     ///   Background_Far (tira repetida, parallax 0,92) · Background_Mid (piezas con parallax 0,4) ·
     ///   Playground (Tilemap con colisión en los mismos rectángulos que el suelo y el techo anteriores) ·
     ///   Props_Decor (decoración sin colisión) · Foreground (bordes, parallax -0,2) · Lighting · FX_Fog.
     /// Lo que se sustituye no se borra: se mueve desactivado a Level/_OLD.
-    /// La sección 6 (hueco del ascensor, planta superior y ciudad) no se toca: queda marcada en Vertical_Pendiente.
+    /// Sección 6: se reutilizan el fondo, el suelo y la decoración del búnker (también en el hueco del ascensor y la
+    /// planta superior) y se añade la estructura del hueco (Capas/Ascensor). La ciudad exterior no se toca.
+    /// El ascensor y el puzle del contrapeso tienen su propio arte (CoopBuilder.Elevator y Section6PuzzleBuilder).
     /// Para ajustar: factores en las constantes de abajo o en cada ParallaxLayer; posiciones en las tablas Mid/Fg/Deco.
     /// </summary>
     public static class BunkerArtBuilder
@@ -79,6 +81,13 @@ namespace LastDawn.EditorTools.Builders
             (5, 34.0f, "MG_Tuberia_Valvula_Codo", 5.0f, false), (5, 41.0f, "MG_LuzEmergencia_Roja", 5.4f, true),
             (5, 50.0f, "MG_Casillero_Oxidado", 0f, false), (5, 56.0f, "MG_Tuberia_Valvula_Recta", 4.2f, false),
             (5, 60.5f, "MG_Panel_Peligro", 3.0f, false), (5, 69.0f, "MG_Rejilla_Doble", 6.2f, false),
+            // S6 — sector de evacuación (planta baja) y pasillo de la puerta blindada (suelo en y = 14). En el pasillo
+            // la cámara es fija (centro x = 22 relativo): con parallax 0,4 una pieza en x se ve en x + (22 - x) * 0,4.
+            // Se colocan para verse entre la salida del ascensor y la placa (≈ 14) y entre la placa y la palanca (≈ 20,5),
+            // sin tapar la placa (17,5), la palanca (23,5), el contrapeso (27) ni la puerta (29–32).
+            (6, 1.5f, "MG_Panel_Peligro", 3.0f, false), (6, 4.2f, "MG_LuzEmergencia_Roja", 5.4f, true),
+            (6, 8.7f, "MG_Casillero_Oxidado", 13.8f, false), (6, 11.3f, "MG_Rejilla_Larga", 20.6f, false),
+            (6, 19.5f, "MG_LuzEmergencia_Roja", 19.4f, true), (6, 19.8f, "MG_Rejilla_Pequena", 15.2f, false),
         };
 
         // Foreground: (sección, x, pieza, y, flipY). Solo bordes: techo (y ≈ 9,3) o por debajo del suelo.
@@ -95,6 +104,13 @@ namespace LastDawn.EditorTools.Builders
             (5, 6.0f, "FG_Viga_Ancha", 9.3f, false), (5, 20.0f, "FG_TuberiaLarga", -1.25f, false),
             (5, 35.0f, "FG_Cables_Enredados", 9.3f, false), (5, 48.0f, "FG_SoporteEsquina", 9.3f, false),
             (5, 62.0f, "FG_Cadena_Gancho", 9.3f, false), (5, 66.0f, "FG_Cable_Vertical", 9.3f, false),
+            (6, 2.0f, "FG_Cables_Enredados", 9.3f, false), (6, 15.0f, "FG_Cadena_Gancho", 23.3f, false),
+        };
+
+        // Foreground de la sección 6 con piezas de Capas/Ascensor (primer plano del pasillo de la puerta).
+        static readonly (int s, float x, string piece, float y)[] FgElevator =
+        {
+            (6, 4.0f, "FG_Cables_Colgantes", 9.3f), (6, 16.0f, "FG_Viga_Cruz", 23.3f), (6, 21.5f, "FG_Tuberias_Codo", 12.9f),
         };
 
         // Decoración del plano de juego sin colisión: (sección, x, pieza, y centro).
@@ -103,6 +119,7 @@ namespace LastDawn.EditorTools.Builders
             (2, 29.0f, "PG_Deco_Caja", 0.39f), (2, 29.75f, "PG_Deco_Caja", 0.39f), (2, 50.0f, "PG_Deco_TuberiaCruz", 0.52f),
             (3, 18.0f, "PG_Deco_Caja", 0.39f), (3, 46.0f, "PG_Deco_ColumnaCapitel", 0.53f), (3, 60.5f, "PG_Deco_TuberiaCruz", 0.52f),
             (4, 1.5f, "PG_Deco_ColumnaFina", 0.53f), (5, 2.0f, "PG_Deco_Caja", 0.39f), (5, 52.5f, "PG_Deco_ColumnaCapitel", 0.53f),
+            (6, 3.0f, "PG_Deco_Caja", 0.39f), (6, 13.0f, "PG_Deco_Caja", 14.39f), (6, 13.75f, "PG_Deco_Caja", 14.39f),
         };
 
         // Objetos planos o placeholders que se retiran a _OLD (ruta relativa a la raíz de la sección).
@@ -117,6 +134,11 @@ namespace LastDawn.EditorTools.Builders
             (3, "Decor/MarcasPared_1"), (3, "Decor/MarcasPared_2"),
             (4, "Structure/BackWall"), (4, "Props/SenalizacionMilitar"), (4, "Props/CablesDanados"),
             (5, "Structure/BackWall"), (5, "FondoLejano"), (5, "Props/TerminalAviso"),
+            // S6: fondos planos, rieles y tuberías de color (sustituidos por la estructura del hueco y el fondo del
+            // búnker) y los mecanismos del puzle anterior de dos botones (sustituido por el puzle del contrapeso).
+            (6, "Structure/BackWall"), (6, "Structure/PlantaSuperior/BackWall"), (6, "Structure/FondoHueco"),
+            (6, "Structure/RielIzq"), (6, "Structure/RielDer"), (6, "Props/CablesColgantes"), (6, "Props/TuberiasHueco"),
+            (6, "Props/PanelElectrico_S6"), (6, "Props/PalancaApertura_S6"),
         };
 
         // Objetos que se quedan pero cambian de sprite (sin tocar su colisión ni su lógica).
@@ -139,7 +161,8 @@ namespace LastDawn.EditorTools.Builders
         {
             var log = new List<string>();
             _camMinX = -LevelLayout.WallThickness + 10f;
-            _camMaxX = LevelLayout.Sectors[4].XEnd + 10f;
+            // Hasta el encuadre fijo del pasillo de la puerta blindada (la vista mide 20 u).
+            _camMaxX = LevelLayout.Sectors[5].XStart + SectionBuilders.S6DoorX + SectionBuilders.S6DoorWidth - 10f;
 
             var far = Group(level, "Background_Far");
             var mid = Group(level, "Background_Mid");
@@ -149,7 +172,6 @@ namespace LastDawn.EditorTools.Builders
             var lighting = Group(level, "Lighting");
             var fog = Group(level, "FX_Fog");
             var old = Group(level, "_OLD");
-            var vertical = Group(level, "Vertical_Pendiente");
 
             RetireObjects(level, old, log);
             BuildFar(far);
@@ -158,10 +180,10 @@ namespace LastDawn.EditorTools.Builders
             BuildMidground(mid, lighting);
             BuildDeco(deco);
             BuildForeground(fg);
+            BuildShaft(mid);
             BuildLighting(level, lighting);
             BuildFog(fog);
             BuildVolume(level);
-            MarkVertical(vertical);
             log.Add($"Capas del búnker: {Mid.Length} piezas de midground, {Fg.Length} de foreground, {Deco.Length} decoraciones; {old.childCount} grupos en _OLD");
             return string.Join("\n", log);
         }
@@ -198,11 +220,33 @@ namespace LastDawn.EditorTools.Builders
         // ------------------------------------------------------------------ Far Background
         static void BuildFar(Transform far)
         {
+            // Altura de diseño: de y = 0 (suelo) a y = 8 (techo). Dos tiras más (y de 8 a 16 y de 16 a 24) cubren el
+            // hueco del ascensor y la planta superior de la sección 6; en el resto del nivel quedan sobre la cámara.
+            // Las dos de arriba solo se ven dentro del búnker (máscara hasta el borde exterior de la puerta blindada):
+            // tapan la silueta de la ciudad, que tiene parallax, y dejan ver el cielo exterior en la cinemática.
+            FarStrip(far, "BG_Far_ParedBunker", 4f, false);
+            FarStrip(far, "BG_Far_ParedBunker_Hueco", 12f, true);
+            FarStrip(far, "BG_Far_ParedBunker_Superior", 20f, true);
+
+            var s6 = LevelLayout.Sectors[5];
+            var right = s6.XStart + SectionBuilders.S6DoorX + SectionBuilders.S6DoorWidth;
+            var left = _camMinX - 20f;
+            var mask = new GameObject("Mascara_InteriorBunker");
+            mask.transform.SetParent(far, false);
+            mask.transform.position = new Vector3((left + right) / 2f, 16f, 0f);
+            var block = PlaceholderArt.Load(PlaceholderArt.Block);
+            var size = block.bounds.size;
+            // Objeto invisible: se escala para cubrir de y = 8 a y = 24 (no afecta al pixel art).
+            mask.transform.localScale = new Vector3((right - left) / size.x, 16f / size.y, 1f);
+            mask.AddComponent<SpriteMask>().sprite = block;
+        }
+
+        static void FarStrip(Transform far, string name, float centerY, bool insideOnly)
+        {
             var sprite = BunkerLayers.Load("FarBackground", "BG_Far_ParedBunker");
-            var go = new GameObject("BG_Far_ParedBunker");
+            var go = new GameObject(name);
             go.transform.SetParent(far, false);
-            // Altura de diseño: de y = 0 (suelo) a y = 8 (techo).
-            go.transform.position = new Vector3(_camMinX, 4f, 0f);
+            go.transform.position = new Vector3(_camMinX, centerY, 0f);
             var sr = go.AddComponent<SpriteRenderer>();
             sr.sprite = sprite;
             sr.drawMode = SpriteDrawMode.Tiled;
@@ -212,6 +256,7 @@ namespace LastDawn.EditorTools.Builders
             sr.color = FarTint;
             sr.sortingLayerName = "BackgroundFar";
             sr.sortingOrder = 0;
+            if (insideOnly) sr.maskInteraction = SpriteMaskInteraction.VisibleInsideMask;
             go.AddComponent<ParallaxLayer>().Configure(FarFactor, FarFactor, true, Anchor(_camMinX), true);
         }
 
@@ -255,22 +300,32 @@ namespace LastDawn.EditorTools.Builders
             comp.geometryType = CompositeCollider2D.GeometryType.Polygons;
             comp.generationType = CompositeCollider2D.GenerationType.Synchronous;
 
-            var floors = new List<(int x0, int x1)>();
-            var ceilings = new List<(int x0, int x1)>();
+            // Tramos por fila: y = fila de la superficie del suelo (la de debajo es relleno) o fila inferior del techo.
+            var floors = new List<(int x0, int x1, int y)>();
+            var ceilings = new List<(int x0, int x1, int y)>();
+            var walls = new List<RectInt>();
+            var neighbours = new List<(int x0, int x1, int y)>();
             var moved = 0;
-            for (var s = 1; s <= 5; s++)
+            for (var s = 1; s <= 6; s++)
             {
                 var root = Sector(level, s);
                 foreach (var box in root.GetComponentsInChildren<BoxCollider2D>(true).ToList())
                 {
                     var n = box.name;
-                    var isFloor = n == "Floor" || n.StartsWith("Suelo_");
-                    var isCeiling = n == "Ceiling";
-                    if (!isFloor && !isCeiling) continue;
+                    var isFloor = n == "Floor" || n.StartsWith("Suelo_") || n == "SueloHueco";
+                    var isCeiling = n == "Ceiling" || n == "TechoHueco";
+                    var isWall = n == "ParedHuecoIzq" || n == "ParedHuecoDer";
                     var c = (Vector2)box.transform.position + box.offset;
                     var x0 = Mathf.RoundToInt(c.x - box.size.x / 2f);
                     var x1 = Mathf.RoundToInt(c.x + box.size.x / 2f);
-                    (isFloor ? floors : ceilings).Add((x0, x1));
+                    var y0 = Mathf.RoundToInt(c.y - box.size.y / 2f);
+                    var y1 = Mathf.RoundToInt(c.y + box.size.y / 2f);
+                    // El suelo de la calle (tras la puerta blindada) no se cambia, pero cuenta como suelo vecino.
+                    if (n == "SueloExterior") neighbours.Add((x0, x1, y1 - 1));
+                    if (!isFloor && !isCeiling && !isWall) continue;
+                    if (isFloor) floors.Add((x0, x1, y1 - 1));
+                    else if (isCeiling) ceilings.Add((x0, x1, y0));
+                    else walls.Add(new RectInt(x0, y0, x1 - x0, y1 - y0));
                     Retire(box.transform, old, root.name);
                     moved++;
                 }
@@ -281,40 +336,54 @@ namespace LastDawn.EditorTools.Builders
                         Retire(t, old, root.name);
             }
             var cap = level.Find("LevelCaps/WallStart");
-            var neighbours = new List<(int x0, int x1)>(floors);
-            foreach (var box in Sector(level, 6).GetComponentsInChildren<BoxCollider2D>(true).Where(b => b.name == "Floor"))
-            {
-                var c = (Vector2)box.transform.position + box.offset;
-                neighbours.Add((Mathf.RoundToInt(c.x - box.size.x / 2f), Mathf.RoundToInt(c.x + box.size.x / 2f)));
-            }
+            neighbours.AddRange(floors);
 
             var rng = new System.Random(1945);
             var grates = Section3Builder.Encounters.SelectMany(e => e.Enemies.Select(en => Mathf.FloorToInt(LevelLayout.Sectors[2].XStart + en.x))).ToHashSet();
-            bool Floor(int x) => neighbours.Any(f => x >= f.x0 && x < f.x1);
-            foreach (var (a, b) in floors)
+            bool Floor(int x, int y) => neighbours.Any(f => f.y == y && x >= f.x0 && x < f.x1);
+            var groundRow = neighbours.Where(f => f.y == -1).Select(f => (f.x0, f.x1)).ToList();
+
+            // Paredes del hueco del ascensor (sección 6): relleno con el borde hacia dentro del hueco.
+            foreach (var w in walls)
+                for (var x = w.xMin; x < w.xMax; x++)
+                    for (var y = w.yMin; y < w.yMax; y++)
+                        map.SetTile(new Vector3Int(x, y, 0), T(Pick(rng, ("PG_Relleno_Liso", 50), ("PG_Relleno_Remaches", 35), ("PG_Relleno_Agrietado", 15))));
+
+            foreach (var (a, b, row) in floors)
             {
                 for (var x = a; x < b; x++)
                 {
-                    var leftOpen = !Floor(x - 1) && x != 0;
-                    var rightOpen = !Floor(x + 1);
+                    var leftOpen = !Floor(x - 1, row) && x != 0;
+                    var rightOpen = !Floor(x + 1, row);
                     string top;
                     if (leftOpen) top = "PG_Suelo_EsquinaSupIzq";
                     else if (rightOpen) top = "PG_Suelo_EsquinaSupDer";
-                    else if (grates.Contains(x)) top = rng.Next(2) == 0 ? "PG_Rejilla" : "PG_Ventilacion";
-                    else if (IsPitNeighbour(x, neighbours)) top = "PG_Peligro_FranjaSup";
+                    else if (row == -1 && grates.Contains(x)) top = rng.Next(2) == 0 ? "PG_Rejilla" : "PG_Ventilacion";
+                    else if (row == -1 && IsPitNeighbour(x, groundRow)) top = "PG_Peligro_FranjaSup";
                     else top = Pick(rng, ("PG_Suelo_Superficie_A", 70), ("PG_Suelo_Superficie_Remaches", 18), ("PG_Suelo_Superficie_Abollada", 12));
-                    map.SetTile(new Vector3Int(x, -1, 0), T(top));
+                    map.SetTile(new Vector3Int(x, row, 0), T(top));
                     var under = leftOpen ? "PG_Pared_Izq" : rightOpen ? "PG_Pared_Der"
                         : Pick(rng, ("PG_Relleno_Liso", 50), ("PG_Relleno_Remaches", 32), ("PG_Relleno_Agrietado", 18));
-                    map.SetTile(new Vector3Int(x, -2, 0), T(under));
+                    map.SetTile(new Vector3Int(x, row - 1, 0), T(under));
                 }
             }
-            foreach (var (a, b) in ceilings)
+            foreach (var (a, b, row) in ceilings)
                 for (var x = a; x < b; x++)
                 {
-                    map.SetTile(new Vector3Int(x, 8, 0), T(Pick(rng, ("PG_Suelo_Inferior", 80), ("PG_Bloque_Roto", 8), ("PG_Bloque_LuzRoja", 4), ("PG_Relleno_Remaches", 8))));
-                    map.SetTile(new Vector3Int(x, 9, 0), T("PG_Relleno_Oscuro"));
+                    map.SetTile(new Vector3Int(x, row, 0), T(Pick(rng, ("PG_Suelo_Inferior", 80), ("PG_Bloque_Roto", 8), ("PG_Bloque_LuzRoja", 4), ("PG_Relleno_Remaches", 8))));
+                    map.SetTile(new Vector3Int(x, row + 1, 0), T("PG_Relleno_Oscuro"));
                 }
+
+            // Dintel de la puerta blindada (sección 6): de lo alto de la puerta (3 u) al techo, con colisión.
+            var s6 = LevelLayout.Sectors[5];
+            var doorX0 = Mathf.RoundToInt(s6.XStart + SectionBuilders.S6DoorX);
+            var doorX1 = Mathf.RoundToInt(s6.XStart + SectionBuilders.S6DoorX + SectionBuilders.S6DoorWidth);
+            var lintelY0 = Mathf.RoundToInt(SectionBuilders.S6UpperFloorY + SectionBuilders.S6DoorHeight);
+            var lintelY1 = Mathf.RoundToInt(SectionBuilders.S6UpperFloorY + SectionBuilders.S6UpperHeight);
+            for (var x = doorX0; x < doorX1; x++)
+                for (var y = lintelY0; y <= lintelY1; y++)
+                    map.SetTile(new Vector3Int(x, y, 0), T(y == lintelY0 ? "PG_Suelo_Inferior" : y == lintelY1 ? "PG_Relleno_Oscuro" : "PG_Relleno_Remaches"));
+
             if (cap != null)
             {
                 // Pared de inicio (x = -1): mismas celdas que el bloque anterior, de y = -1 a y = 9.
@@ -327,7 +396,7 @@ namespace LastDawn.EditorTools.Builders
             comp.GenerateGeometry();
             if (comp.pathCount == 0) throw new InvalidOperationException("El colisionador del suelo del Tilemap quedó vacío");
             BuildPalette();
-            log.Add($"Tilemap: {floors.Count} tramos de suelo y {ceilings.Count} de techo ({moved} bloques sustituidos)");
+            log.Add($"Tilemap: {floors.Count} tramos de suelo, {ceilings.Count} de techo y {walls.Count} paredes ({moved} bloques sustituidos)");
         }
 
         static bool IsPitNeighbour(int x, List<(int x0, int x1)> floors)
@@ -524,6 +593,35 @@ namespace LastDawn.EditorTools.Builders
                 go.GetComponent<SpriteRenderer>().flipY = flipY;
                 if (piece == "FG_TuberiaRota_Goteo") AddDrip(go);
             }
+            foreach (var (s, x, piece, y) in FgElevator)
+            {
+                if (!cache.TryGetValue(piece, out var prefab))
+                    cache[piece] = prefab = Prefab("Foreground", "Ascensor", piece, "Foreground", ForegroundTint, ForegroundFactor);
+                var sector = fg.Find($"S{s}") ?? Group(fg, $"S{s}");
+                Place(prefab, sector, new Vector3(X(s, x), y, 0f), ForegroundFactor, 0);
+            }
+        }
+
+        // ------------------------------------------------------------------ Hueco del ascensor (sección 6)
+        /// <summary>
+        /// Estructura metálica del hueco (vigas, rieles y soportes) repetida en vertical desde el suelo hasta el techo.
+        /// Va en el midground (tinte frío) pero sin parallax: forma parte del hueco por el que sube la cabina.
+        /// </summary>
+        static void BuildShaft(Transform mid)
+        {
+            var sprite = BunkerLayers.Load("Ascensor", "MG_Hueco_Estructura");
+            if (sprite == null) return;
+            var s6 = LevelLayout.Sectors[5];
+            var go = new GameObject("MG_Hueco_Estructura");
+            go.transform.SetParent(mid.Find("S6") ?? Group(mid, "S6"), false);
+            go.transform.position = new Vector3(s6.XStart + SectionBuilders.S6ShaftX + SectionBuilders.S6ShaftWidth / 2f, 0f, 0f);
+            var sr = go.AddComponent<SpriteRenderer>();
+            sr.sprite = sprite;
+            sr.drawMode = SpriteDrawMode.Tiled;
+            sr.size = new Vector2(SectionBuilders.S6ShaftWidth, SectionBuilders.S6UpperFloorY + SectionBuilders.S6UpperHeight);
+            sr.color = MidTint;
+            sr.sortingLayerName = "Background_Mid";
+            sr.sortingOrder = 5;
         }
 
         /// <summary>Gota de la tubería rota: partículas pequeñas en vez de un sprite fijo.</summary>
@@ -559,8 +657,8 @@ namespace LastDawn.EditorTools.Builders
         // ------------------------------------------------------------------ Iluminación
         static void BuildLighting(Transform level, Transform lighting)
         {
-            // Las luces existentes de las secciones 1 a 5 se reutilizan: se agrupan bajo Lighting.
-            for (var s = 1; s <= 5; s++)
+            // Las luces existentes de las secciones 1 a 6 se reutilizan: se agrupan bajo Lighting.
+            for (var s = 1; s <= 6; s++)
             {
                 var lights = Sector(level, s).Find("Lights");
                 if (lights == null) continue;
@@ -607,6 +705,10 @@ namespace LastDawn.EditorTools.Builders
             }
             Plane("Fog_Back", "Fog_Back", 2.8f, 4f, FogBackFactor, new Color(0.5f, 0.58f, 0.74f), 0.18f, 0.12f);
             Plane("Fog_Front", "Fog_Front", 0.2f, 2.2f, FogFrontFactor, new Color(0.6f, 0.68f, 0.82f), 0.06f, -0.2f);
+            // Planta superior de la sección 6 (suelo en y = 14).
+            var up = SectionBuilders.S6UpperFloorY;
+            Plane("Fog_Back_Superior", "Fog_Back", up + 2.8f, 4f, FogBackFactor, new Color(0.5f, 0.58f, 0.74f), 0.18f, 0.12f);
+            Plane("Fog_Front_Superior", "Fog_Front", up + 0.2f, 2.2f, FogFrontFactor, new Color(0.6f, 0.68f, 0.82f), 0.06f, -0.2f);
         }
 
         // ------------------------------------------------------------------ Post-procesado sutil
@@ -634,16 +736,6 @@ namespace LastDawn.EditorTools.Builders
             volume.priority = 1;
             var cam = Camera.main;
             if (cam != null) cam.GetComponent<UniversalAdditionalCameraData>().renderPostProcessing = true;
-        }
-
-        static void MarkVertical(Transform vertical)
-        {
-            // Tramos verticales y ascensor (sección 6): arte pendiente. Para activar el parallax en Y más adelante:
-            // en cada ParallaxLayer, desmarcar «Bloquear Y» y dar un factor Y (normalmente igual al de X).
-            var s6 = LevelLayout.Sectors[5];
-            vertical.position = new Vector3(s6.XStart + SectionBuilders.S6ShaftX + SectionBuilders.S6ShaftWidth / 2f, 0f, 0f);
-            Group(vertical, "Hueco_Ascensor (pendiente)").localPosition = Vector3.zero;
-            Group(vertical, "Planta_Superior (pendiente)").position = new Vector3(s6.XStart + 20f, SectionBuilders.S6UpperFloorY, 0f);
         }
     }
 }

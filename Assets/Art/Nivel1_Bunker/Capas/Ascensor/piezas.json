@@ -1,0 +1,149 @@
+{
+  "PG_Ascensor_Plataforma": {
+    "source": "ascensor.jpg",
+    "size": [
+      1061,
+      645
+    ]
+  },
+  "PG_Placa_Arriba": {
+    "source": "contrapeso.jpg",
+    "size": [
+      474,
+      201
+    ]
+  },
+  "PG_Placa_Pulsada": {
+    "source": "contrapeso.jpg",
+    "size": [
+      472,
+      128
+    ]
+  },
+  "PG_Palanca_Reposo": {
+    "source": "palanca.jpg",
+    "size": [
+      294,
+      591
+    ]
+  },
+  "PG_Palanca_Activa": {
+    "source": "palanca.jpg",
+    "size": [
+      756,
+      274
+    ]
+  },
+  "PG_Polea": {
+    "source": "peso.jpg",
+    "size": [
+      319,
+      305
+    ]
+  },
+  "PG_Contrapeso": {
+    "source": "peso.jpg",
+    "size": [
+      181,
+      264
+    ]
+  },
+  "PG_Puerta_Cerrada": {
+    "source": "puerta.jpg",
+    "size": [
+      400,
+      479
+    ]
+  },
+  "PG_Puerta_Abriendo": {
+    "source": "puerta.jpg",
+    "size": [
+      388,
+      602
+    ]
+  },
+  "PG_Puerta_Abierta": {
+    "source": "puerta.jpg",
+    "size": [
+      420,
+      680
+    ]
+  },
+  "MG_Hueco_Estructura": {
+    "source": "maquinariaintermedia.jpg",
+    "size": [
+      1213,
+      766
+    ]
+  },
+  "PG_Cadena_Horizontal": {
+    "source": "elementos.jpg",
+    "size": [
+      279,
+      32
+    ]
+  },
+  "PG_Bloque_Poleas": {
+    "source": "elementos.jpg",
+    "size": [
+      125,
+      124
+    ]
+  },
+  "PG_Gancho": {
+    "source": "elementos.jpg",
+    "size": [
+      78,
+      154
+    ]
+  },
+  "PG_Cable_Tenso": {
+    "source": "elementos.jpg",
+    "size": [
+      387,
+      47
+    ]
+  },
+  "FG_Tuberias_Codo": {
+    "source": "primerplano.jpg",
+    "size": [
+      296,
+      214
+    ]
+  },
+  "FG_Cables_Colgantes": {
+    "source": "primerplano.jpg",
+    "size": [
+      247,
+      269
+    ]
+  },
+  "FG_Viga_Cruz": {
+    "source": "primerplano.jpg",
+    "size": [
+      579,
+      211
+    ]
+  },
+  "FG_Lampara_Jaula": {
+    "source": "primerplano.jpg",
+    "size": [
+      65,
+      88
+    ]
+  },
+  "FG_Caja_Electrica": {
+    "source": "primerplano.jpg",
+    "size": [
+      140,
+      95
+    ]
+  },
+  "PG_Cadena_Vertical": {
+    "source": "primerplano.jpg",
+    "size": [
+      20,
+      260
+    ]
+  }
+}

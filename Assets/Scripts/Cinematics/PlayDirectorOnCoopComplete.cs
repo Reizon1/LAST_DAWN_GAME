@@ -4,20 +4,34 @@ using UnityEngine.Playables;
 
 namespace LastDawn.Cinematics
 {
-    /// <summary>Al completar el mecanismo cooperativo final se reproduce la cinemática de apertura.</summary>
+    /// <summary>
+    /// Al completar el mecanismo cooperativo final se reproduce la cinemática de salida. La fuente es cualquier
+    /// componente que implemente <see cref="ICompletionSource"/> (en la sección 6, el puzle del contrapeso).
+    /// </summary>
     public class PlayDirectorOnCoopComplete : MonoBehaviour
     {
-        [SerializeField] CoopHoldInteraction interaction;
+        [Tooltip("Componente que implementa ICompletionSource.")]
+        [SerializeField] MonoBehaviour source;
         [SerializeField] PlayableDirector director;
 
-        public void Configure(CoopHoldInteraction coop, PlayableDirector playableDirector)
+        ICompletionSource _source;
+
+        public void Configure(MonoBehaviour completionSource, PlayableDirector playableDirector)
         {
-            interaction = coop;
+            source = completionSource;
             director = playableDirector;
         }
 
-        void OnEnable() { if (interaction != null) interaction.Completed += OnCompleted; }
-        void OnDisable() { if (interaction != null) interaction.Completed -= OnCompleted; }
+        void OnEnable()
+        {
+            _source = source as ICompletionSource;
+            if (_source != null) _source.Completed += OnCompleted;
+        }
+
+        void OnDisable()
+        {
+            if (_source != null) _source.Completed -= OnCompleted;
+        }
 
         void OnCompleted() { if (director != null) director.Play(); }
     }

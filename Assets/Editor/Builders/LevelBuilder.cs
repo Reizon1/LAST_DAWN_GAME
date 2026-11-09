@@ -81,7 +81,7 @@ namespace LastDawn.EditorTools.Builders
 
             var bounds = BuildBounds(level);
             var brain = BuildCamera(systems, cameraConfig, alex.transform, eva.transform, bounds);
-            var s6Coop = BuildCoop(level, systems, refs);
+            var s6Puzzle = BuildCoop(level, systems, refs);
             // Arte por capas del búnker (secciones 1 a 5): parallax, Tilemap del suelo, decoración, luces y niebla.
             log.AppendLine(BunkerArtBuilder.Apply(level));
 
@@ -89,7 +89,7 @@ namespace LastDawn.EditorTools.Builders
             completion.transform.SetParent(systems);
             completion.Configure(1);
 
-            BuildCinematics(level, systems, brain, cinematicUI, refs, s6Coop, completion);
+            BuildCinematics(level, systems, brain, cinematicUI, refs, s6Puzzle, completion);
 
             EditorSceneManager.SaveScene(scene, ScenePath);
             log.AppendLine(MenuBuilder.BuildMainMenu());
@@ -158,7 +158,7 @@ namespace LastDawn.EditorTools.Builders
         }
 
         static void BuildCinematics(Transform level, Transform systems, CinemachineBrain brain, CinematicBuilder.UIRefs ui,
-            SectionRefs refs, LastDawn.Interaction.CoopHoldInteraction s6Coop, LevelCompletion completion)
+            SectionRefs refs, LastDawn.Interaction.CounterweightPuzzle s6Puzzle, LevelCompletion completion)
         {
             var s1Root = level.Find(LevelLayout.Sectors[0].ObjectName);
             var capsuleAlex = s1Root.Find("Props/Capsula_Alex").GetComponent<SpriteRenderer>();
@@ -169,13 +169,13 @@ namespace LastDawn.EditorTools.Builders
             var s6Root = level.Find(s6.ObjectName);
             var doorX = s6.XStart + SectionBuilders.S6DoorX;
             var floorY = SectionBuilders.S6UpperFloorY;
-            var door = refs.S6Door.GetComponent<LastDawn.Environment.SlidingDoor>();
-            door.Configure(SectionBuilders.S6UpperHeight, CinematicBuilder.FinalDoorOpenDuration);
+            var door = refs.S6Door.GetComponent<LastDawn.Environment.BlastDoor>();
             var light = CinematicBuilder.ExteriorLight(s6Root, new Vector3(doorX + 2f, floorY + 4f, 0f));
             CinematicBuilder.BuildCity(s6Root, doorX + SectionBuilders.S6DoorWidth, s6.XStart + SectionBuilders.S6ExteriorEnd, floorY);
+            // Los dos acaban de cruzar la puerta: las siluetas se colocan en el hueco, frente a la luz exterior.
             var ending = CinematicBuilder.BuildEnding(systems, brain, ui, door, light,
-                new Vector2(doorX - 2.5f, floorY + 0.05f), new Vector2(doorX - 1f, floorY + 0.05f), completion, doorX, floorY);
-            s6Coop.gameObject.AddComponent<LastDawn.Cinematics.PlayDirectorOnCoopComplete>().Configure(s6Coop, ending);
+                new Vector2(doorX + 0.7f, floorY + 0.05f), new Vector2(doorX + 1.9f, floorY + 0.05f), completion, doorX, floorY);
+            s6Puzzle.gameObject.AddComponent<LastDawn.Cinematics.PlayDirectorOnCoopComplete>().Configure(s6Puzzle, ending);
         }
 
         static CinemachineBrain BuildCamera(Transform systems, CameraConfig config, Transform alex, Transform eva, Collider2D bounds)
@@ -224,7 +224,7 @@ namespace LastDawn.EditorTools.Builders
             return brain;
         }
 
-        static LastDawn.Interaction.CoopHoldInteraction BuildCoop(Transform level, Transform systems, SectionRefs refs)
+        static LastDawn.Interaction.CounterweightPuzzle BuildCoop(Transform level, Transform systems, SectionRefs refs)
         {
             var s4 = LevelLayout.Sectors[3];
             var s6 = LevelLayout.Sectors[5];
@@ -235,16 +235,18 @@ namespace LastDawn.EditorTools.Builders
             var s4Cam = CoopBuilder.FixedCamera(systems, "CM_Puzle_S4", new Vector3(s4.XStart + 11.5f, 3.625f, 0f));
             CoopBuilder.Zone(s4Root, "ZonaCamara_S4", new Rect(s4.XStart + 1f, -1f, SectionBuilders.S4GateX + SectionBuilders.S4GateWidth - 1f, 9f), s4Cam);
 
-            // La puerta final la abre la cinemática de salida (fase 8).
-            var s6Coop = CoopBuilder.Puzzle(s6Root, "PuzleCooperativo_S6", refs.S6Panel, refs.S6Lever, refs.S6Door, false);
+            // Puzle final: Eva en la placa de presión, Alex en la palanca; la puerta se abre en juego y, cuando la
+            // atraviesan los dos, empieza la cinemática de salida.
+            var s6Puzzle = Section6PuzzleBuilder.Build(s6Root, refs.S6Door);
             var upperLeft = s6.XStart + SectionBuilders.S6ShaftX + SectionBuilders.S6ShaftWidth;
             var upperRight = s6.XStart + SectionBuilders.S6DoorX + SectionBuilders.S6DoorWidth;
+            // Encuadre fijo con la puerta entera en el borde derecho (la vista mide 20 u).
             var s6Cam = CoopBuilder.FixedCamera(systems, "CM_Puzle_S6",
-                new Vector3((upperLeft + upperRight) / 2f - 0.25f, SectionBuilders.S6UpperFloorY - 1.5f + OrthoSize, 0f));
+                new Vector3(upperRight - OrthoSize * 16f / 9f, SectionBuilders.S6UpperFloorY - 1.5f + OrthoSize, 0f));
             CoopBuilder.Zone(s6Root, "ZonaCamara_S6", new Rect(upperLeft, SectionBuilders.S6UpperFloorY - 1f, upperRight - upperLeft, 9f), s6Cam);
 
             CoopBuilder.Elevator(s6Root, refs.S6CabinStart, SectionBuilders.S6ShaftWidth, SectionBuilders.S6UpperFloorY, systems);
-            return s6Coop;
+            return s6Puzzle;
         }
 
         static void RegisterInBuildSettings()

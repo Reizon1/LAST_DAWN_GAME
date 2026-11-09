@@ -62,18 +62,14 @@ namespace LastDawn.Tests.PlayMode
         public IEnumerator Ending_AfterFinalCoop_RevealsCity_ShowsChapter2_Saves_AndReturnsToMenu()
         {
             yield return LoadLevel();
-            Place(Alex, GameObject.Find("PanelElectrico_S6").transform.position.x, 14.05f);
-            Place(Eva, GameObject.Find("PalancaApertura_S6").transform.position.x, 14.05f);
-            yield return new WaitForSeconds(0.3f);
-            AlexIn.interactHeld = EvaIn.interactHeld = true;
-            yield return new WaitForSeconds(3.3f);
-            AlexIn.interactHeld = EvaIn.interactHeld = false;
+            yield return OpenBlastDoor();
+            yield return EscapeThroughBlastDoor();
             var ending = GameObject.Find("Cinematica_Salida").GetComponent<CinematicEvents>();
             Assert.IsTrue(ending.IsPlaying, "empieza la cinemática de apertura");
             Assert.IsFalse(Alex.ControlEnabled, "se interrumpe el control");
             var title = Object.FindFirstObjectByType<ChapterTitle>();
             yield return new WaitForSeconds(16f);
-            Assert.IsTrue(GameObject.Find("PuertaBlindada_Superficie").GetComponent<LastDawn.Environment.SlidingDoor>().IsOpen);
+            Assert.IsTrue(GameObject.Find("PuertaBlindada_Superficie").GetComponent<LastDawn.Environment.BlastDoor>().IsOpen);
             Assert.IsTrue(title.IsShown);
             Assert.AreEqual("CAPÍTULO 2 — LA CIUDAD MUERTA", title.Shown);
             Assert.IsTrue(SaveSystem.Load().IsUnlocked(2), "guardado y nivel 2 desbloqueado");

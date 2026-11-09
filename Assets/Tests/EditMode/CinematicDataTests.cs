@@ -52,7 +52,7 @@ namespace LastDawn.Tests.EditMode
                 Assert.IsTrue(directors.Single(d => d.name == "Cinematica_Despertar").playOnAwake);
                 Assert.IsFalse(directors.Single(d => d.name == "Cinematica_Salida").playOnAwake);
                 var trigger = scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<PlayDirectorOnCoopComplete>(true)).Single();
-                Assert.AreEqual("PuzleCooperativo_S6", trigger.name);
+                Assert.AreEqual("PuzleContrapeso_S6", trigger.name);
             }
             finally { EditorSceneManager.CloseScene(scene, true); }
         }

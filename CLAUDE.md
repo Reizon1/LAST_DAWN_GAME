@@ -22,7 +22,7 @@ Juego 2D de acción/plataformas, cooperativo local (2 jugadores, mismo teclado).
 - Cámara compartida Cinemachine; separación máx. = ancho visible (20 u); encuadre fijo en puzles y ascensor.
 - **Ninguna cifra de juego en el código**: todo en ScriptableObjects (`Assets/ScriptableObjects`).
 - Namespaces `LastDawn.*`, Assembly Definitions, componentes pequeños de una responsabilidad.
-- Una sola clase reutilizable para la interacción cooperativa mantenida (secciones 4 y 6).
+- Una sola clase reutilizable para la interacción cooperativa mantenida (sección 4). La sección 6 usa el puzle del contrapeso (`CounterweightPuzzle`, Eva placa / Alex palanca; arte con `Section6PuzzleBuilder`).
 - Sin arte definitivo: marcadores de color (Alex azul, Eva verde) con lienzo correcto; lógica independiente del arte.
 
 ## Carpetas

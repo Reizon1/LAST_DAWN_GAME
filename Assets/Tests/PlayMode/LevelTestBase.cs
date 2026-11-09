@@ -99,6 +99,32 @@ namespace LastDawn.Tests.PlayMode
             a.interactHeld = b.interactHeld = false;
         }
 
+        /// <summary>Puzle del contrapeso de la sección 6.</summary>
+        protected static LastDawn.Interaction.CounterweightPuzzle S6Puzzle =>
+            Object.FindFirstObjectByType<LastDawn.Interaction.CounterweightPuzzle>();
+
+        /// <summary>Eva a la placa, Alex mantiene la palanca hasta que la puerta blindada queda abierta.</summary>
+        protected IEnumerator OpenBlastDoor(float timeout = 15f)
+        {
+            var p = S6Puzzle;
+            var floor = p.Plate.position.y + 0.05f;
+            Place(Eva, p.Plate.position.x, floor);
+            Place(Alex, p.Lever.transform.position.x, floor);
+            yield return new WaitForSeconds(0.2f);
+            AlexIn.interactHeld = true;
+            for (var t = 0f; t < timeout && p.State != LastDawn.Interaction.CounterweightState.DoorOpen; t += Time.deltaTime) yield return null;
+            AlexIn.interactHeld = false;
+        }
+
+        /// <summary>Los dos caminan hacia la puerta abierta hasta atravesarla (puzle completado).</summary>
+        protected IEnumerator EscapeThroughBlastDoor(float timeout = 10f)
+        {
+            var p = S6Puzzle;
+            AlexIn.move = EvaIn.move = 1f;
+            for (var t = 0f; t < timeout && !p.IsComplete; t += Time.deltaTime) yield return null;
+            AlexIn.move = EvaIn.move = 0f;
+        }
+
         protected static bool GapAhead(PlayerMotor m)
         {
             var origin = (Vector2)m.transform.position + new Vector2(0.9f * m.Facing, 0.5f);

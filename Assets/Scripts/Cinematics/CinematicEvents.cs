@@ -27,7 +27,7 @@ namespace LastDawn.Cinematics
         [SerializeField] SpriteRenderer capsuleEva;
 
         [Header("Salida a la superficie")]
-        [SerializeField] SlidingDoor finalDoor;
+        [SerializeField] BlastDoor finalDoor;
         [SerializeField] Light2D exteriorLight;
         [SerializeField] float exteriorLightIntensity = 1.4f;
         [SerializeField] Vector2 alexExitPosition;
@@ -53,7 +53,7 @@ namespace LastDawn.Cinematics
             capsuleEva = evaCapsule;
         }
 
-        public void ConfigureEnding(SlidingDoor door, Light2D light, Vector2 alexPos, Vector2 evaPos, ChapterTitle title, LevelCompletion levelCompletion)
+        public void ConfigureEnding(BlastDoor door, Light2D light, Vector2 alexPos, Vector2 evaPos, ChapterTitle title, LevelCompletion levelCompletion)
         {
             finalDoor = door;
             exteriorLight = light;

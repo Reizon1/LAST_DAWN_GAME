@@ -23,22 +23,29 @@ namespace LastDawn.EditorTools.Builders
 
             // Barra compartida sobre el punto medio entre los dos mecanismos.
             var mid = (panel.transform.position + lever.transform.position) * 0.5f;
+            ProgressBar(go.transform, coop, new Vector3(mid.x, panel.transform.position.y + 2.5f, 0f));
+
+            var door = doorObject.AddComponent<SlidingDoor>();
+            door.Configure(doorObject.GetComponent<SpriteRenderer>().size.y, CoopConfig().doorOpenDuration);
+            if (openDoorOnComplete) go.AddComponent<OpenDoorOnCoopComplete>().Configure(coop, door);
+            return coop;
+        }
+
+        /// <summary>Barra de progreso en el mundo para cualquier IProgressSource (sprites Tiled, ancho en píxeles).</summary>
+        public static CoopProgressBar ProgressBar(Transform parent, MonoBehaviour source, Vector3 position, float width = 3f)
+        {
             var bar = new GameObject("BarraProgresoCompartida");
-            bar.transform.SetParent(go.transform, false);
-            bar.transform.position = new Vector3(Mathf.Round(mid.x * 32f) / 32f, panel.transform.position.y + 2.5f, 0f);
-            const float width = 3f;
+            bar.transform.SetParent(parent, false);
+            bar.transform.position = new Vector3(Mathf.Round(position.x * 32f) / 32f, position.y, 0f);
             var bg = Blockout.Visual(bar.transform, "Fondo", -width / 2f, -0.125f, width, 0.25f, new Color(0.1f, 0.1f, 0.12f, 0.9f), "Effects", 0)
                 .GetComponent<SpriteRenderer>();
             bg.transform.localPosition = Vector3.zero;
             var fill = Blockout.Visual(bar.transform, "Relleno", -width / 2f, -0.0625f, width, 0.125f, new Color(0.35f, 0.85f, 1f), "Effects", 1)
                 .GetComponent<SpriteRenderer>();
             fill.transform.localPosition = Vector3.zero;
-            bar.AddComponent<CoopProgressBar>().Configure(coop, bg, fill, width);
-
-            var door = doorObject.AddComponent<SlidingDoor>();
-            door.Configure(doorObject.GetComponent<SpriteRenderer>().size.y, CoopConfig().doorOpenDuration);
-            if (openDoorOnComplete) go.AddComponent<OpenDoorOnCoopComplete>().Configure(coop, door);
-            return coop;
+            var progress = bar.AddComponent<CoopProgressBar>();
+            progress.Configure(source, bg, fill, width);
+            return progress;
         }
 
         /// <summary>Cámara de Cinemachine con prioridad 0, lista para una zona de encuadre fijo.</summary>
@@ -80,6 +87,44 @@ namespace LastDawn.EditorTools.Builders
             return zone;
         }
 
+        /// <summary>Altura (u) del canto inferior del sprite de la plataforma bajo el suelo de la cabina: la cubierta
+        /// dibujada queda a la altura de los pies y el frontal asoma por debajo.</summary>
+        public const float CabinDeckDepth = 0.55f;
+
+        /// <summary>
+        /// Arte definitivo de la cabina (Capas/Ascensor): plataforma con estructura y compuerta lateral derecha.
+        /// Los bloques del blockout conservan su colisión y su lógica; solo se ocultan sus rectángulos de color.
+        /// La puerta de entrada (izquierda) se ve como una cadena de seguridad cuando se cierra.
+        /// </summary>
+        static void DressCabin(Transform root, float width, GameObject entry, GameObject exit)
+        {
+            foreach (var n in new[] { "SueloCabina", "TechoCabina", "FondoCabina", "PanelAscensor" })
+            {
+                var sr = root.Find(n)?.GetComponent<SpriteRenderer>();
+                if (sr != null) sr.enabled = false;
+            }
+            var platform = BunkerLayers.Load("Ascensor", "PG_Ascensor_Plataforma");
+            var art = new GameObject("Arte_Plataforma");
+            art.transform.SetParent(root, false);
+            art.transform.localPosition = new Vector3(width / 2f, -CabinDeckDepth, 0f);
+            var asr = art.AddComponent<SpriteRenderer>();
+            asr.sprite = platform;
+            asr.sortingLayerName = "Props";
+            asr.sortingOrder = 1;
+
+            // Entrada: cadena vertical (modo Tiled) que aparece al cerrarse; ElevatorCabin activa su SpriteRenderer.
+            var chain = BunkerLayers.Load("Ascensor", "PG_Cadena_Vertical");
+            var esr = entry.GetComponent<SpriteRenderer>();
+            esr.sprite = chain;
+            esr.drawMode = SpriteDrawMode.Tiled;
+            esr.size = new Vector2(chain != null ? chain.rect.width / chain.pixelsPerUnit : 0.1f, 2.6f);
+            esr.color = Color.white;
+            esr.sortingLayerName = "Props";
+            esr.sortingOrder = 4;
+            // Salida: la compuerta ya está dibujada en la plataforma; el colisionador no necesita rectángulo.
+            exit.GetComponent<SpriteRenderer>().sprite = null;
+        }
+
         /// <summary>Cabina del ascensor: suelo, puertas, interior y cámara que la sigue.</summary>
         public static ElevatorCabin Elevator(Transform parent, Transform start, float width, float riseHeight, Transform systems)
         {
@@ -104,6 +149,8 @@ namespace LastDawn.EditorTools.Builders
             var interior = interiorGo.AddComponent<BoxCollider2D>();
             interior.isTrigger = true;
             interior.size = new Vector2(width - 0.5f, 3f);
+
+            DressCabin(root.transform, width, entry, exit);
 
             var impulse = root.AddComponent<CinemachineImpulseSource>();
             var cabin = root.AddComponent<ElevatorCabin>();

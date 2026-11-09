@@ -24,7 +24,6 @@ namespace LastDawn.EditorTools.Builders
         public const string EndingPath = Folder + "/Cinematica_Salida.playable";
         public const float IntroDuration = 12.5f;
         public const float EndingDuration = 21.5f;
-        public const float FinalDoorOpenDuration = 5f;
 
         public class UIRefs
         {
@@ -119,7 +118,7 @@ namespace LastDawn.EditorTools.Builders
         }
 
         /// <summary>Apertura de la puerta, revelación del exterior, título y guardado.</summary>
-        public static PlayableDirector BuildEnding(Transform systems, CinemachineBrain brain, UIRefs ui, SlidingDoor door, Light2D exteriorLight,
+        public static PlayableDirector BuildEnding(Transform systems, CinemachineBrain brain, UIRefs ui, BlastDoor door, Light2D exteriorLight,
             Vector2 alexExit, Vector2 evaExit, LevelCompletion completion, float doorX, float floorY)
         {
             var t = NewTimeline(EndingPath);

@@ -3,6 +3,7 @@ using LastDawn.Combat;
 using LastDawn.Enemies;
 using LastDawn.Environment;
 using LastDawn.Hazards;
+using LastDawn.Interaction;
 using LastDawn.Player;
 using UnityEngine;
 
@@ -67,6 +68,28 @@ namespace LastDawn.VFX
                 p.Broke += bp => VfxSpawner.Play(VfxKind.Debris, bp.transform.position);
             foreach (var v in FindObjectsByType<SteamVent>(all, none))
                 v.Burst += sv => VfxSpawner.Play(VfxKind.Steam, sv.transform.position + Vector3.up * 0.4f, 1, 1.4f);
+            // Puerta blindada: polvo en la base al moverse y al cerrarse; chispas en la polea al tensarse las cadenas.
+            foreach (var bd in FindObjectsByType<BlastDoor>(all, none))
+            {
+                var door = bd;
+                var b = door.GetComponent<Collider2D>() != null ? door.GetComponent<Collider2D>().bounds : new Bounds(door.transform.position, Vector3.one);
+                var basePos = new Vector3(b.center.x, b.min.y + 0.1f, 0f);
+                door.StartedMoving += () => VfxSpawner.Play(VfxKind.Dust, basePos);
+                door.FullyClosed += () => { VfxSpawner.Play(VfxKind.Dust, basePos); VfxSpawner.Play(VfxKind.Debris, basePos + Vector3.up * 0.2f); };
+            }
+            foreach (var cw in FindObjectsByType<CounterweightPuzzle>(all, none))
+            {
+                var puzzle = cw;
+                var pulley = puzzle.transform.Find("Polea");
+                puzzle.StateChanged += s =>
+                {
+                    if (s == CounterweightState.LeverPulled && pulley != null)
+                    {
+                        VfxSpawner.Play(VfxKind.Sparks, pulley.position + new Vector3(0.5f, -0.6f, 0f));
+                        VfxSpawner.Flash(pulley.position + new Vector3(0.5f, -0.6f, 0f), Spark, 1.2f, 2f, 0.12f);
+                    }
+                };
+            }
             foreach (var cab in FindObjectsByType<ElevatorCabin>(all, none))
             {
                 var c = cab;
