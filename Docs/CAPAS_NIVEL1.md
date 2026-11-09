@@ -84,7 +84,7 @@ Las posiciones están en las tablas `Mid`, `Deco` y `Fg` de `BunkerArtBuilder` (
 
 ## Sección 6: ascensor y puzle del contrapeso
 
-Originales: 8 JPG del usuario sin canal alfa (el damero de «transparencia» venía pintado). Se conservan en `Tools/art/source/ascensor` (y siguen también en `Assets/Art/Nivel1_Bunker/*.jpg`, sin uso). `Tools/art/prepare_elevator_art.py` quita el damero, recorta las piezas y alinea la base de las piezas con estados. Salida: `Assets/Art/Nivel1_Bunker/Capas/Ascensor` (PPU y pivote por pieza en `BunkerLayers.ElevatorPieces`).
+Originales: 8 JPG del usuario sin canal alfa (el damero de «transparencia» venía pintado). Se conservan en `Tools/art/source/ascensor`. `Tools/art/prepare_elevator_art.py` quita el damero, recorta las piezas y alinea la base de las piezas con estados. Salida: `Assets/Art/Nivel1_Bunker/Capas/Ascensor` (PPU y pivote por pieza en `BunkerLayers.ElevatorPieces`).
 
 | Pieza | Capa | Uso |
 |---|---|---|
