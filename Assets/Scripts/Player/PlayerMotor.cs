@@ -21,7 +21,7 @@ namespace LastDawn.Player
 
         public PlayerMovementConfig Config => config;
         public bool IsGrounded { get; private set; }
-        /// <summary>Agachado: en el suelo manteniendo «agacharse». No camina ni salta y su cuerpo es más bajo.</summary>
+        /// <summary>Agachado: en el suelo manteniendo «agacharse». Camina despacio (crouchWalkSpeed), no salta y su cuerpo es más bajo.</summary>
         public bool IsCrouching { get; private set; }
         /// <summary>1 = derecha, -1 = izquierda.</summary>
         public int Facing { get; private set; } = 1;
@@ -90,10 +90,10 @@ namespace LastDawn.Player
             IsGrounded = CheckGround();
 
             UpdateCrouch();
-            var move = MovementLocked || IsCrouching || _input == null ? 0f : _input.Move;
+            var move = MovementLocked || _input == null ? 0f : _input.Move;
             var jump = _input != null && _input.ConsumeJump() && !MovementLocked && !IsCrouching;
-            // Agachado se puede girar para apuntar hacia el otro lado.
-            if (IsCrouching && _input != null && Mathf.Abs(_input.Move) > 0.01f) Facing = _input.Move > 0f ? 1 : -1;
+            // Agachado se puede girar para apuntar hacia el otro lado aunque su velocidad sea 0.
+            if (IsCrouching && !MovementLocked && Mathf.Abs(move) > 0.01f) Facing = move > 0f ? 1 : -1;
 
             var v = _body.linearVelocity;
             v.x = ComputeHorizontal(v.x, move, Time.fixedDeltaTime);
@@ -140,7 +140,8 @@ namespace LastDawn.Player
                 if (dir != Facing) _holdTime = 0f;
                 Facing = dir;
                 _holdTime += dt;
-                var top = _holdTime >= config.timeToRun ? config.runSpeed : config.walkSpeed;
+                // Agachado no corre: camina despacio.
+                var top = IsCrouching ? config.crouchWalkSpeed : _holdTime >= config.timeToRun ? config.runSpeed : config.walkSpeed;
                 var target = top * dir * Mathf.Abs(move);
                 var accel = config.acceleration * (IsGrounded ? 1f : config.airControl);
                 return Mathf.MoveTowards(current, target, accel * dt);

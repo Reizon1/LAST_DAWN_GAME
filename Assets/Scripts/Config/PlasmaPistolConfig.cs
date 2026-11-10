@@ -15,5 +15,13 @@ namespace LastDawn.Config
         public Vector2 crouchMuzzleOffset = new Vector2(0.75f, 0.45f);
         [Tooltip("Vida máxima de seguridad si el proyectil no sale de pantalla (s).")]
         [Min(0.1f)] public float maxLifetime = 3f;
+
+        [Header("Apuntado (revisión nov. 2026, PROVISIONAL)")]
+        [Tooltip("Tiempo que tarda en levantar el arma: el primer disparo sale cuando el arma está arriba (s). Coincide con el clip alex_aim_pistol.")]
+        [Min(0f)] public float raiseTime = 0.1f;
+        [Tooltip("Tras el último disparo, el arma sigue en alto este tiempo (s): disparando seguido no baja entre disparos.")]
+        [Min(0f)] public float aimHoldTime = 0.45f;
+        [Tooltip("Mantener la tecla de disparo sigue disparando a la cadencia normal.")]
+        public bool autoFireWhileHeld = true;
     }
 }

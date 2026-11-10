@@ -75,7 +75,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 2048
+    maxTextureSize: 8192
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 0
@@ -131,7 +131,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a6b553aac0c80c24a9270e50cb7df58e
+      spriteID: 8597cb9f33c1063439a6db7a8ba678c1
       internalID: -1514896927618725939
       vertices: []
       indices: 
@@ -153,7 +153,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fd1a4fd71c6908344a8340364b754fa3
+      spriteID: f03bb61ce9493224199b4c17ad033660
       internalID: -8095995022073361903
       vertices: []
       indices: 
@@ -175,7 +175,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5f0087b5f67b5e54a884dba35fad3f02
+      spriteID: 2e86a13a1b76189488714393f420b4c2
       internalID: -1994021884
       vertices: []
       indices: 
@@ -197,7 +197,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 60ad7f759434bb043a2285b856ca41dd
+      spriteID: add73ec278011044c919afd30787c5c8
       internalID: -582487256
       vertices: []
       indices: 
@@ -219,8 +219,30 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2b1999fe232748d45abddb8032e377e1
+      spriteID: 5ebd91d479814c242b5ec8f946e1f14e
       internalID: -1607659014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eva_attack_recovery_5
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 022b3dc76eba27f4d826703edc47d09a
+      internalID: -516800918
       vertices: []
       indices: 
       edges: []
@@ -244,6 +266,7 @@ TextureImporter:
       eva_attack_recovery_2: -1994021884
       eva_attack_recovery_3: -582487256
       eva_attack_recovery_4: -1607659014
+      eva_attack_recovery_5: -516800918
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

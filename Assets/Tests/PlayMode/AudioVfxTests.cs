@@ -20,7 +20,8 @@ namespace LastDawn.Tests.PlayMode
             var sounds = AudioManager.Instance.PlayedCount;
             var fx = VfxSpawner.Instance.SpawnedCount;
             AlexIn.PressAttack();
-            yield return new WaitForSeconds(0.1f);
+            // El disparo sale al terminar de levantar el arma (PlasmaPistolConfig.raiseTime).
+            yield return new WaitForSeconds(0.25f);
             Assert.Greater(AudioManager.Instance.PlayedCount, sounds, "suena el disparo");
             Assert.Greater(VfxSpawner.Instance.SpawnedCount, fx, "fogonazo");
             Assert.IsNotNull(Object.FindFirstObjectByType<LastDawn.Combat.PlasmaProjectile>().GetComponentInChildren<UnityEngine.Rendering.Universal.Light2D>(),

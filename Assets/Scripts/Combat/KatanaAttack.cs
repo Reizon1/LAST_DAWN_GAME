@@ -24,7 +24,10 @@ namespace LastDawn.Combat
 
         public bool IsAttacking { get; private set; }
         public bool LastAttackWasAirborne { get; private set; }
+        /// <summary>Impacto del tajo (después de la anticipación): sonido y efectos.</summary>
         public System.Action<bool> Slashed;
+        /// <summary>Empieza el tajo: la animación arranca aquí para que su anticipación coincida con la lógica.</summary>
+        public System.Action<bool> SlashStarted;
 
         public void Configure(KatanaConfig katanaConfig, LayerMask mask)
         {
@@ -59,6 +62,8 @@ namespace LastDawn.Combat
         {
             IsAttacking = true;
             LastAttackWasAirborne = !_motor.IsGrounded;
+            // La animación empieza aquí: su anticipación coincide con windup y el impacto con Slashed.
+            SlashStarted?.Invoke(LastAttackWasAirborne);
             var paused = !LastAttackWasAirborne && config.groundPause > 0f;
             if (paused) _motor.SetMovementLocked(true);
 

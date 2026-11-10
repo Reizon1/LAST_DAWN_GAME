@@ -102,6 +102,7 @@ namespace LastDawn.EditorTools.Art
             var crouch = S("Crouch", p + "_crouch", true, new Vector2(50, 0));
             var crouchStart = S("Crouch_Start", p + "_crouch_start", false, new Vector2(50, -150));
             var crouchEnd = S("Crouch_End", p + "_crouch_end", false, new Vector2(-200, 0));
+            var crouchWalk = S("Crouch_Walk", p + "_crouch_walk", true, new Vector2(50, 150));
             sm.defaultState = idle;
 
             // Agacharse (añadido por decisión del usuario, nov. 2026): bajar, bucle agachado y levantarse,
@@ -112,7 +113,13 @@ namespace LastDawn.EditorTools.Art
             When(To(crouchStart, idle, false, 0.05f), AnimatorConditionMode.IfNot, 0, AnimParams.Crouched);
             When(To(crouch, crouchEnd), AnimatorConditionMode.IfNot, 0, AnimParams.Crouched);
             When(To(crouchEnd, crouchStart), AnimatorConditionMode.If, 0, AnimParams.Crouched);
+            // Si se levanta caminando, pasa a caminar sin esperar a que termine el clip (no se desliza de pie).
+            When(To(crouchEnd, walk, false, 0.05f), AnimatorConditionMode.Greater, 0.1f, AnimParams.Speed);
             To(crouchEnd, idle, true);
+            // Caminar agachado (revisión nov. 2026): bucle propio mientras se mueve agachado.
+            When(To(crouch, crouchWalk, false, 0.05f), AnimatorConditionMode.Greater, 0.1f, AnimParams.Speed);
+            When(To(crouchWalk, crouch, false, 0.05f), AnimatorConditionMode.Less, 0.1f, AnimParams.Speed);
+            When(To(crouchWalk, crouchEnd), AnimatorConditionMode.IfNot, 0, AnimParams.Crouched);
 
             // §5.1 Transiciones de movimiento.
             When(To(idle, walk, false, 0.05f), AnimatorConditionMode.Greater, 0.1f, AnimParams.Speed);
@@ -131,6 +138,11 @@ namespace LastDawn.EditorTools.Art
             When(To(jump, fall, false, 0.05f), AnimatorConditionMode.Less, 0f, AnimParams.VerticalSpeed);
             When(To(jump, land), AnimatorConditionMode.If, 0, AnimParams.Grounded);
             When(To(fall, land), AnimatorConditionMode.If, 0, AnimParams.Grounded);
+            // Al caer moviéndose, el aterrizaje se corta y pasa a caminar o correr enseguida: si esperase al final del
+            // clip, el personaje avanzaría con la postura de aterrizaje (parecía deslizarse parado).
+            When(To(land, run, false, 0.05f), AnimatorConditionMode.If, 0, AnimParams.IsRunning);
+            When(To(land, walk, false, 0.05f), AnimatorConditionMode.Greater, 0.1f, AnimParams.Speed);
+            When(To(land, crouchStart, false, 0.05f), AnimatorConditionMode.If, 0, AnimParams.Crouched);
             To(land, idle, true, 0.05f);
 
             // Interacción mantenida: inicio, bucle y salida al soltar.
@@ -144,27 +156,70 @@ namespace LastDawn.EditorTools.Art
             // Combate.
             if (isAlex)
             {
-                // §4.2: apuntar/disparar/recuperar sin detener el movimiento.
-                var shoot = S("ShootPistol", "alex_shoot_pistol", false, new Vector2(300, 300));
-                var shootWalk = S("ShootWalk", "alex_shoot_walk", false, new Vector2(550, 300));
-                var shootRun = S("ShootRun", "alex_shoot_run", false, new Vector2(800, 300));
+                // §4.2 (revisión nov. 2026): levantar el arma, mantenerla en alto mientras dispara y bajarla al terminar,
+                // sin detener el movimiento. «Aiming» = PlasmaPistol.IsAiming; «Attack» = cada disparo.
+                c.AddParameter(AnimParams.Aiming, AnimatorControllerParameterType.Bool);
+                var aim = S("AimPistol", "alex_aim_pistol", false, new Vector2(300, 600));
+                var aimHold = S("AimHold", "alex_aim_hold", true, new Vector2(550, 600));
+                var aimWalk = S("AimWalk", "alex_aim_walk", true, new Vector2(800, 600));
+                var aimRun = S("AimRun", "alex_aim_run", true, new Vector2(1050, 600));
+                var shoot = S("ShootPistol", "alex_shoot_pistol", false, new Vector2(550, 750));
+                var shootWalk = S("ShootWalk", "alex_shoot_walk", false, new Vector2(800, 750));
+                var shootRun = S("ShootRun", "alex_shoot_run", false, new Vector2(1050, 750));
                 var shootJump = S("ShootJump", "alex_shoot_jump", false, new Vector2(1050, 150));
-                var recovery = S("ShootRecovery", "alex_shoot_recovery", false, new Vector2(300, 450));
-                Clip(anims, "alex_aim_pistol", false); // parte de la secuencia; disponible para el arte
+                var recovery = S("ShootRecovery", "alex_shoot_recovery", false, new Vector2(300, 750));
+
+                // Levantar el arma desde el suelo (de pie): idle, caminar, correr o aterrizar.
+                foreach (var g in new[] { idle, walk, run, land })
+                    When(To(g, aim), AnimatorConditionMode.If, 0, AnimParams.Aiming);
+                // Arriba: quieto, caminando o corriendo según la velocidad.
+                var toRun = To(aim, aimRun, true);
+                When(toRun, AnimatorConditionMode.If, 0, AnimParams.IsRunning);
+                When(To(aim, aimWalk, true), AnimatorConditionMode.Greater, 0.1f, AnimParams.Speed);
+                To(aim, aimHold, true);
+                When(To(aimHold, aimWalk, false, 0.05f), AnimatorConditionMode.Greater, 0.1f, AnimParams.Speed);
+                When(To(aimWalk, aimHold, false, 0.05f), AnimatorConditionMode.Less, 0.1f, AnimParams.Speed);
+                When(To(aimWalk, aimRun, false, 0.08f), AnimatorConditionMode.If, 0, AnimParams.IsRunning);
+                When(To(aimRun, aimWalk, false, 0.08f), AnimatorConditionMode.IfNot, 0, AnimParams.IsRunning);
+                // Cada disparo: fogonazo y vuelta a la postura de apuntado.
+                When(To(aim, shoot), AnimatorConditionMode.If, 0, AnimParams.Attack);
+                When(To(aimHold, shoot), AnimatorConditionMode.If, 0, AnimParams.Attack);
+                When(To(aimWalk, shootWalk), AnimatorConditionMode.If, 0, AnimParams.Attack);
+                When(To(aimRun, shootRun), AnimatorConditionMode.If, 0, AnimParams.Attack);
+                To(shoot, aimHold, true);
+                To(shootWalk, aimWalk, true);
+                To(shootRun, aimRun, true);
+                // Por si llega un disparo sin pasar por el apuntado (tests, cambios bruscos de estado).
                 When(To(idle, shoot), AnimatorConditionMode.If, 0, AnimParams.Attack);
                 When(To(walk, shootWalk), AnimatorConditionMode.If, 0, AnimParams.Attack);
                 When(To(run, shootRun), AnimatorConditionMode.If, 0, AnimParams.Attack);
+                // Deja de disparar: baja el arma (quieto) o sigue caminando o corriendo.
+                When(To(aimHold, recovery), AnimatorConditionMode.IfNot, 0, AnimParams.Aiming);
+                When(To(aimWalk, walk, false, 0.05f), AnimatorConditionMode.IfNot, 0, AnimParams.Aiming);
+                When(To(aimRun, run, false, 0.05f), AnimatorConditionMode.IfNot, 0, AnimParams.Aiming);
+                When(To(recovery, aim), AnimatorConditionMode.If, 0, AnimParams.Aiming);
+                When(To(recovery, walk, false, 0.05f), AnimatorConditionMode.Greater, 0.1f, AnimParams.Speed);
+                To(recovery, idle, true, 0.05f);
+                // Saltar, caer o agacharse con el arma en alto.
+                foreach (var a in new[] { aim, aimHold, aimWalk, aimRun, shoot, shootWalk, shootRun, recovery })
+                {
+                    var tj = To(a, jump);
+                    When(tj, AnimatorConditionMode.IfNot, 0, AnimParams.Grounded);
+                    When(tj, AnimatorConditionMode.Greater, 0.1f, AnimParams.VerticalSpeed);
+                    var tf = To(a, fall, false, 0.05f);
+                    When(tf, AnimatorConditionMode.IfNot, 0, AnimParams.Grounded);
+                    When(tf, AnimatorConditionMode.Less, -0.5f, AnimParams.VerticalSpeed);
+                    When(To(a, crouchStart, false, 0.05f), AnimatorConditionMode.If, 0, AnimParams.Crouched);
+                }
                 When(To(jump, shootJump), AnimatorConditionMode.If, 0, AnimParams.Attack);
                 When(To(fall, shootJump), AnimatorConditionMode.If, 0, AnimParams.Attack);
-                var shootCrouch = S("ShootCrouch", "alex_shoot_crouch", false, new Vector2(50, 150));
-                When(To(crouch, shootCrouch), AnimatorConditionMode.If, 0, AnimParams.Attack);
-                When(To(crouchStart, shootCrouch), AnimatorConditionMode.If, 0, AnimParams.Attack);
-                To(shootCrouch, crouch, true, 0.05f);
-                To(shoot, recovery, true);
-                To(recovery, idle, true, 0.05f);
-                To(shootWalk, walk, true, 0.05f);
-                To(shootRun, run, true, 0.05f);
                 To(shootJump, fall, true, 0.05f);
+                // Agachado: disparo a ras de suelo, también caminando agachado.
+                var shootCrouch = S("ShootCrouch", "alex_shoot_crouch", false, new Vector2(50, 300));
+                foreach (var g in new[] { crouch, crouchStart, crouchWalk })
+                    When(To(g, shootCrouch), AnimatorConditionMode.If, 0, AnimParams.Attack);
+                When(To(shootCrouch, crouchWalk, true, 0.05f), AnimatorConditionMode.Greater, 0.1f, AnimParams.Speed);
+                To(shootCrouch, crouch, true, 0.05f);
             }
             else
             {
@@ -172,7 +227,7 @@ namespace LastDawn.EditorTools.Art
                 var slash = S("HorizontalSlash", "eva_horizontal_slash", false, new Vector2(300, 300));
                 var air = S("AirSlash", "eva_air_slash", false, new Vector2(800, 300));
                 var recovery = S("AttackRecovery", "eva_attack_recovery", false, new Vector2(300, 450));
-                foreach (var g in new[] { idle, walk, run, crouch, crouchStart })
+                foreach (var g in new[] { idle, walk, run, crouch, crouchStart, crouchWalk, land })
                 {
                     var t = To(g, slash);
                     When(t, AnimatorConditionMode.If, 0, AnimParams.Attack);
@@ -181,6 +236,9 @@ namespace LastDawn.EditorTools.Art
                 foreach (var a in new[] { jump, fall })
                     When(To(a, air), AnimatorConditionMode.If, 0, AnimParams.Attack);
                 To(slash, recovery, true);
+                // Al terminar el tajo moviéndose, vuelve a caminar sin acabar la recuperación.
+                When(To(recovery, walk, false, 0.05f), AnimatorConditionMode.Greater, 0.1f, AnimParams.Speed);
+                When(To(recovery, crouchStart, false, 0.05f), AnimatorConditionMode.If, 0, AnimParams.Crouched);
                 To(recovery, idle, true, 0.05f);
                 To(air, fall, true, 0.05f);
             }

@@ -12,6 +12,9 @@ namespace LastDawn.Input
         /// <summary>Devuelve true una vez por cada pulsación de ataque.</summary>
         bool ConsumeAttack();
 
+        /// <summary>True mientras se mantiene «atacar» (Alex mantiene el arma en alto y sigue disparando).</summary>
+        bool AttackHeld { get; }
+
         /// <summary>True mientras se mantiene «interactuar».</summary>
         bool InteractHeld { get; }
 

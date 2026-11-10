@@ -26,10 +26,14 @@ namespace LastDawn.Tests.EditMode
                          AnimParams.Attack, AnimParams.Hurt, AnimParams.Dead, AnimParams.Interacting, AnimParams.Crouched })
                 Assert.Contains(required, p);
             var states = AnimatorBuilder.StateNames(c).ToList();
-            foreach (var s in new[] { "Idle", "Walk", "Run", "Jump", "Fall", "Land", "TakeDamage", "Death", "Interact_Start", "Interact_Loop", "Interact_End", "Crouch", "Crouch_Start", "Crouch_End" })
+            foreach (var s in new[] { "Idle", "Walk", "Run", "Jump", "Fall", "Land", "TakeDamage", "Death", "Interact_Start", "Interact_Loop", "Interact_End", "Crouch", "Crouch_Start", "Crouch_End", "Crouch_Walk" })
                 Assert.Contains(s, states);
             if (name == "Alex")
-                foreach (var s in new[] { "ShootPistol", "ShootWalk", "ShootRun", "ShootJump", "ShootRecovery", "ShootCrouch" }) Assert.Contains(s, states);
+            {
+                foreach (var s in new[] { "ShootPistol", "ShootWalk", "ShootRun", "ShootJump", "ShootRecovery", "ShootCrouch", "AimPistol", "AimHold", "AimWalk", "AimRun" })
+                    Assert.Contains(s, states);
+                Assert.Contains(AnimParams.Aiming, p);
+            }
             else
             {
                 foreach (var s in new[] { "HorizontalSlash", "AirSlash", "AttackRecovery" }) Assert.Contains(s, states);

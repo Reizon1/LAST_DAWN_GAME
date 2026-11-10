@@ -79,6 +79,7 @@ namespace LastDawn.Input
         public float Move => _inputEnabled && _map != null ? Mathf.Clamp(_move.ReadValue<float>(), -1f, 1f) : 0f;
         public bool InteractHeld => _inputEnabled && _map != null && _interact.IsPressed();
         public bool CrouchHeld => _inputEnabled && _map != null && _crouch.IsPressed();
+        public bool AttackHeld => _inputEnabled && _map != null && _attack.IsPressed();
 
         public bool ConsumeJump() { var v = _jumpQueued; _jumpQueued = false; return v; }
         public bool ConsumeAttack() { var v = _attackQueued; _attackQueued = false; return v; }

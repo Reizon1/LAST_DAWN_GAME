@@ -31,6 +31,8 @@ namespace LastDawn.Config
         [Min(0.1f)] public float standingHeight = 1.7f;
         [Tooltip("Altura del cuerpo agachado (u).")]
         [Min(0.1f)] public float crouchHeight = 1.1f;
+        [Tooltip("Velocidad caminando agachado (u/s). PROVISIONAL. 0 = agachado no se mueve (solo gira).")]
+        [Min(0f)] public float crouchWalkSpeed = 1.2f;
 
         [Header("Detección de suelo")]
         public Vector2 groundCheckSize = new Vector2(0.9f, 0.1f);

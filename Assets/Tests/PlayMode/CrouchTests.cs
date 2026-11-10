@@ -29,16 +29,19 @@ namespace LastDawn.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator Crouch_StopsWalkingAndJumping_AndLowersBody()
+        public IEnumerator Crouch_WalksSlowly_DoesNotJump_AndLowersBody()
         {
             var (motor, input) = _world.Player("Eva", 0f, 0.05f);
             var capsule = motor.GetComponent<CapsuleCollider2D>();
             yield return new WaitForSeconds(0.3f);
             input.crouchHeld = true;
             input.move = 1f;
+            var x0 = motor.transform.position.x;
             yield return new WaitForSeconds(0.5f);
             Assert.IsTrue(motor.IsCrouching);
-            Assert.Less(motor.HorizontalSpeed, 0.01f, "agachado no camina");
+            Assert.AreEqual(_world.Movement.crouchWalkSpeed, motor.HorizontalSpeed, 0.05f, "agachado camina despacio");
+            Assert.Greater(motor.transform.position.x, x0 + 0.3f, "avanza agachado");
+            Assert.IsFalse(motor.IsRunning, "agachado no corre");
             Assert.AreEqual(_world.Movement.crouchHeight, capsule.size.y, 0.001f);
             input.PressJump();
             yield return new WaitForSeconds(0.3f);

@@ -72,16 +72,25 @@ CLIPS = {
     "alex_crouch_start": ("alex_crouch_src", rng(9, 15), 20, {}),
     "alex_crouch": ("alex_crouch_src", rng(16, 39), 10, {}),
     "alex_crouch_end": ("alex_crouch_src", rng(41, 45), 20, {}),
+    # Caminar agachado: no viene en el arte; se genera desde la postura agachada (ver crouch_walk).
+    "alex_crouch_walk": ("crouchwalk:alex_crouch_src:24", None, 14, "footsteps"),
     "alex_damage": ("alex_hurt_src", [2, 3, 4, 3], 14, {}),
     "alex_death": ("alex_hurt_src", rng(2, 15), 10, {}),
     "alex_interact_start": ("alex_crouch_src", rng(9, 15), 18, {}),
     "alex_interact_loop": ("alex_crouch_src", rng(16, 27), 10, {}),
     "alex_interact_end": ("alex_crouch_src", rng(41, 45), 18, {}),
-    "alex_aim_pistol": ("alex_attack_src", [2, 3], 16, {}),
-    "alex_shoot_pistol": ("alex_attack_src", rng(3, 8), 20, {0: "OnShootFrame"}),
+    # Disparo (revisión nov. 2026): levanta el arma (2-3, 0,1 s = PlasmaPistolConfig.raiseTime) y después sale el
+    # disparo; mientras sigue disparando mantiene el arma en alto (3) y cada disparo es el fogonazo 4-7, que vuelve
+    # a la postura de apuntado. Al dejar de disparar baja el arma (13-15).
+    "alex_aim_pistol": ("alex_attack_src", [2, 3], 20, {}),
+    "alex_aim_hold": ("alex_attack_src", [3], 8, {}),
+    "alex_shoot_pistol": ("alex_attack_src", [4, 5, 6, 7], 20, {0: "OnShootFrame"}),
     "alex_shoot_recovery": ("alex_attack_src", [13, 14, 15], 14, {}),
-    "alex_shoot_walk": ("composite:alex_attack_src:alex_walk_src", list(zip([5, 6, 7, 8, 5, 6, 7, 8], rng(0, 15, 2))), 16, {0: "OnShootFrame"}),
-    "alex_shoot_run": ("composite:alex_attack_src:alex_walk_src", list(zip([5, 6, 7, 8, 5, 6, 7, 8], rng(0, 15, 2))), 22, {0: "OnShootFrame"}),
+    # En movimiento: torso de apuntado o de disparo sobre las piernas de la caminata.
+    "alex_aim_walk": ("composite:alex_attack_src:alex_walk_src", [(3, l) for l in rng(0, 15)], 14, "footsteps"),
+    "alex_aim_run": ("composite:alex_attack_src:alex_walk_src", [(3, l) for l in rng(0, 15)], 22, "footsteps"),
+    "alex_shoot_walk": ("composite:alex_attack_src:alex_walk_src", list(zip([4, 5, 6, 7], rng(0, 6, 2))), 16, {0: "OnShootFrame"}),
+    "alex_shoot_run": ("composite:alex_attack_src:alex_walk_src", list(zip([4, 5, 6, 7], rng(0, 6, 2))), 22, {0: "OnShootFrame"}),
     "alex_shoot_jump": ("alex_jump_src", rng(31, 34), 16, {0: "OnShootFrame"}),
     "alex_shoot_crouch": ("alex_crouch_src", [20, 22, 24], 16, {0: "OnShootFrame"}),
     # ---------- Eva: katana ----------
@@ -94,16 +103,19 @@ CLIPS = {
     "eva_crouch_start": ("eva_crouch_src", rng(2, 9), 20, {}),
     "eva_crouch": ("eva_crouch_src", rng(10, 34), 10, {}),
     "eva_crouch_end": ("eva_crouch_src", rng(35, 40), 20, {}),
+    "eva_crouch_walk": ("crouchwalk:eva_crouch_src:20", None, 14, "footsteps"),
     "eva_damage": ("eva_death_src", [5, 7, 9, 7], 14, {}),
     "eva_death": ("eva_death_src", [9, 11, 12, 13, 14, 16, 18, 20, 21, 22, 23, 24], 10, {}),
     "eva_interact_start": ("eva_crouch_src", rng(2, 9), 18, {}),
     "eva_interact_loop": ("eva_crouch_src", rng(10, 21), 10, {}),
     "eva_interact_end": ("eva_crouch_src", rng(35, 40), 18, {}),
-    # Tajo horizontal: katana en alto, impacto (chispas) en el fotograma 2 = 0,08 s, igual que KatanaConfig.windup.
-    # La recuperación va en su propio clip.
-    "eva_horizontal_slash": ("eva_attack_src", rng(23, 30), 25, {2: "OnSlashFrame"}),
-    "eva_air_slash": ("eva_attack_src", rng(23, 28), 25, {2: "OnSlashFrame"}),
-    "eva_attack_recovery": ("eva_attack_src", [44, 45, 46, 47, 49], 16, {}),
+    # Tajo horizontal (revisión nov. 2026): katana en alto (22), atrás (23), hacia delante (24) y extendida (30).
+    # Se evitan los fotogramas 25-29: sus chispas tapan media hoja y parecía que chocaba contra algo (el efecto
+    # del filo ya lo pone el juego). Impacto en el fotograma 3 a 37,5 fps = 0,08 s = KatanaConfig.windup; la
+    # animación empieza al empezar el tajo (KatanaAttack.SlashStarted). Duración 0,27 s ≈ anticipación + recuperación.
+    "eva_horizontal_slash": ("eva_attack_src", [22, 23, 24] + rng(30, 36), 37.5, {3: "OnSlashFrame"}),
+    "eva_air_slash": ("eva_attack_src", [22, 23, 24] + rng(30, 34), 37.5, {3: "OnSlashFrame"}),
+    "eva_attack_recovery": ("eva_attack_src", rng(44, 49), 16, {}),
 }
 
 # Fila (desde arriba, en el fotograma nativo con los pies abajo) donde se corta el cuerpo para combinar el torso
@@ -275,6 +287,53 @@ def composite(top, legs):
     return out
 
 
+# Caminar agachado: los dos pies del fotograma agachado (rectángulos en el lienzo de 96x64: x0, x1 incluidos, desde la
+# fila y0 hasta abajo) se mueven en un ciclo de 8 pasos. El pie apoyado retrocede y el que avanza se levanta 1 px;
+# el cuerpo baja 1 px cuando los pies se cruzan. light_stays: los píxeles claros (la katana de Eva) no se mueven.
+CROUCH_FEET = {
+    "alex_crouch_src": {"back": (29, 43, 60), "front": (45, 51, 60), "light_stays": False},
+    "eva_crouch_src": {"back": (39, 47, 60), "front": (49, 54, 60), "light_stays": True},
+}
+FRONT_X = [2, 1, 0, -1, -2, -1, 0, 1]
+FRONT_UP = [0, 0, 0, 0, 0, 1, 1, 1]
+BACK_X = FRONT_X[4:] + FRONT_X[:4]
+BACK_UP = FRONT_UP[4:] + FRONT_UP[:4]
+BOB = [0, 0, 1, 0, 0, 0, 1, 0]
+
+
+def crouch_walk(frame, key):
+    cfg = CROUCH_FEET[key]
+    alpha = frame[:, :, 3] > 0
+    rgb = frame[:, :, :3].astype(int)
+    light = (rgb.mean(axis=2) > 120) & (rgb.max(axis=2) - rgb.min(axis=2) < 40)
+
+    def mask(rect):
+        x0, x1, y0 = rect
+        m = np.zeros(alpha.shape, bool)
+        m[y0:, x0:x1 + 1] = True
+        m &= alpha
+        if cfg["light_stays"]:
+            m &= ~light
+        return m
+
+    back, front = mask(cfg["back"]), mask(cfg["front"])
+    body = alpha & ~back & ~front
+    out = []
+    for t in range(len(FRONT_X)):
+        canvas = np.zeros_like(frame)
+        bob = BOB[t]
+        ys, xs = np.nonzero(body)
+        ty = np.minimum(ys + bob, CANVAS_H - 1)
+        canvas[ty, xs] = frame[ys, xs]
+        for m, dx, up in ((back, BACK_X[t], BACK_UP[t]), (front, FRONT_X[t], FRONT_UP[t])):
+            ys, xs = np.nonzero(m)
+            tx, ty = xs + dx, ys - up
+            ok = (tx >= 0) & (tx < CANVAS_W) & (ty >= 0)
+            canvas[ty[ok], tx[ok]] = frame[ys[ok], xs[ok]]
+        out.append(canvas)
+    return out
+
+
 def footsteps(frames):
     """Fotogramas de apoyo: máximos de separación de los pies (anchura de las 3 filas inferiores)."""
     spans = []
@@ -296,7 +355,10 @@ def main():
     with open(MANIFEST, encoding="utf-8") as fh:
         manifest = json.load(fh)
     for clip, (source, idx, fps, events) in CLIPS.items():
-        if source.startswith("composite:"):
+        if source.startswith("crouchwalk:"):
+            _, key, base = source.split(":")
+            frames = crouch_walk(placed[key][int(base)], key)
+        elif source.startswith("composite:"):
             _, top_key, legs_key = source.split(":")
             frames = [composite(placed[top_key][t], placed[legs_key][l]) for t, l in idx]
         else:

@@ -28,7 +28,10 @@ El arte entregado por el usuario (zip «Personajes e Animaciones») se integra c
 - **Asignación:** la tiradora con abrigo y pistola de plasma es Alex; el combatiente con katana es Eva (§3: el arma define el personaje).
 - **Píxeles:** el arte nativo mide 32×40 px por fotograma. Varias hojas llegaron ampliadas a escalas no enteras; el script recupera los píxeles originales y solo usa la mitad de cada hoja que mira a la derecha (el juego voltea con flipX).
 - **Escala:** el personaje mide 40 px y se muestra a 1,75 u (56 px de pantalla) con 22,86 PPU, para no cambiar el colisionador ni la jugabilidad (decisión del usuario). Lienzo de 96×64 px con los pies en el borde inferior.
-- **Agacharse:** ahora tiene tres estados, como la interacción: `Crouch_Start` (bajar), `Crouch` (bucle) y `Crouch_End` (levantarse).
+- **Agacharse:** cuatro estados: `Crouch_Start` (bajar), `Crouch` (bucle quieto), `Crouch_Walk` (caminar agachado) y `Crouch_End` (levantarse). Si se levanta caminando, pasa a `Walk` sin esperar al final del clip.
+- **Aterrizar moviéndose:** `Land` se corta y pasa a `Walk` o `Run` (antes esperaba al final del clip y el personaje avanzaba con la postura de aterrizaje).
+- **Disparo de Alex:** levanta el arma (`AimPistol`, 0,1 s) y entonces sale el disparo. Mientras sigue disparando (pulsando seguido o manteniendo F) se queda con el arma en alto (`AimHold`, `AimWalk`, `AimRun`) y cada disparo es un fogonazo (`ShootPistol`, `ShootWalk`, `ShootRun`). Al dejar de disparar, a los 0,45 s baja el arma (`ShootRecovery`). Valores en `PlasmaPistolConfig` (`raiseTime`, `aimHoldTime`, `autoFireWhileHeld`).
+- **Tajo de Eva:** katana en alto, atrás, hacia delante y extendida, sin los fotogramas con chispas de la hoja (tapaban media hoja y parecía que chocaba con algo). La animación empieza al empezar el ataque (`KatanaAttack.SlashStarted`), no en el impacto.
 - **Para ajustar una animación:** se cambia la tabla `CLIPS` del script (fotogramas, fps y eventos), se ejecuta y se reconstruye el nivel.
 
 | Clip | Origen en el zip |
@@ -37,14 +40,15 @@ El arte entregado por el usuario (zip «Personajes e Animaciones») se integra c
 | Run | La caminata a más fps (no hay hoja de carrera) |
 | Jump, Fall, Land | Hoja de salto: impulso, tramo en el aire y aterrizaje |
 | Crouch (y Shoot Crouch de Alex) | Hoja de agacharse: bajar, bucle y levantarse |
-| Shoot Pistol, Aim, Recovery | Hoja de disparo de Alex |
-| Shoot Walk / Shoot Run | Torso del disparo sobre las piernas de la caminata |
+| Crouch Walk | Generada desde la postura agachada: los pies se alternan en un ciclo de 8 fotogramas y el cuerpo baja 1 px al cruzarse (no hay hoja de caminar agachado) |
+| Aim Pistol, Aim Hold, Shoot Pistol, Recovery | Hoja de disparo de Alex: subir (2-3), en alto (3), fogonazo (4-7), bajar (13-15) |
+| Aim Walk / Aim Run, Shoot Walk / Shoot Run | Torso de apuntado o de disparo sobre las piernas de la caminata |
 | Shoot Jump | Fotogramas del salto con la pistola al frente |
-| Horizontal Slash, Air Slash, Attack Recovery | Hoja de ataque de Eva; impacto con chispas a 0,08 s |
+| Horizontal Slash, Air Slash, Attack Recovery | Hoja de ataque de Eva (22, 23, 24 y 30-36); impacto a 0,08 s (37,5 fps) |
 | Take Damage, Death | Alex: hoja «Muerte y daño». Eva: hoja de muerte (los primeros fotogramas de tambaleo sirven como daño) |
 | Interact (inicio, bucle, salida) | Hoja de agacharse: no hay hoja de interacción |
 
-**Faltan en el arte entregado (provisional hasta que exista):** carrera, interacción, daño de Eva, tajo aéreo propio y disparo en carrera o agachado.
+**Faltan en el arte entregado (provisional hasta que exista):** carrera, interacción, daño de Eva, tajo aéreo propio, caminar agachado y disparo en carrera o agachado.
 
 ---
 

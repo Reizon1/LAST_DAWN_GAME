@@ -14,6 +14,8 @@ namespace LastDawn.Animation
         public const string Dead = "Dead";
         public const string Interacting = "Interacting";
         public const string Crouched = "Crouched";
+        /// <summary>Alex con el arma en alto (PlasmaPistol.IsAiming).</summary>
+        public const string Aiming = "Aiming";
 
         public static readonly int SpeedId = Animator.StringToHash(Speed);
         public static readonly int VerticalSpeedId = Animator.StringToHash(VerticalSpeed);
@@ -24,5 +26,6 @@ namespace LastDawn.Animation
         public static readonly int DeadId = Animator.StringToHash(Dead);
         public static readonly int InteractingId = Animator.StringToHash(Interacting);
         public static readonly int CrouchedId = Animator.StringToHash(Crouched);
+        public static readonly int AimingId = Animator.StringToHash(Aiming);
     }
 }

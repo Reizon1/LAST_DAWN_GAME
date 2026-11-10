@@ -31,7 +31,7 @@ namespace LastDawn.EditorTools
             return sb.ToString();
         }
 
-        /// <summary>Sustituye la entrada de un jugador por entrada simulada. Arg: "Alex,1" (mover), "Eva,jump", "Alex,attack", "Eva,hold", "Eva,release".</summary>
+        /// <summary>Sustituye la entrada de un jugador por entrada simulada. Arg: "Alex,1" (mover), "Eva,jump", "Alex,attack", "Eva,hold", "Eva,release", "Alex,crouch"/"stand", "Alex,firehold"/"firerelease".</summary>
         public static string Drive(string arg)
         {
             if (!Application.isPlaying) return "NOT PLAYING";
@@ -55,6 +55,8 @@ namespace LastDawn.EditorTools
                 case "release": scripted.interactHeld = false; break;
                 case "crouch": scripted.crouchHeld = true; break;
                 case "stand": scripted.crouchHeld = false; break;
+                case "firehold": scripted.attackHeld = true; break;
+                case "firerelease": scripted.attackHeld = false; break;
                 default: scripted.move = float.Parse(parts[1], CultureInfo.InvariantCulture); break;
             }
             return State();

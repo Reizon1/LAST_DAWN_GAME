@@ -47,8 +47,8 @@ namespace LastDawn.EditorTools.Art
         {
             if (!File.Exists(ManifestPath)) return "Sin manifiesto de arte";
             var json = File.ReadAllText(ManifestPath);
-            var frames = ParseFrames(json);
-            var fpsTable = ParseFrames(json, "\"fps\"").ToDictionary(x => x.Item1, x => (float)x.Item2);
+            var frames = ParseFrames(json).Select(x => (x.Item1, Mathf.RoundToInt(x.Item2))).ToList();
+            var fpsTable = ParseFrames(json, "\"fps\"").ToDictionary(x => x.Item1, x => x.Item2);
             var events = ParseEvents(json);
             var done = 0;
             AssetDatabase.Refresh();
@@ -82,10 +82,10 @@ namespace LastDawn.EditorTools.Art
         public static Sprite FirstSprite(string clipName) =>
             AssetDatabase.LoadAllAssetsAtPath(SheetPath(clipName)).OfType<Sprite>().FirstOrDefault(s => s.name.EndsWith("_0"));
 
-        // JsonUtility no lee diccionarios: análisis mínimo del manifiesto.
-        static List<(string, int)> ParseFrames(string json, string key = "\"frames\"")
+        // JsonUtility no lee diccionarios: análisis mínimo del manifiesto (valores con decimales, p. ej. 37,5 fps).
+        static List<(string, float)> ParseFrames(string json, string key = "\"frames\"")
         {
-            var list = new List<(string, int)>();
+            var list = new List<(string, float)>();
             if (!json.Contains(key)) return list;
             var block = Section(json, key);
             foreach (var line in block.Split('\n'))
@@ -93,7 +93,7 @@ namespace LastDawn.EditorTools.Art
                 var t = line.Trim().TrimEnd(',');
                 if (!t.StartsWith("\"")) continue;
                 var parts = t.Split(':');
-                list.Add((parts[0].Trim().Trim('"'), (int)float.Parse(parts[1].Trim(), System.Globalization.CultureInfo.InvariantCulture)));
+                list.Add((parts[0].Trim().Trim('"'), float.Parse(parts[1].Trim(), System.Globalization.CultureInfo.InvariantCulture)));
             }
             return list;
         }

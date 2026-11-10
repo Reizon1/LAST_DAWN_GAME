@@ -39,14 +39,14 @@ namespace LastDawn.Animation
         {
             if (_health != null) { _health.Damaged += OnDamaged; _health.Died += OnDied; }
             if (_pistol != null) _pistol.Fired += OnAttack;
-            if (_katana != null) _katana.Slashed += OnSlash;
+            if (_katana != null) _katana.SlashStarted += OnSlash;
         }
 
         void OnDisable()
         {
             if (_health != null) { _health.Damaged -= OnDamaged; _health.Died -= OnDied; }
             if (_pistol != null) _pistol.Fired -= OnAttack;
-            if (_katana != null) _katana.Slashed -= OnSlash;
+            if (_katana != null) _katana.SlashStarted -= OnSlash;
         }
 
         void LateUpdate()
@@ -58,6 +58,8 @@ namespace LastDawn.Animation
             animator.SetBool(AnimParams.IsRunningId, motor.IsRunning);
             animator.SetBool(AnimParams.CrouchedId, motor.IsCrouching);
             animator.SetBool(AnimParams.InteractingId, _interactor != null && _interactor.InteractHeld && _interactor.CanInteract);
+            // Solo Alex tiene el parámetro: el arma sigue en alto mientras dispara.
+            if (_pistol != null) animator.SetBool(AnimParams.AimingId, _pistol.IsAiming);
         }
 
         void OnAttack() { if (animator != null) animator.SetTrigger(AnimParams.AttackId); }

@@ -13,10 +13,10 @@
     "alex_interact_loop": 12,
     "alex_interact_end": 5,
     "alex_aim_pistol": 2,
-    "alex_shoot_pistol": 6,
+    "alex_shoot_pistol": 4,
     "alex_shoot_recovery": 3,
-    "alex_shoot_walk": 8,
-    "alex_shoot_run": 8,
+    "alex_shoot_walk": 4,
+    "alex_shoot_run": 4,
     "alex_shoot_jump": 4,
     "alex_shoot_crouch": 3,
     "eva_idle": 35,
@@ -31,9 +31,9 @@
     "eva_interact_start": 8,
     "eva_interact_loop": 12,
     "eva_interact_end": 6,
-    "eva_horizontal_slash": 8,
-    "eva_air_slash": 6,
-    "eva_attack_recovery": 5,
+    "eva_horizontal_slash": 10,
+    "eva_air_slash": 8,
+    "eva_attack_recovery": 6,
     "rat_idle": 10,
     "rat_run": 12,
     "rat_attack": 10,
@@ -47,7 +47,12 @@
     "alex_crouch_start": 7,
     "alex_crouch_end": 5,
     "eva_crouch_start": 8,
-    "eva_crouch_end": 6
+    "eva_crouch_end": 6,
+    "alex_crouch_walk": 8,
+    "alex_aim_hold": 1,
+    "alex_aim_walk": 16,
+    "alex_aim_run": 16,
+    "eva_crouch_walk": 8
   },
   "fps": {
     "alex_idle": 8,
@@ -62,7 +67,7 @@
     "alex_interact_start": 18,
     "alex_interact_loop": 10,
     "alex_interact_end": 18,
-    "alex_aim_pistol": 16,
+    "alex_aim_pistol": 20,
     "alex_shoot_pistol": 20,
     "alex_shoot_recovery": 14,
     "alex_shoot_walk": 16,
@@ -81,8 +86,8 @@
     "eva_interact_start": 18,
     "eva_interact_loop": 10,
     "eva_interact_end": 18,
-    "eva_horizontal_slash": 25,
-    "eva_air_slash": 25,
+    "eva_horizontal_slash": 37.5,
+    "eva_air_slash": 37.5,
     "eva_attack_recovery": 16,
     "rat_idle": 10,
     "rat_run": 18,
@@ -97,7 +102,12 @@
     "alex_crouch_start": 20,
     "alex_crouch_end": 20,
     "eva_crouch_start": 20,
-    "eva_crouch_end": 20
+    "eva_crouch_end": 20,
+    "alex_crouch_walk": 14,
+    "alex_aim_hold": 8,
+    "alex_aim_walk": 14,
+    "alex_aim_run": 22,
+    "eva_crouch_walk": 14
   },
   "events": {
     "alex_shoot_pistol": [
@@ -158,13 +168,13 @@
     ],
     "eva_horizontal_slash": [
       {
-        "frame": 2,
+        "frame": 3,
         "function": "OnSlashFrame"
       }
     ],
     "eva_air_slash": [
       {
-        "frame": 2,
+        "frame": 3,
         "function": "OnSlashFrame"
       }
     ],
@@ -204,6 +214,38 @@
       {
         "frame": 7,
         "function": "OnAttackFrame"
+      }
+    ],
+    "alex_crouch_walk": [
+      {
+        "frame": 0,
+        "function": "OnFootstep"
+      }
+    ],
+    "alex_aim_walk": [
+      {
+        "frame": 0,
+        "function": "OnFootstep"
+      },
+      {
+        "frame": 8,
+        "function": "OnFootstep"
+      }
+    ],
+    "alex_aim_run": [
+      {
+        "frame": 0,
+        "function": "OnFootstep"
+      },
+      {
+        "frame": 8,
+        "function": "OnFootstep"
+      }
+    ],
+    "eva_crouch_walk": [
+      {
+        "frame": 0,
+        "function": "OnFootstep"
       }
     ]
   },
