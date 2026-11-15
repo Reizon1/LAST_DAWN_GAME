@@ -121,7 +121,10 @@ namespace LastDawn.Cinematics
             }
         }
 
-        /// <summary>Marcadores de audio: «Sfx:nombre», «Music:nombre», «Loop:nombre» y «StopLoop:nombre».</summary>
+        /// <summary>
+        /// Marcadores con argumento: audio («Sfx:nombre», «Music:nombre», «Loop:nombre», «StopLoop:nombre») y
+        /// «LoadScene:escena» (continuar en el nivel siguiente: el final del Nivel 1 carga el Nivel 2).
+        /// </summary>
         static void HandleAudio(string name)
         {
             var i = name.IndexOf(':');
@@ -129,6 +132,7 @@ namespace LastDawn.Cinematics
             var arg = name.Substring(i + 1);
             switch (name.Substring(0, i))
             {
+                case "LoadScene": SceneManager.LoadScene(arg); break;
                 case "Sfx": LastDawn.Audio.AudioManager.Play(arg); break;
                 case "Music": LastDawn.Audio.AudioManager.PlayMusic(arg); break;
                 case "Loop": LastDawn.Audio.AudioManager.StartLoop(arg, arg); break;

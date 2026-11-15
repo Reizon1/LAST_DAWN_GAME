@@ -16,6 +16,7 @@ Juego 2D de acción/plataformas, cooperativo local (2 jugadores, mismo teclado).
 
 ## Reglas técnicas
 - Una sola escena continua para el nivel, dividida en 6 sectores (= 6 secciones).
+- Partida continua: `MainMenu` → `Nivel1_Bunker` → `Nivel2_Ciudad` → menú. Cada nivel es una escena autocontenida (sin `DontDestroyOnLoad`); el final del Nivel 1 carga el Nivel 2 con el marcador `LoadScene:Nivel2_Ciudad` (`Docs/INTEGRACION_NIVELES.md`, `GameFlowSetup`).
 - 640×360 de referencia, **32 PPU**, Pixel Perfect Camera, filtro Point, sin compresión, pivote en los pies. Sin rotación/escala no entera de sprites.
 - Excepción: las capas de arte del búnker (`Assets/Art/Nivel1_Bunker/Capas`) son de alta resolución con PPU por familia; ver `Docs/CAPAS_NIVEL1.md`. Se integran con `BunkerArtBuilder` (llamado desde `LevelBuilder.Build`).
 - Excepción: el arte del Nivel 2 (`Assets/Art/Nivel2_Ciudad`) es de alta resolución con PPU por hoja, Slime y Bat a 22,86 PPU y Alfa al doble; lo prepara `Tools/art/prepare_city_art.py` y lo importa `CityArt` (`Assets/Editor/Level2`). La escena se genera con `Last Dawn/Construir nivel 2` (`Level2Builder.Build`).

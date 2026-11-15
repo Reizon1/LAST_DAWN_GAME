@@ -54,7 +54,7 @@ namespace LastDawn.Enemies
         public bool Transformed { get; private set; }
         public bool FightStarted { get; private set; }
         public int Facing { get; private set; } = -1;
-        public Health Health => _health;
+        public Health Health => _health != null ? _health : _health = GetComponent<Health>();
         public AlphaConfig Config => config;
         public string CurrentAnimation { get; private set; } = "IDLE CLOSED";
 

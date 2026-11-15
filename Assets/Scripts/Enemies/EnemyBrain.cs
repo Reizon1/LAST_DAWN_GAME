@@ -33,7 +33,8 @@ namespace LastDawn.Enemies
         public EnemyConfig Config => config;
         public EnemyState State { get; private set; } = EnemyState.Idle;
         public int Facing { get; private set; } = -1;
-        public Health Health => _health;
+        /// <summary>Disponible aunque el enemigo siga desactivado (antes de su Awake, mientras espera a su encuentro).</summary>
+        public Health Health => _health != null ? _health : _health = GetComponent<Health>();
 
         public System.Action<EnemyState> StateChanged;
         public System.Action Struck;

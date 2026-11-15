@@ -33,11 +33,15 @@ namespace LastDawn.Tests.PlayMode
         [UnityTearDown]
         public IEnumerator UnloadMenu()
         {
-            var menu = SceneManager.GetSceneByName(SceneNames.MainMenu);
-            if (!menu.IsValid() || !menu.isLoaded) yield break;
-            var empty = SceneManager.CreateScene("TestEmpty_c" + Time.frameCount);
-            SceneManager.SetActiveScene(empty);
-            yield return SceneManager.UnloadSceneAsync(menu);
+            // El final del Nivel 1 continúa en el Nivel 2: se descargan las dos escenas si quedaron abiertas.
+            foreach (var name in new[] { SceneNames.MainMenu, SceneNames.Level2 })
+            {
+                var scene = SceneManager.GetSceneByName(name);
+                if (!scene.IsValid() || !scene.isLoaded) continue;
+                var empty = SceneManager.CreateScene("TestEmpty_c" + Time.frameCount + name);
+                SceneManager.SetActiveScene(empty);
+                yield return SceneManager.UnloadSceneAsync(scene);
+            }
         }
 
         [UnityTest]
@@ -59,7 +63,7 @@ namespace LastDawn.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator Ending_AfterFinalCoop_RevealsCity_ShowsChapter2_Saves_AndReturnsToMenu()
+        public IEnumerator Ending_AfterFinalCoop_RevealsCity_ShowsChapter2_Saves_AndContinuesIntoLevel2()
         {
             yield return LoadLevel();
             yield return OpenBlastDoor();
@@ -73,8 +77,15 @@ namespace LastDawn.Tests.PlayMode
             Assert.IsTrue(title.IsShown);
             Assert.AreEqual("CAPÍTULO 2 — LA CIUDAD MUERTA", title.Shown);
             Assert.IsTrue(SaveSystem.Load().IsUnlocked(2), "guardado y nivel 2 desbloqueado");
-            yield return new WaitForSeconds(7f);
-            Assert.AreEqual(SceneNames.MainMenu, SceneManager.GetActiveScene().name);
+            var fader = Object.FindFirstObjectByType<ScreenFader>();
+            var darkest = 0f;
+            for (var t = 0f; t < 10f && SceneManager.GetActiveScene().name != SceneNames.Level2; t += Time.deltaTime)
+            {
+                if (fader != null) darkest = Mathf.Max(darkest, fader.Alpha);
+                yield return null;
+            }
+            Assert.Greater(darkest, 0.9f, "fundido a negro antes de cambiar de nivel");
+            Assert.AreEqual(SceneNames.Level2, SceneManager.GetActiveScene().name, "continúa en el Nivel 2 (no vuelve al menú)");
         }
     }
 }

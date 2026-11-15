@@ -134,10 +134,13 @@ namespace LastDawn.EditorTools.Level2
             var motion = hinge.AddComponent<DrivenMotion>();
             motion.Configure(new[] { Vector2.zero }, 100f, 209f);
             hinge.transform.rotation = Quaternion.Euler(0f, 0f, 100f);
-            var station = Station(root.transform, "Desplegar_Rampa", LedgeX - 1.6f, 0f, 2.8f, 2f);
+            // El puesto está delante del pie de la rampa (x = 431,5): la rampa baja frente a los dos y suben por ella sin
+            // quedar atrapados debajo de la pendiente.
+            const float stationX = LedgeX - 8.4f;
+            var station = Station(root.transform, "Desplegar_Rampa", stationX, 0f, 2.8f, 2f);
             var mech = root.AddComponent<CoopDriveMechanism>();
             mech.Configure(new List<Interactable> { station }, motion, c.Mechanisms.rampDeployDuration, false);
-            Builders.CoopBuilder.ProgressBar(root.transform, mech, new Vector3(LedgeX - 1.6f, 2.6f, 0f), 2.4f);
+            Builders.CoopBuilder.ProgressBar(root.transform, mech, new Vector3(stationX, 2.6f, 0f), 2.4f);
         }
 
         /// <summary>
@@ -198,7 +201,8 @@ namespace LastDawn.EditorTools.Level2
             CityKit.Piece(env, "S1_FG_22", 566f, y, CityKit.LayerNear, 4);
             CityKit.Piece(env, "S1_FG_19", 572.4f, y, CityKit.LayerNear, 4);
             CityKit.PieceTop(env, "S1_PG_13", 571.5f, y + 5.7f, CityKit.LayerProps, -1);
-            Encounter(enemies, "S5_Encuentro_Bat2y3", 556f, Bat(c, enemies, 565.4f, y + 2.6f, "Bat_Inferior"), Bat(c, enemies, 571.5f, y + 3.5f, "Bat_Superior"));
+            // Se activan pasado el hueco (556-558,5): ningún picado mientras se salta un abismo.
+            Encounter(enemies, "S5_Encuentro_Bat2y3", 559.5f, Bat(c, enemies, 565.4f, y + 2.6f, "Bat_Inferior"), Bat(c, enemies, 571.5f, y + 3.5f, "Bat_Superior"));
 
             // Tramo 5: combate estratégico entre barreras, un tramo que cede y una barrera que se desprende.
             CityKit.Obstacle(obs, "S1_PG_28", 561.5f, y, new Vector2(1.3f, 0.95f));

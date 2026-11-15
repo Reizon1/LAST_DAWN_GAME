@@ -48,6 +48,7 @@ MonoBehaviour:
     - {fileID: 8983637517222221729}
     - {fileID: -4819035742880578112}
     - {fileID: 1906681681463604703}
+    - {fileID: -6429328717695310824}
 --- !u!114 &-6871238607567193190
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -64,6 +65,21 @@ MonoBehaviour:
   VirtualCamera:
     exposedName: 4feacbb3d960be847b72e226fc07f54f
     defaultValue: {fileID: 0}
+--- !u!114 &-6429328717695310824
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7bf7fcfcae66c664db6899ee335f7bf2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LastDawn.Runtime::LastDawn.Cinematics.CinematicEventMarker
+  m_Time: 19.8
+  eventName: FadeToBlack
+  value: 1.2
 --- !u!114 &-5312357410526353392
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -220,8 +236,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7bf7fcfcae66c664db6899ee335f7bf2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: LastDawn.Runtime::LastDawn.Cinematics.CinematicEventMarker
-  m_Time: 21
-  eventName: ReturnToMenu
+  m_Time: 21.1
+  eventName: LoadScene:Nivel2_Ciudad
   value: 0
 --- !u!114 &3675835570472034651
 MonoBehaviour:

@@ -40,7 +40,8 @@ namespace LastDawn.Enemies
         float _flashUntil;
 
         public BatState State { get; private set; } = BatState.Hanging;
-        public Health Health => _health;
+        /// <summary>Disponible aunque el Bat siga desactivado (antes de su Awake, mientras espera a su encuentro).</summary>
+        public Health Health => _health != null ? _health : _health = GetComponent<Health>();
         public BatConfig Config => config;
         public int Facing { get; private set; } = 1;
 

@@ -22,6 +22,8 @@ namespace LastDawn.EditorTools.Builders
         public const string Folder = "Assets/Timelines";
         public const string IntroPath = Folder + "/Cinematica_Despertar.playable";
         public const string EndingPath = Folder + "/Cinematica_Salida.playable";
+        /// <summary>Último marcador del final del Nivel 1: carga el Nivel 2.</summary>
+        public const string NextLevelEvent = "LoadScene:" + LastDawn.Core.SceneNames.Level2;
         public const float IntroDuration = 12.5f;
         public const float EndingDuration = 21.5f;
 
@@ -148,7 +150,9 @@ namespace LastDawn.EditorTools.Builders
             Marker(t, 6.0, "Music:music_reveal");
             Marker(t, 14.5, "ChapterTitle", 2f);
             Marker(t, 15.0, "CompleteLevel");
-            Marker(t, EndingDuration - 0.5, "ReturnToMenu");
+            // Partida continua: fundido a negro y el Nivel 2 empieza (el ascensor llega a la superficie con la pantalla en negro).
+            Marker(t, EndingDuration - 1.7, "FadeToBlack", 1.2f);
+            Marker(t, EndingDuration - 0.4, NextLevelEvent);
             EditorUtility.SetDirty(t);
             return d;
         }

@@ -179,6 +179,8 @@ namespace LastDawn.Tests.PlayMode
             yield return Until(() => chase.Started, 12f);
             yield return RunBothTo(604f, 15f);
             AssertReached(603f, "escapan del gran derrumbe");
+            // Pueden seguir cayendo desde la calzada rota: se espera a que toquen el suelo de la arena.
+            yield return Until(() => Alex.IsGrounded && Eva.IsGrounded, 3f);
             Assert.Less(Alex.transform.position.y, 1f, "llegan a la arena de Alfa");
         }
     }

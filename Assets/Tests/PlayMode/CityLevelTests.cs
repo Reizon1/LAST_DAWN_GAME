@@ -103,6 +103,19 @@ namespace LastDawn.Tests.PlayMode
         // ---------------------------------------------------------------------------------------- Bat y Slime
 
         [UnityTest]
+        public IEnumerator HiddenEnemies_ExposeTheirHealth_BeforeTheirEncounter()
+        {
+            yield return LoadLevel();
+            // Los Bat y Slime esperan desactivados a su encuentro: su vida debe estar disponible igualmente
+            // (los ganchos de audio se suscriben al empezar el nivel).
+            foreach (var bat in Object.FindObjectsByType<BatBrain>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+                Assert.IsNotNull(bat.Health, bat.name);
+            foreach (var slime in Object.FindObjectsByType<EnemyBrain>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+                Assert.IsNotNull(slime.Health, slime.name);
+            LogAssert.NoUnexpectedReceived();
+        }
+
+        [UnityTest]
         public IEnumerator Bat_WakesDivesAndHurts_ThenDiesAndFalls()
         {
             yield return LoadLevel();
@@ -196,7 +209,7 @@ namespace LastDawn.Tests.PlayMode
             Assert.Greater(mech.Normalized, 0.1f, "avanza mientras empujan los dos");
             yield return HoldCoop(AlexIn, EvaIn, 3f);
             Assert.IsTrue(mech.IsComplete, "queda desplegada");
-            PlaceAt(Alex, 430.5f, 0f);
+            PlaceAt(Alex, x, 0f);
             yield return new WaitForSeconds(0.2f);
             AlexIn.move = 1f;
             yield return Until(() => Alex.transform.position.x > 440f, 6f);
