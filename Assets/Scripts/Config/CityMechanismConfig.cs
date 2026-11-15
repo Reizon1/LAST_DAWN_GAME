@@ -10,8 +10,10 @@ namespace LastDawn.Config
     public class CityMechanismConfig : ScriptableObject
     {
         [Header("Sector 1: ayudar al compañero a subir")]
-        [Tooltip("Altura del apoyo sobre los pies del que ayuda (u): las manos entrelazadas a la altura del pecho.")]
-        [Min(0.1f)] public float boostHeight = 1.4f;
+        [Tooltip("Altura del apoyo sobre los pies del que ayuda (u): sus hombros. Desde ahí un salto normal llega a ~4,1 u.")]
+        [Min(0.1f)] public float boostHeight = 1.6f;
+        [Tooltip("Altura que alcanza quien salta desde el apoyo, medida desde el apoyo (u): el compañero lo aúpa.")]
+        [Min(0.1f)] public float boostJumpHeight = 3.2f;
 
         [Header("Sector 2: empujar el automóvil (los dos a la vez)")]
         [Tooltip("Tiempo empujando los dos para completar el recorrido (s).")]

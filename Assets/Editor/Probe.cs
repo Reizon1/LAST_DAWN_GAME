@@ -168,7 +168,33 @@ namespace LastDawn.EditorTools
             var n = 0;
             foreach (var c in Object.FindObjectsByType<LastDawn.Cinematics.CinematicEvents>(FindObjectsSortMode.None))
                 if (c.IsPlaying) { c.FinishImmediatelyForTests(); n++; }
+            // Nivel 2: llegada a la superficie y secuencias de cámara.
+            foreach (var a in Object.FindObjectsByType<LastDawn.Cinematics.SurfaceArrival>(FindObjectsSortMode.None))
+                if (!a.Done) { a.FinishImmediatelyForTests(); n++; }
+            foreach (var s in Object.FindObjectsByType<LastDawn.Cinematics.CameraSequence>(FindObjectsSortMode.None))
+                if (s.IsPlaying) { s.FinishImmediatelyForTests(); n++; }
             return $"cinemáticas terminadas: {n}";
+        }
+
+        /// <summary>Estado del Nivel 2: Alfa, mecanismos, derrumbes y encuentros activos.</summary>
+        public static string City()
+        {
+            if (!Application.isPlaying) return "NOT PLAYING";
+            var sb = new StringBuilder();
+            foreach (var a in Object.FindObjectsByType<LastDawn.Enemies.AlphaBoss>(FindObjectsSortMode.None))
+                sb.AppendLine($"Alfa: {a.State} anim={a.CurrentAnimation} transformado={a.Transformed} vida={a.Health.Current:F0}/{a.Health.Max:F0} x={a.transform.position.x:F2}");
+            foreach (var m in Object.FindObjectsByType<LastDawn.Interaction.CoopDriveMechanism>(FindObjectsSortMode.None))
+                sb.AppendLine($"{m.name}: progreso={m.Normalized:F2} completo={m.IsComplete} empujando={m.BothHolding}");
+            foreach (var b in Object.FindObjectsByType<LastDawn.Interaction.BeamGate>(FindObjectsSortMode.None))
+                sb.AppendLine($"{b.name}: {b.State} lift={b.Lift:F2} sujeta={b.Held}");
+            foreach (var b in Object.FindObjectsByType<LastDawn.Enemies.BatBrain>(FindObjectsSortMode.None))
+                sb.AppendLine($"{b.name}: {b.State} pos=({b.transform.position.x:F1},{b.transform.position.y:F1}) vida={b.Health.Current:F0}");
+            foreach (var g in Object.FindObjectsByType<LastDawn.Enemies.EnemyGroup>(FindObjectsSortMode.None))
+                if (g.Activated) sb.AppendLine($"{g.name}: activo, despejado={g.Cleared}");
+            foreach (var ch in Object.FindObjectsByType<LastDawn.Hazards.CollapseChase>(FindObjectsSortMode.None))
+                sb.AppendLine($"{ch.name}: empezado={ch.Started} caidos={ch.FallenSegments} terminado={ch.Finished}");
+            sb.Append(State());
+            return sb.ToString();
         }
 
         /// <summary>Estado del puzle del contrapeso (sección 6) y del ascensor.</summary>

@@ -11,7 +11,9 @@ Qué hace:
 4. Enemigos (Slime, Bat y Mimic = Alfa): se copian tal cual, con sus nombres originales.
 5. Opcional: hoja de contactos numerada de cada hoja de piezas para elegirlas (segundo argumento).
 
-Uso: python -I Tools/art/prepare_city_art.py [carpeta_de_contactos]
+6. Grietas de los avisos de derrumbe (FX/FX_Grietas.png), dibujadas por código.
+
+Uso: python -I Tools/art/prepare_city_art.py [carpeta_de_contactos]   (--fx: solo las grietas)
 """
 import json
 import os
@@ -129,7 +131,33 @@ def seamless_far(path, name):
     Image.fromarray(np.clip(out, 0, 255).astype(np.uint8), "RGB").convert("RGBA").save(os.path.join(d, name + ".png"))
 
 
+def cracks():
+    """Grietas para los avisos de derrumbe (FX/FX_Grietas.png, 128x128): líneas quebradas oscuras con borde claro."""
+    rnd = np.random.default_rng(7)
+    img = Image.new("RGBA", (128, 128), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    for _ in range(7):
+        x, y = rnd.uniform(20, 108), rnd.uniform(10, 40)
+        angle = rnd.uniform(1.2, 1.9)
+        for _ in range(9):
+            nx = x + np.cos(angle) * rnd.uniform(6, 13)
+            ny = y + np.sin(angle) * rnd.uniform(6, 13)
+            d.line((x + 1, y, nx + 1, ny), fill=(150, 110, 90, 200), width=1)
+            d.line((x, y, nx, ny), fill=(20, 10, 10, 255), width=2)
+            if rnd.uniform() < 0.3:
+                bx, by = nx + rnd.uniform(-10, 10), ny + rnd.uniform(4, 10)
+                d.line((nx, ny, bx, by), fill=(25, 12, 12, 255), width=1)
+            x, y = nx, ny
+            angle += rnd.uniform(-0.6, 0.6)
+    out = os.path.join(OUT, "FX")
+    os.makedirs(out, exist_ok=True)
+    img.save(os.path.join(out, "FX_Grietas.png"))
+
+
 def main():
+    if "--fx" in sys.argv:
+        cracks()
+        return
     contacts = sys.argv[1] if len(sys.argv) > 1 else None
     report = {}
     for src, short in SHEETS.items():
@@ -153,6 +181,7 @@ def main():
             if f.lower().endswith(".png"):
                 shutil.copy2(os.path.join(SRC, folder, f), os.path.join(dst, f))
 
+    cracks()
     with open(os.path.join(OUT, "Piezas", "piezas.json"), "w", encoding="utf-8") as fh:
         json.dump(report, fh, indent=1)
     print("Listo:", OUT)

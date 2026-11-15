@@ -29,6 +29,8 @@ namespace LastDawn.Hazards
         [SerializeField] CinemachineImpulseSource impulse;
         [Tooltip("Silueta de Alfa entre el polvo (se muestra un momento).")]
         [SerializeField] SpriteRenderer alphaSilhouette;
+        [Tooltip("Si se asigna, empieza al terminar esta secuencia de cámara (la que muestra la autopista debilitándose).")]
+        [SerializeField] LastDawn.Cinematics.CameraSequence startAfter;
 
         public bool Started { get; private set; }
         public bool Finished { get; private set; }
@@ -37,8 +39,9 @@ namespace LastDawn.Hazards
         public event System.Action ChaseFinished;
 
         public void Configure(CityHazardConfig hazardConfig, float activationX, List<Segment> roadSegments,
-            CinemachineImpulseSource impulseSource, SpriteRenderer silhouette)
+            CinemachineImpulseSource impulseSource, SpriteRenderer silhouette, LastDawn.Cinematics.CameraSequence afterSequence = null)
         {
+            startAfter = afterSequence;
             config = hazardConfig;
             triggerX = activationX;
             segments = roadSegments;
@@ -49,11 +52,17 @@ namespace LastDawn.Hazards
         void Awake()
         {
             if (alphaSilhouette != null) alphaSilhouette.color = new Color(0f, 0f, 0f, 0f);
+            if (startAfter != null) startAfter.Finished += Begin;
+        }
+
+        void OnDestroy()
+        {
+            if (startAfter != null) startAfter.Finished -= Begin;
         }
 
         void Update()
         {
-            if (Started || config == null) return;
+            if (Started || config == null || startAfter != null) return;
             foreach (var p in PlayerMotor.Active)
                 if (p.transform.position.x >= triggerX) { Begin(); break; }
         }

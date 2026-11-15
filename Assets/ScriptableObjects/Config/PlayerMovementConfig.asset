@@ -20,6 +20,7 @@ MonoBehaviour:
   airControl: 0.8
   jumpHeight: 2.5
   gravityScale: 3
+  jumpBuffer: 0.1
   maxFallSpeed: 18
   standingHeight: 1.7
   crouchHeight: 1.1

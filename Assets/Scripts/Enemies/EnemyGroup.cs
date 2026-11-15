@@ -27,6 +27,15 @@ namespace LastDawn.Enemies
                 if (e != null) e.gameObject.SetActive(false);
         }
 
+        void Update()
+        {
+            // Además del disparador, por posición: nadie se cuela si entra cayendo o muy rápido.
+            if (Activated) return;
+            var minX = GetComponent<Collider2D>().bounds.min.x;
+            foreach (var p in PlayerMotor.Active)
+                if (p.transform.position.x >= minX) { Activate(); return; }
+        }
+
         void OnTriggerEnter2D(Collider2D other)
         {
             if (Activated || other.GetComponentInParent<PlayerMotor>() == null) return;

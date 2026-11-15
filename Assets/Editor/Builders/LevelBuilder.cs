@@ -178,7 +178,7 @@ namespace LastDawn.EditorTools.Builders
             s6Puzzle.gameObject.AddComponent<LastDawn.Cinematics.PlayDirectorOnCoopComplete>().Configure(s6Puzzle, ending);
         }
 
-        static CinemachineBrain BuildCamera(Transform systems, CameraConfig config, Transform alex, Transform eva, Collider2D bounds)
+        internal static CinemachineBrain BuildCamera(Transform systems, CameraConfig config, Transform alex, Transform eva, Collider2D bounds)
         {
             var camGo = new GameObject("Main Camera") { tag = "MainCamera" };
             var cam = camGo.AddComponent<Camera>();

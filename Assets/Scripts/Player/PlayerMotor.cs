@@ -18,6 +18,7 @@ namespace LastDawn.Player
         float _minX = float.NegativeInfinity, _maxX = float.PositiveInfinity;
         int _lockCount;
         int _controlLocks;
+        float _jumpRequestedAt = float.NegativeInfinity;
 
         public PlayerMovementConfig Config => config;
         public bool IsGrounded { get; private set; }
@@ -91,7 +92,9 @@ namespace LastDawn.Player
 
             UpdateCrouch();
             var move = MovementLocked || _input == null ? 0f : _input.Move;
-            var jump = _input != null && _input.ConsumeJump() && !MovementLocked && !IsCrouching;
+            // La pulsación se conserva un instante (jumpBuffer): si el contacto con el suelo aún se está asentando, no se pierde.
+            if (_input != null && _input.ConsumeJump()) _jumpRequestedAt = Time.time;
+            var jump = Time.time - _jumpRequestedAt <= config.jumpBuffer && !MovementLocked && !IsCrouching;
             // Agachado se puede girar para apuntar hacia el otro lado aunque su velocidad sea 0.
             if (IsCrouching && !MovementLocked && Mathf.Abs(move) > 0.01f) Facing = move > 0f ? 1 : -1;
 
@@ -100,6 +103,7 @@ namespace LastDawn.Player
 
             if (jump && IsGrounded)
             {
+                _jumpRequestedAt = float.NegativeInfinity;
                 v.y = config.JumpVelocity(Mathf.Abs(Physics2D.gravity.y));
                 IsGrounded = false;
                 Jumped?.Invoke();

@@ -1,9 +1,10 @@
 # Last Dawn — reglas fijas del proyecto
 
-Juego 2D de acción/plataformas, cooperativo local (2 jugadores, mismo teclado). Objetivo actual: **Nivel 1 — El búnker** completo y jugable.
+Juego 2D de acción/plataformas, cooperativo local (2 jugadores, mismo teclado). Hechos: **Nivel 1 — El búnker** y **Nivel 2 — La Ciudad Muerta** (`Docs/INFORME_NIVEL2.md`).
 
 ## Fuente de verdad
 - `Docs/Nivel1Bunker.md` (manda en caso de contradicción) > `Docs/DistribucionNivel1.md` (propuestas de blockout) > `Docs/Personajes_Animaciones.md`.
+- Nivel 2: `Docs/NIVEL2/NIVEL2DOCUMENTOMAESTRO.MD` > `Docs/NIVEL2/nivel2sectorN.md` (arte y enemigos originales en `Docs/NIVEL2`, no se tocan).
 - Estados: **DEFINIDO** = tal cual. **PROVISIONAL** = valor de partida en ScriptableObject, ajustable. **PENDIENTE** = no implementar.
 - No inventar mecánicas, enemigos, habilidades ni sistemas. Si algo falta, anotarlo en `Docs/REGISTRO_DECISIONES.md`.
 - Plan y estado de fases: `Docs/PLAN.md`.
@@ -17,6 +18,7 @@ Juego 2D de acción/plataformas, cooperativo local (2 jugadores, mismo teclado).
 - Una sola escena continua para el nivel, dividida en 6 sectores (= 6 secciones).
 - 640×360 de referencia, **32 PPU**, Pixel Perfect Camera, filtro Point, sin compresión, pivote en los pies. Sin rotación/escala no entera de sprites.
 - Excepción: las capas de arte del búnker (`Assets/Art/Nivel1_Bunker/Capas`) son de alta resolución con PPU por familia; ver `Docs/CAPAS_NIVEL1.md`. Se integran con `BunkerArtBuilder` (llamado desde `LevelBuilder.Build`).
+- Excepción: el arte del Nivel 2 (`Assets/Art/Nivel2_Ciudad`) es de alta resolución con PPU por hoja, Slime y Bat a 22,86 PPU y Alfa al doble; lo prepara `Tools/art/prepare_city_art.py` y lo importa `CityArt` (`Assets/Editor/Level2`). La escena se genera con `Last Dawn/Construir nivel 2` (`Level2Builder.Build`).
 - Excepción: Alex y Eva usan su arte definitivo (40 px de alto) a 22,86 PPU para medir 1,75 u, en lienzo de 96×64. Hojas generadas por `Tools/art/import_characters.py` desde `Tools/art/source/personajes`; ver «Integración del arte definitivo» en `Docs/Personajes_Animaciones.md`.
 - Input System: un Action Map por jugador en el mismo teclado, reasignable. Alex = J1 (A/D mover, Espacio saltar, F disparar, E interactuar, S agacharse), Eva = J2 (←/→, Enter, L, Mayús der., ↓). Esc = pausa. Sin mandos.
 - Cámara compartida Cinemachine; separación máx. = ancho visible (20 u); encuadre fijo en puzles y ascensor.

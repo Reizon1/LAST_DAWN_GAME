@@ -35,6 +35,8 @@ namespace LastDawn.Enemies
         [SerializeField] BoxCollider2D body;
         [Tooltip("Límites horizontales de la arena (u).")]
         [SerializeField] float arenaMinX, arenaMaxX;
+        [Tooltip("Color base del sprite (el arte original es muy claro para la luz del atardecer).")]
+        [SerializeField] Color baseColor = Color.white;
 
         Rigidbody2D _rb;
         Health _health;
@@ -64,8 +66,10 @@ namespace LastDawn.Enemies
         public event System.Action Defeated;
         public event System.Action<float> Attacked;
 
-        public void Configure(AlphaConfig alphaConfig, Animator anim, SpriteRenderer spriteRenderer, BoxCollider2D bodyCollider, float minX, float maxX)
+        public void Configure(AlphaConfig alphaConfig, Animator anim, SpriteRenderer spriteRenderer, BoxCollider2D bodyCollider, float minX, float maxX,
+            Color? tint = null)
         {
+            baseColor = tint ?? Color.white;
             config = alphaConfig;
             animator = anim;
             sprite = spriteRenderer;
@@ -230,7 +234,7 @@ namespace LastDawn.Enemies
             if (sprite == null) return;
             // Los fotogramas originales miran a la derecha.
             sprite.flipX = Facing < 0;
-            sprite.color = Time.time < _flashUntil ? new Color(1f, 0.5f, 0.5f) : Color.white;
+            sprite.color = Time.time < _flashUntil ? new Color(1f, 0.5f, 0.5f) : baseColor;
         }
 
         float Chance2() => Transformed ? config.transformedAttack2Chance : config.attack2Chance;

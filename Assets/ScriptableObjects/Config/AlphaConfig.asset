@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bab65cdfd03c5047a00c45df5281ce6, type: 3}
+  m_Name: AlphaConfig
+  m_EditorClassIdentifier: LastDawn.Runtime::LastDawn.Config.AlphaConfig
+  maxHealth: 800
+  transformAtHealth: 0.5
+  activationRange: 6
+  revealHold: 0.8
+  walkSpeed: 1.6
+  transformedWalkSpeed: 2.6
+  idleTime: 0.9
+  transformedIdleTime: 0.45
+  attack1Range: 3
+  attack1Damage: 18
+  attack1HitTime: 0.5
+  attack2PreferredRange: 6
+  attack2Damage: 25
+  attack2Windup: 0.35
+  chargeSpeed: 7.5
+  chargeDuration: 0.55
+  chargeHitRadius: 1.6
+  attackCooldown: 1.4
+  transformedAttackCooldown: 0.7
+  attack2Chance: 0.35
+  transformedAttack2Chance: 0.55
+  hurtCooldown: 2.5
+  hurtThreshold: 40
+  colliderSize: {x: 2.6, y: 2.6}
+  hitHeight: 2.6

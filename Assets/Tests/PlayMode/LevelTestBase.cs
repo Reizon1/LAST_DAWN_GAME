@@ -24,9 +24,15 @@ namespace LastDawn.Tests.PlayMode
                 LastDawn.Core.SaveSystem.PathOverride = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "lastdawn_it.json");
         }
 
+        /// <summary>Escena que cargan las pruebas (el Nivel 2 la sustituye).</summary>
+        protected virtual string SceneName => "Nivel1_Bunker";
+
+        /// <summary>Termina las cinemáticas propias de la escena (el Nivel 2 añade las suyas).</summary>
+        protected virtual void SkipSceneCinematics() { }
+
         protected IEnumerator LoadLevel()
         {
-            SceneManager.LoadScene("Nivel1_Bunker");
+            SceneManager.LoadScene(SceneName);
             yield return null;
             yield return null;
             Alex = GameObject.Find("Alex").GetComponent<PlayerMotor>();
@@ -36,6 +42,7 @@ namespace LastDawn.Tests.PlayMode
             // La cinemática del despertar bloquea el control; en las pruebas se termina al instante.
             foreach (var c in Object.FindObjectsByType<LastDawn.Cinematics.CinematicEvents>(FindObjectsSortMode.None))
                 if (c.IsPlaying) c.FinishImmediatelyForTests();
+            SkipSceneCinematics();
             yield return new WaitForFixedUpdate();
         }
 
@@ -65,7 +72,7 @@ namespace LastDawn.Tests.PlayMode
         public IEnumerator UnloadLevel()
         {
             Time.timeScale = 1f;
-            var level = SceneManager.GetSceneByName("Nivel1_Bunker");
+            var level = SceneManager.GetSceneByName(SceneName);
             if (!level.IsValid() || !level.isLoaded) yield break;
             var empty = SceneManager.CreateScene("TestEmpty_" + Time.frameCount);
             SceneManager.SetActiveScene(empty);

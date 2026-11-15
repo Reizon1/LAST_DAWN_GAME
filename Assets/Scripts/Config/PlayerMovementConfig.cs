@@ -23,6 +23,8 @@ namespace LastDawn.Config
         [Min(0f)] public float jumpHeight = 2.5f;
         [Tooltip("Escala de gravedad del Rigidbody2D.")]
         [Min(0.01f)] public float gravityScale = 3f;
+        [Tooltip("Margen para pulsar saltar justo antes de tocar el suelo o mientras el contacto se asienta (s).")]
+        [Min(0f)] public float jumpBuffer = 0.1f;
         [Tooltip("Velocidad máxima de caída (u/s).")]
         [Min(0f)] public float maxFallSpeed = 18f;
 

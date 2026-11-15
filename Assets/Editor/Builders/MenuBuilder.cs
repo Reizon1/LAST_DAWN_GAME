@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using LastDawn.Combat;
 using LastDawn.UI;
 using UnityEditor;
@@ -120,8 +121,10 @@ namespace LastDawn.EditorTools.Builders
             var canvas = UIBuilder.Canvas("UI_MenuPrincipal", 0);
             UIBuilder.Label(UIBuilder.Rect(canvas.transform, "Titulo", new Vector2(0, 0.62f), new Vector2(1, 0.9f), Vector2.zero, Vector2.zero),
                 "Texto", "LAST DAWN", 36, TextAnchor.MiddleCenter, Title);
-            var box = UIBuilder.Rect(canvas.transform, "ListaPrincipal", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-100, -80), new Vector2(100, 20));
-            var list = Options(box, new[] { "Jugar", "Opciones", "Controles", "Salir" }, 0, out _);
+            var box = UIBuilder.Rect(canvas.transform, "ListaPrincipal", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-100, -100), new Vector2(100, 20));
+            var list = Options(box, new[] { "Jugar", "Nivel 2", "Opciones", "Controles", "Salir" }, 0, out _);
+            var hint = UIBuilder.Label(UIBuilder.Rect(canvas.transform, "AvisoNivel2", new Vector2(0, 0.08f), new Vector2(1, 0.18f), Vector2.zero, Vector2.zero),
+                "Texto", "Completa el Nivel 1 para desbloquear el Nivel 2", 12, TextAnchor.MiddleCenter, new Color(1f, 0.7f, 0.5f));
 
             var controls = UIBuilder.Panel(canvas.transform, "Controles", Vector2.zero, Vector2.one, new Vector2(40, 30), new Vector2(-40, -30), PanelColor);
             var label = UIBuilder.Label(controls.transform, "Tabla", ControlsText, 12, TextAnchor.MiddleCenter, Color.white);
@@ -129,7 +132,7 @@ namespace LastDawn.EditorTools.Builders
 
             var menu = canvas.gameObject.AddComponent<MainMenu>();
             var options = OptionsPanel(canvas.transform);
-            menu.Configure(Actions(), list, controls.gameObject, options);
+            menu.Configure(Actions(), list, controls.gameObject, options, hint);
 
             EditorSceneManager.SaveScene(scene, MainMenuScenePath);
             return "Menú guardado en " + MainMenuScenePath;
@@ -142,7 +145,10 @@ namespace LastDawn.EditorTools.Builders
             {
                 new EditorBuildSettingsScene(MainMenuScenePath, true),
                 new EditorBuildSettingsScene(LevelBuilder.ScenePath, true),
-            };
+                // El Nivel 2 se añade si ya se ha construido (Last Dawn/Construir nivel 2).
+            }.Concat(System.IO.File.Exists(Level2.Level2Builder.ScenePath)
+                ? new[] { new EditorBuildSettingsScene(Level2.Level2Builder.ScenePath, true) }
+                : new EditorBuildSettingsScene[0]).ToArray();
         }
     }
 }
