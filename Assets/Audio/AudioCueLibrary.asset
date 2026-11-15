@@ -251,3 +251,80 @@ MonoBehaviour:
     volume: 0.6
     pitchVariance: 0
     loop: 1
+  - name: creak
+    clips:
+    - {fileID: 8300000, guid: be76063b635926c4dbe95ac78e0a4e71, type: 3}
+    channel: 0
+    volume: 0.7
+    pitchVariance: 0.15
+    loop: 0
+  - name: alpha_roar
+    clips:
+    - {fileID: 8300000, guid: d551172f7a18a32408d3bd237fcfa342, type: 3}
+    channel: 0
+    volume: 1
+    pitchVariance: 0.05
+    loop: 0
+  - name: alpha_impact
+    clips:
+    - {fileID: 8300000, guid: 06b8f4e5b3be84b4f95eb149b0c1ded3, type: 3}
+    channel: 0
+    volume: 1
+    pitchVariance: 0.08
+    loop: 0
+  - name: alpha_attack
+    clips:
+    - {fileID: 8300000, guid: c9be262864ff29d4b808a76ee4ff782b, type: 3}
+    channel: 0
+    volume: 0.9
+    pitchVariance: 0.1
+    loop: 0
+  - name: slime_attack
+    clips:
+    - {fileID: 8300000, guid: 71a09b07893d16247b69ba50d1077a58, type: 3}
+    channel: 0
+    volume: 0.6
+    pitchVariance: 0.15
+    loop: 0
+  - name: bat_screech
+    clips:
+    - {fileID: 8300000, guid: 1bd10016fa4755f4185f061374a2000a, type: 3}
+    channel: 0
+    volume: 0.5
+    pitchVariance: 0.15
+    loop: 0
+  - name: car_push
+    clips:
+    - {fileID: 8300000, guid: cda2b6cf3808e324b9ecdc4661e4df7d, type: 3}
+    channel: 0
+    volume: 0.6
+    pitchVariance: 0.05
+    loop: 0
+  - name: metal_ramp
+    clips:
+    - {fileID: 8300000, guid: b49f0116d1cb7c8418e68a14ea1a7f28, type: 3}
+    channel: 0
+    volume: 0.8
+    pitchVariance: 0.05
+    loop: 0
+  - name: city_wind
+    clips:
+    - {fileID: 8300000, guid: df005accc54293349ad345f529371707, type: 3}
+    channel: 1
+    volume: 0.4
+    pitchVariance: 0
+    loop: 1
+  - name: music_city
+    clips:
+    - {fileID: 8300000, guid: 72554c398ad778b41a0decb8ea32da0d, type: 3}
+    channel: 2
+    volume: 0.55
+    pitchVariance: 0
+    loop: 1
+  - name: music_boss
+    clips:
+    - {fileID: 8300000, guid: 599486048f798d8458cd3c530b20c36b, type: 3}
+    channel: 2
+    volume: 0.65
+    pitchVariance: 0
+    loop: 1

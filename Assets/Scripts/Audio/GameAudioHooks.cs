@@ -49,8 +49,11 @@ namespace LastDawn.Audio
             {
                 var brain = e;
                 var isRat = brain.Config != null && brain.Config.lungeSpeed <= 0f;
-                brain.Struck += () => AudioManager.Play(isRat ? "rat_bite" : "hit_flesh", brain.transform.position);
-                brain.StateChanged += s => { if (s == EnemyState.Attack && !isRat) AudioManager.Play("roach_charge", brain.transform.position); };
+                // Sonidos propios del enemigo (Slime, Nivel 2) o, si no tiene, los de la rata o la cucaracha.
+                var strike = brain.Config != null && !string.IsNullOrEmpty(brain.Config.strikeSound) ? brain.Config.strikeSound : isRat ? "rat_bite" : "hit_flesh";
+                var attack = brain.Config != null && !string.IsNullOrEmpty(brain.Config.attackSound) ? brain.Config.attackSound : isRat ? "" : "roach_charge";
+                brain.Struck += () => AudioManager.Play(strike, brain.transform.position);
+                brain.StateChanged += s => { if (s == EnemyState.Attack && attack.Length > 0) AudioManager.Play(attack, brain.transform.position); };
                 var h = brain.GetComponent<Health>();
                 h.Damaged += _ => AudioManager.Play(h.IsDead ? "enemy_death" : "enemy_hurt", brain.transform.position);
             }

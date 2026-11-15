@@ -44,5 +44,11 @@ namespace LastDawn.Config
 
         [Header("Cuerpo (lienzo del sprite: rata 48×32 px, cucaracha 64×40 px)")]
         public Vector2 colliderSize = new Vector2(1.3f, 0.7f);
+
+        [Header("Sonidos propios (vacío = los de la rata o la cucaracha según la embestida)")]
+        [Tooltip("Al empezar el ataque.")]
+        public string attackSound = "";
+        [Tooltip("Al conectar el golpe.")]
+        public string strikeSound = "";
     }
 }

@@ -21,10 +21,13 @@ namespace LastDawn.UI
             if (label != null) label.gameObject.SetActive(false);
         }
 
-        public void Show(float fadeDuration)
+        public void Show(float fadeDuration) => Show(Text, fadeDuration);
+
+        /// <summary>Muestra otro título (cierre del Nivel 2).</summary>
+        public void Show(string title, float fadeDuration)
         {
             IsShown = true;
-            label.text = Text;
+            label.text = title;
             label.gameObject.SetActive(true);
             StartCoroutine(FadeIn(Mathf.Max(0.01f, fadeDuration)));
         }

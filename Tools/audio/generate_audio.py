@@ -8,6 +8,7 @@ import math
 import os
 import random
 import struct
+import sys
 import wave
 
 import numpy as np
@@ -224,8 +225,75 @@ def music():
     save("music_menu", mix(0.5 * lowpass(osc("saw", 55, d), 0.03), 0.5 * arp), folder="Music", gain=0.55)
 
 
+def city():
+    """Nivel 2 (La Ciudad Muerta): crujidos, criaturas, mecanismos, viento y música. No toca los sonidos del Nivel 1."""
+    d = 0.6
+    t = t_axis(d)
+    groan = osc("saw", 95 + 25 * np.sin(2 * math.pi * 7 * t) + slide(0, -30, d), d) * env(d, 0.05, release=0.25)
+    crackle = osc("noise", 5000, d) * (rng.uniform(0, 1, int(SR * d)) > 0.85) * env(d, 0.01, release=0.3)
+    save("creak", mix(lowpass(groan, 0.12), 0.5 * crackle), gain=0.7)
+    d = 1.5
+    t = t_axis(d)
+    growl = osc("saw", slide(78, 52, d) + 6 * np.sin(2 * math.pi * 11 * t), d) * env(d, 0.08, release=0.6)
+    rasp = lowpass(osc("noise", 1800, d), 0.12) * env(d, 0.05, release=0.6)
+    save("alpha_roar", mix(lowpass(growl, 0.2), 0.7 * rasp, 0.3 * osc("square", slide(160, 90, d), d, 0.3) * env(d, 0.1, release=0.5)), gain=0.9)
+    d = 0.6
+    save("alpha_impact", mix(osc("sine", slide(70, 28, d), d) * env(d, 0.001, release=0.5),
+                             lowpass(osc("noise", 1500, d), 0.1) * env(d, 0.001, decay=0.15, sustain=0.3, release=0.4)), gain=0.95)
+    d = 0.3
+    save("alpha_attack", mix(osc("noise", slide(3000, 600, d), d) * env(d, 0.002, release=0.2),
+                             0.7 * osc("saw", slide(220, 90, d), d) * env(d, 0.002, release=0.2)))
+    d = 0.25
+    save("slime_attack", mix(osc("sine", slide(300, 120, d), d) * env(d, 0.005, release=0.15),
+                             0.6 * lowpass(osc("noise", 900, d), 0.15) * env(d, 0.005, release=0.15)), gain=0.6)
+    d = 0.3
+    t = t_axis(d)
+    save("bat_screech", osc("square", 2100 + 400 * np.sin(2 * math.pi * 40 * t), d, 0.3) * env(d, 0.005, release=0.15), gain=0.35)
+    d = 1.0
+    t = t_axis(d)
+    scrape = lowpass(highpass(osc("noise", 2500, d), 0.2), 0.3) * (0.7 + 0.3 * np.sin(2 * math.pi * 6 * t))
+    save("car_push", scrape * env(d, 0.05, release=0.05), gain=0.5)
+    d = 0.9
+    save("metal_ramp", mix(osc("square", slide(180, 120, d), d, 0.2) * env(d, 0.01, release=0.4),
+                           0.5 * highpass(osc("noise", 6000, 0.12), 0.4) * env(0.12, 0.001, release=0.1)), gain=0.6)
+    d = 4.0
+    t = t_axis(d)
+    wind = lowpass(osc("noise", 900, d), 0.03) * (0.6 + 0.4 * np.sin(2 * math.pi * t / 4))
+    save("city_wind", wind, folder="Ambience", gain=0.5)
+    # Música de la ciudad: dron cálido y arpegio lento y triste (16 s, en bucle).
+    d = 16.0
+    drone = lowpass(0.6 * osc("saw", 73.4, d) + 0.4 * osc("saw", 73.9, d), 0.03)
+    arp = np.concatenate([osc("tri", f, 0.5) * env(0.5, 0.02, release=0.35)
+                          for f in [293.7, 349.2, 440, 349.2, 261.6, 329.6, 392, 329.6] * 4])
+    save("music_city", mix(drone, 0.35 * arp[:len(drone)], 0.1 * lowpass(osc("noise", 300, d), 0.01)), folder="Music", gain=0.55)
+    # Música del jefe: bajo agresivo a 144 ppm, golpes y disonancia (8 s).
+    d = 8.0
+    beat = 60 / 144
+    bass = np.zeros(int(SR * d))
+    notes = [46.2, 46.2, 49, 43.7]
+    for k, start in enumerate(np.arange(0, d, beat / 2)):
+        seg = osc("saw", notes[(k // 4) % 4], beat / 2) * env(beat / 2, 0.002, release=0.06)
+        i = int(start * SR)
+        bass[i:i + len(seg)] += seg[:len(bass[i:i + len(seg)])]
+    kick = np.zeros_like(bass)
+    for start in np.arange(0, d, beat):
+        seg = osc("sine", slide(150, 35, 0.18), 0.18) * env(0.18, 0.001, release=0.12)
+        i = int(start * SR)
+        kick[i:i + len(seg)] += seg[:len(kick[i:i + len(seg)])]
+    stab = np.zeros_like(bass)
+    for start in np.arange(0, d, beat * 4):
+        seg = chord((185, 196, 277), 0.3, "square") * env(0.3, 0.002, release=0.2)
+        i = int(start * SR)
+        stab[i:i + len(seg)] += seg[:len(stab[i:i + len(seg)])]
+    save("music_boss", mix(lowpass(bass, 0.12), kick, 0.25 * stab), folder="Music", gain=0.65)
+
+
 if __name__ == "__main__":
+    if "--city" in sys.argv:
+        city()
+        raise SystemExit(0)
     sfx()
     music()
+    city()
     count = sum(len(f) for _, _, f in os.walk(OUT))
     print(f"Audio generado en {OUT}: {count} archivos")

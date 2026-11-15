@@ -22,6 +22,12 @@ namespace LastDawn.EditorTools
                 BunkerLayers.ApplyImportSettings(importer, assetPath);
                 return;
             }
+            // Nivel 2: alta resolución con PPU por hoja y enemigos con su propio corte.
+            if (assetPath.StartsWith(Level2.CityArt.Root))
+            {
+                Level2.CityArt.ApplyImportSettings(importer, assetPath);
+                return;
+            }
 
             importer.textureType = TextureImporterType.Sprite;
             importer.spriteImportMode = assetPath.Contains("/Sheets/") ? SpriteImportMode.Multiple : SpriteImportMode.Single;

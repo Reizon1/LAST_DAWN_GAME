@@ -37,6 +37,13 @@ namespace LastDawn.EditorTools.AudioTools
             ("alarm", AudioChannel.Ambience, 0.35f, 0f, true), ("elevator_hum", AudioChannel.Ambience, 0.6f, 0f, true),
             ("music_bunker", AudioChannel.Music, 0.6f, 0f, true), ("music_collapse", AudioChannel.Music, 0.6f, 0f, true),
             ("music_reveal", AudioChannel.Music, 0.7f, 0f, true), ("music_menu", AudioChannel.Music, 0.6f, 0f, true),
+            // Nivel 2 (Tools/audio/generate_audio.py --city).
+            ("creak", AudioChannel.Sfx, 0.7f, 0.15f, false), ("alpha_roar", AudioChannel.Sfx, 1f, 0.05f, false),
+            ("alpha_impact", AudioChannel.Sfx, 1f, 0.08f, false), ("alpha_attack", AudioChannel.Sfx, 0.9f, 0.1f, false),
+            ("slime_attack", AudioChannel.Sfx, 0.6f, 0.15f, false), ("bat_screech", AudioChannel.Sfx, 0.5f, 0.15f, false),
+            ("car_push", AudioChannel.Sfx, 0.6f, 0.05f, false), ("metal_ramp", AudioChannel.Sfx, 0.8f, 0.05f, false),
+            ("city_wind", AudioChannel.Ambience, 0.4f, 0f, true),
+            ("music_city", AudioChannel.Music, 0.55f, 0f, true), ("music_boss", AudioChannel.Music, 0.65f, 0f, true),
         };
 
         public class Result
