@@ -44,6 +44,9 @@ namespace LastDawn.Tests.EditMode
             Assert.LessOrEqual(fade.time + fade.Value, load.time + 0.01, "el fundido termina antes de cargar");
             Assert.Less(markers.First(m => m.EventName == "CompleteLevel").time, load.time, "se guarda antes de cambiar de nivel");
             Assert.Less(load.time, timeline.duration + 0.01, "dentro de la cinemática");
+            Assert.LessOrEqual(load.time, 7.0, "tras cruzar la puerta se pasa enseguida a la ciudad del Nivel 2");
+            Assert.IsFalse(markers.Any(m => m.EventName == "ChapterTitle"), "el título del capítulo se muestra en el Nivel 2");
+            Assert.Less(markers.First(m => m.EventName == "PlayersAtExit").time, load.time, "los dos salen por la puerta antes");
         }
 
         static IEnumerable<string> LevelScenes() => new[] { LevelBuilder.ScenePath, Level2Builder.ScenePath };

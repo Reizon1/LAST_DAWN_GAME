@@ -32,29 +32,15 @@ namespace LastDawn.EditorTools
             var markers = timeline.markerTrack != null ? timeline.markerTrack.GetMarkers().OfType<CinematicEventMarker>().ToList() : null;
             if (markers == null || markers.Count == 0) return "La cinemática final no tiene marcadores";
 
-            if (markers.Any(m => m.EventName == CinematicBuilder.NextLevelEvent))
-            {
-                log.AppendLine("El final del Nivel 1 ya carga el Nivel 2");
-            }
-            else
-            {
-                var back = markers.FirstOrDefault(m => m.EventName == "ReturnToMenu");
-                if (back != null)
-                {
-                    back.Set(CinematicBuilder.NextLevelEvent, 0f);
-                    back.time = CinematicBuilder.EndingDuration - 0.4;
-                }
-                else
-                {
-                    timeline.markerTrack.CreateMarker<CinematicEventMarker>(CinematicBuilder.EndingDuration - 0.4).Set(CinematicBuilder.NextLevelEvent, 0f);
-                }
-                log.AppendLine("Final del Nivel 1: «ReturnToMenu» → «" + CinematicBuilder.NextLevelEvent + "»");
-            }
-            if (!markers.Any(m => m.EventName == "FadeToBlack" && m.time > CinematicBuilder.EndingDuration - 3.0))
-            {
-                timeline.markerTrack.CreateMarker<CinematicEventMarker>(CinematicBuilder.EndingDuration - 1.7).Set("FadeToBlack", 1.2f);
-                log.AppendLine("Añadido el fundido a negro antes de cargar el Nivel 2");
-            }
+            // Se retiran la revelación propia del Nivel 1 (música, título) y el antiguo cierre; se ponen guardado, fundido y
+            // carga del Nivel 2 justo después de que los dos crucen la puerta.
+            string[] replaced = { "Music:music_reveal", "ChapterTitle", "CompleteLevel", "FadeToBlack", "ReturnToMenu", CinematicBuilder.NextLevelEvent };
+            foreach (var m in markers.Where(m => replaced.Contains(m.EventName)))
+                timeline.markerTrack.DeleteMarker(m);
+            timeline.markerTrack.CreateMarker<CinematicEventMarker>(CinematicBuilder.CompleteAt).Set("CompleteLevel", 0f);
+            timeline.markerTrack.CreateMarker<CinematicEventMarker>(CinematicBuilder.FadeAt).Set("FadeToBlack", CinematicBuilder.FadeDuration);
+            timeline.markerTrack.CreateMarker<CinematicEventMarker>(CinematicBuilder.LoadAt).Set(CinematicBuilder.NextLevelEvent, 0f);
+            log.AppendLine($"Final del Nivel 1: puerta → guardado ({CinematicBuilder.CompleteAt} s) → fundido ({CinematicBuilder.FadeAt} s) → Nivel 2 ({CinematicBuilder.LoadAt} s)");
             EditorUtility.SetDirty(timeline);
             AssetDatabase.SaveAssets();
 

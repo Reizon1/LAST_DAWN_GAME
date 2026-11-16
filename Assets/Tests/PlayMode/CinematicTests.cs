@@ -63,7 +63,7 @@ namespace LastDawn.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator Ending_AfterFinalCoop_RevealsCity_ShowsChapter2_Saves_AndContinuesIntoLevel2()
+        public IEnumerator Ending_AfterFinalCoop_OpensTheDoor_Saves_AndContinuesIntoLevel2()
         {
             yield return LoadLevel();
             yield return OpenBlastDoor();
@@ -71,12 +71,10 @@ namespace LastDawn.Tests.PlayMode
             var ending = GameObject.Find("Cinematica_Salida").GetComponent<CinematicEvents>();
             Assert.IsTrue(ending.IsPlaying, "empieza la cinemática de apertura");
             Assert.IsFalse(Alex.ControlEnabled, "se interrumpe el control");
-            var title = Object.FindFirstObjectByType<ChapterTitle>();
-            yield return new WaitForSeconds(16f);
+            // Se abre la puerta, salen los dos y, sin revelación propia en el Nivel 1, la partida sigue en la ciudad.
+            yield return new WaitForSeconds(4.5f);
             Assert.IsTrue(GameObject.Find("PuertaBlindada_Superficie").GetComponent<LastDawn.Environment.BlastDoor>().IsOpen);
-            Assert.IsTrue(title.IsShown);
-            Assert.AreEqual("CAPÍTULO 2 — LA CIUDAD MUERTA", title.Shown);
-            Assert.IsTrue(SaveSystem.Load().IsUnlocked(2), "guardado y nivel 2 desbloqueado");
+            Assert.IsFalse(Object.FindFirstObjectByType<ChapterTitle>().IsShown, "el título del capítulo se ve ya en el Nivel 2");
             var fader = Object.FindFirstObjectByType<ScreenFader>();
             var darkest = 0f;
             for (var t = 0f; t < 10f && SceneManager.GetActiveScene().name != SceneNames.Level2; t += Time.deltaTime)
@@ -86,6 +84,7 @@ namespace LastDawn.Tests.PlayMode
             }
             Assert.Greater(darkest, 0.9f, "fundido a negro antes de cambiar de nivel");
             Assert.AreEqual(SceneNames.Level2, SceneManager.GetActiveScene().name, "continúa en el Nivel 2 (no vuelve al menú)");
+            Assert.IsTrue(SaveSystem.Load().IsUnlocked(2), "guardado y nivel 2 desbloqueado");
         }
     }
 }

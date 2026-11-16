@@ -135,6 +135,8 @@ namespace LastDawn.Tests.PlayMode
                         done = false;
                     }
 
+                    // Persiguiendo a un enemigo no se camina hacia un hueco (un Bat puede volar sobre un abismo).
+                    if (enemy != null && move != 0f && m.IsGrounded && GapToward(m, Mathf.Sign(move))) move = 0f;
                     if (i == 0 && enemy == null) inputs[i].crouchHeld = false;
                     inputs[i].move = move;
                     stuck[i] = move != 0f && m.HorizontalSpeed < 0.5f && m.ControlEnabled ? stuck[i] + Time.deltaTime : 0f;
@@ -153,6 +155,13 @@ namespace LastDawn.Tests.PlayMode
             }
             AlexIn.move = EvaIn.move = 0f;
             Failure = $"{stage}: tiempo agotado ({Where()})";
+        }
+
+        static bool GapToward(PlayerMotor m, float dir)
+        {
+            var origin = (Vector2)m.transform.position + new Vector2(0.9f * dir, 0.5f);
+            // Solo cuenta como hueco una caída de más de 3 u (abismos), no bajar de un coche o de un escalón.
+            return Physics2D.Raycast(origin, Vector2.down, 3.5f, Layer.Mask(Layer.Ground)).collider == null;
         }
 
         static bool BatNear(PlayerMotor m, float distance) =>
@@ -259,11 +268,8 @@ namespace LastDawn.Tests.PlayMode
             var ending = GameObject.Find("Cinematica_Salida").GetComponent<CinematicEvents>();
             Assert.IsTrue(ending.IsPlaying, "cinemática de apertura");
 
-            // 8. Revelación, título y guardado.
-            var title = Object.FindFirstObjectByType<ChapterTitle>();
-            for (var t = 0f; t < 25f && !title.IsShown; t += Time.deltaTime) yield return null;
-            Assert.AreEqual("CAPÍTULO 2 — LA CIUDAD MUERTA", title.Shown);
-            yield return new WaitForSeconds(1f);
+            // 8. Salida por la puerta y guardado (la ciudad y el título se ven ya en el Nivel 2).
+            for (var t = 0f; t < 10f && !SaveSystem.Load().IsCompleted(1); t += Time.deltaTime) yield return null;
             Assert.IsTrue(SaveSystem.Load().IsCompleted(1), "progreso guardado");
             Assert.IsTrue(SaveSystem.Load().IsUnlocked(2), "nivel 2 desbloqueado");
         }
@@ -282,13 +288,20 @@ namespace LastDawn.Tests.PlayMode
             Assert.AreEqual(1, Object.FindObjectsByType<LevelFlow>(FindObjectsSortMode.None).Length, "un solo flujo de nivel");
             Assert.AreEqual(1, Object.FindObjectsByType<AudioListener>(FindObjectsSortMode.None).Length, "un solo AudioListener");
             var arrival = Object.FindFirstObjectByType<SurfaceArrival>();
-            for (var t = 0f; t < 20f && !arrival.Done; t += Time.deltaTime) yield return null;
-            Assert.IsTrue(arrival.Done, "llegada a la superficie y panorámica");
+            var title = Object.FindFirstObjectByType<ChapterTitle>();
+            var shownTitle = "";
+            for (var t = 0f; t < 20f && !arrival.Done; t += Time.deltaTime)
+            {
+                if (title.IsShown) shownTitle = title.Shown;
+                yield return null;
+            }
+            Assert.IsTrue(arrival.Done, "salida del búnker y panorámica de la ciudad");
+            Assert.AreEqual("CAPÍTULO 2 — LA CIUDAD MUERTA", shownTitle, "título del capítulo sobre la ciudad");
             yield return new WaitForSeconds(0.3f);
             Assert.IsTrue(Alex.ControlEnabled && Eva.ControlEnabled, "control devuelto en el sector 1");
             Assert.IsTrue(Alex.IsGrounded && Eva.IsGrounded, "los dos de pie en el suelo");
-            Assert.That(Alex.transform.position.x, Is.InRange(1f, 6f), "Alex en la salida del ascensor");
-            Assert.That(Eva.transform.position.x, Is.InRange(1f, 6f), "Eva en la salida del ascensor");
+            Assert.That(Alex.transform.position.x, Is.InRange(1f, 6f), "Alex junto a la puerta del búnker");
+            Assert.That(Eva.transform.position.x, Is.InRange(1f, 6f), "Eva junto a la puerta del búnker");
             Assert.AreEqual(Alex.GetComponent<Health>().Max, Alex.GetComponent<Health>().Current, "cada nivel empieza con la vida completa");
             var fader = Object.FindFirstObjectByType<ScreenFader>();
             Assert.Less(fader.Alpha, 0.05f, "sin pantalla negra");

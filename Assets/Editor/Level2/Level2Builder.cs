@@ -178,8 +178,8 @@ namespace LastDawn.EditorTools.Level2
         }
 
         /// <summary>
-        /// Llegada a la superficie (sector 1, tramo 1): pantalla en negro mientras llega el ascensor, fundido y una
-        /// panorámica de la ciudad destruida; después recuperan el control.
+        /// Llegada a la superficie (sector 1, tramo 1): continúa el final del Nivel 1. Los dos acaban de cruzar la puerta
+        /// blindada: fundido desde negro, panorámica de la ciudad destruida con el título del capítulo y el control.
         /// </summary>
         static void BuildIntro(Context ctx, CinemachineBrain brain)
         {
@@ -191,8 +191,8 @@ namespace LastDawn.EditorTools.Level2
             {
                 new CameraSequence.Shot { position = new Vector2(16f, 7.5f), orthoSize = 7.5f, moveTime = 3.2f, holdTime = 1.8f },
                 new CameraSequence.Shot { position = new Vector2(CityLayout.AlexSpawnX + 7f, 4.2f), orthoSize = OrthoSize, moveTime = 2.2f, holdTime = 0.2f },
-            }, null, false, ctx.Hud, "LA CIUDAD MUERTA");
-            go.AddComponent<SurfaceArrival>().Configure(seq, ctx.UI.Fader);
+            }, null, false, ctx.Hud);
+            go.AddComponent<SurfaceArrival>().Configure(seq, ctx.UI.Fader, ctx.UI.Title);
         }
 
         public static CinemachineCamera SequenceCamera(Transform systems, string name)

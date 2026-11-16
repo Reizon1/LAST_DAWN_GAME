@@ -22,6 +22,10 @@ namespace LastDawn.EditorTools.Builders
         public const string Folder = "Assets/Timelines";
         public const string IntroPath = Folder + "/Cinematica_Despertar.playable";
         public const string EndingPath = Folder + "/Cinematica_Salida.playable";
+        /// <summary>Tiempos del final del Nivel 1: guardado, fundido y carga del Nivel 2 (tras salir por la puerta).</summary>
+        public const double CompleteAt = 4.8, FadeAt = 5.0, LoadAt = 6.1;
+        public const float FadeDuration = 1f;
+
         /// <summary>Último marcador del final del Nivel 1: carga el Nivel 2.</summary>
         public const string NextLevelEvent = "LoadScene:" + LastDawn.Core.SceneNames.Level2;
         public const float IntroDuration = 12.5f;
@@ -147,12 +151,11 @@ namespace LastDawn.EditorTools.Builders
             Marker(t, 2.0, "ExteriorLight", 4f);
             Marker(t, 3.5, "PlayersAtExit");
             Marker(t, 3.5, "Silhouettes");
-            Marker(t, 6.0, "Music:music_reveal");
-            Marker(t, 14.5, "ChapterTitle", 2f);
-            Marker(t, 15.0, "CompleteLevel");
-            // Partida continua: fundido a negro y el Nivel 2 empieza (el ascensor llega a la superficie con la pantalla en negro).
-            Marker(t, EndingDuration - 1.7, "FadeToBlack", 1.2f);
-            Marker(t, EndingDuration - 0.4, NextLevelEvent);
+            // Partida continua: los dos cruzan la puerta y la partida sigue en el Nivel 2, que empieza en esa misma puerta
+            // con la ciudad destruida (la revelación y el título «CAPÍTULO 2» se ven allí).
+            Marker(t, CompleteAt, "CompleteLevel");
+            Marker(t, FadeAt, "FadeToBlack", FadeDuration);
+            Marker(t, LoadAt, NextLevelEvent);
             EditorUtility.SetDirty(t);
             return d;
         }

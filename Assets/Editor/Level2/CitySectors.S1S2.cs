@@ -26,20 +26,13 @@ namespace LastDawn.EditorTools.Level2
             CityKit.Piece(env, "S3_PG_24", -1.8f, 0f, CityKit.LayerProps, 6, false, new Color(0.7f, 0.58f, 0.58f));
             CityKit.Piece(env, "S3_PG_23", -4.6f, 4.4f, CityKit.LayerProps, 6, true, new Color(0.6f, 0.5f, 0.5f));
             CityKit.Piece(env, "S2_PG_66", -0.9f, 0f, CityKit.LayerProps, 4);
-            var shaft = BunkerLayers.Load("Ascensor", "MG_Hueco_Estructura");
-            if (shaft != null)
+            // Salida del búnker: la misma puerta blindada que se abre al final del Nivel 1, ya abierta, en la fachada.
+            var door = BunkerLayers.Load("Ascensor", "PG_Puerta_Abierta");
+            if (door != null)
             {
-                var sr = CityKit.Piece(env, "S2_PG_66", 3.5f, 0f, CityKit.LayerNear, 2, false, null, "Hueco_Ascensor");
-                sr.sprite = shaft;
-                sr.drawMode = SpriteDrawMode.Tiled;
-                sr.size = new Vector2(shaft.bounds.size.x, 9f);
-                sr.color = new Color(0.8f, 0.68f, 0.66f);
-            }
-            var cabin = BunkerLayers.Load("Ascensor", "PG_Ascensor_Plataforma");
-            if (cabin != null)
-            {
-                var sr = CityKit.Piece(env, "S2_PG_66", 3.5f, -0.35f, CityKit.LayerGround, 1, false, null, "Plataforma_Ascensor");
-                sr.sprite = cabin;
+                var sr = CityKit.Piece(env, "S2_PG_66", 0.9f, 0f, CityKit.LayerProps, 7, false, null, "Puerta_Bunker");
+                sr.sprite = door;
+                Glow(env, 0.6f, 1.6f, new Color(0.55f, 0.75f, 1f), 3f, 0.5f);
             }
 
             // Suelo con dos huecos poco profundos (se sale saltando).

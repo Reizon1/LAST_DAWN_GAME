@@ -6,40 +6,44 @@ using UnityEngine;
 namespace LastDawn.Cinematics
 {
     /// <summary>
-    /// Inicio del Nivel 2: el ascensor llega a la superficie con la pantalla en negro (zumbido y golpe del ascensor),
-    /// fundido desde negro y panorámica de la ciudad destruida (<see cref="CameraSequence"/>).
+    /// Inicio del Nivel 2, continuación del final del Nivel 1: Alex y Eva acaban de cruzar la puerta blindada del búnker.
+    /// Fundido desde negro, panorámica de la ciudad destruida (<see cref="CameraSequence"/>) con el título del capítulo y,
+    /// al terminar, el control.
     /// </summary>
     public class SurfaceArrival : MonoBehaviour
     {
         [SerializeField] CameraSequence panorama;
         [SerializeField] ScreenFader fader;
-        [Tooltip("Tiempo en negro mientras llega el ascensor (s).")]
-        [SerializeField] float blackTime = 1.6f;
-        [SerializeField] float fadeTime = 1.4f;
+        [SerializeField] ChapterTitle title;
+        [SerializeField] string titleText = ChapterTitle.Text;
+        [Tooltip("Tiempo en negro tras el fundido del final del Nivel 1 (s).")]
+        [SerializeField] float blackTime = 0.3f;
+        [SerializeField] float fadeTime = 1.2f;
 
         public bool Done { get; private set; }
 
-        public void Configure(CameraSequence sequence, ScreenFader screenFader)
+        public void Configure(CameraSequence sequence, ScreenFader screenFader, ChapterTitle chapterTitle = null)
         {
             panorama = sequence;
             fader = screenFader;
+            title = chapterTitle;
         }
 
         IEnumerator Start()
         {
             foreach (var p in PlayerMotor.Active) p.SetControlLocked(true);
             if (fader != null) fader.Set(1f);
-            LastDawn.Audio.AudioManager.StartLoop("elevator", "elevator_hum");
             yield return new WaitForSeconds(blackTime);
-            LastDawn.Audio.AudioManager.StopLoop("elevator");
-            LastDawn.Audio.AudioManager.Play("elevator_clunk");
             if (fader != null) fader.Fade(1f, 0f, fadeTime);
             foreach (var p in PlayerMotor.Active) p.SetControlLocked(false);
             if (panorama != null)
             {
                 panorama.Play();
+                yield return new WaitForSeconds(fadeTime);
+                if (title != null) title.Show(titleText, 1f);
                 while (!panorama.Played || panorama.IsPlaying) yield return null;
             }
+            if (title != null) title.Hide(0.8f);
             Done = true;
         }
 
@@ -48,8 +52,8 @@ namespace LastDawn.Cinematics
         {
             if (Done) return;
             StopAllCoroutines();
-            LastDawn.Audio.AudioManager.StopLoop("elevator");
             if (fader != null) fader.Set(0f);
+            if (title != null) title.Hide(0.01f);
             foreach (var p in PlayerMotor.Active) p.ClearLocks();
             if (panorama != null)
             {

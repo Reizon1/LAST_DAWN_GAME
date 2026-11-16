@@ -31,14 +31,15 @@ namespace LastDawn.Tests.EditMode
         }
 
         [Test]
-        public void Ending_OpensDoor_RevealsExterior_ShowsTitle_AndSaves()
+        public void Ending_OpensDoor_PlayersExit_Saves_AndContinuesIntoLevel2()
         {
             var t = AssetDatabase.LoadAssetAtPath<TimelineAsset>(CinematicBuilder.EndingPath);
-            Assert.GreaterOrEqual(t.GetOutputTracks().OfType<CinemachineTrack>().Single().GetClips().Count(), 4, "mecanismo, siluetas, exterior y panorámica");
+            Assert.GreaterOrEqual(t.GetOutputTracks().OfType<CinemachineTrack>().Single().GetClips().Count(), 2, "mecanismo y siluetas en la puerta");
             var e = Events(CinematicBuilder.EndingPath).ToList();
             Assert.Less(e.IndexOf("OpenFinalDoor"), e.IndexOf("Silhouettes"));
-            Assert.Less(e.IndexOf("Silhouettes"), e.IndexOf("ChapterTitle"));
-            Assert.Contains("CompleteLevel", e);
+            // La ciudad y el título del capítulo se ven al empezar el Nivel 2 (partida continua).
+            Assert.Less(e.IndexOf("Silhouettes"), e.IndexOf("CompleteLevel"));
+            Assert.Less(e.IndexOf("CompleteLevel"), e.IndexOf(CinematicBuilder.NextLevelEvent));
             Assert.AreEqual("CAPÍTULO 2 — LA CIUDAD MUERTA", LastDawn.UI.ChapterTitle.Text);
         }
 

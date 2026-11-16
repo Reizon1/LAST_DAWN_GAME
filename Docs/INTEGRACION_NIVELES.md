@@ -5,9 +5,9 @@
 ## Flujo de la partida
 
 ```text
-MainMenu ──«Jugar»──▶ Nivel1_Bunker ──(final del Nivel 1)──▶ Nivel2_Ciudad ──(derrota de Alfa)──▶ MainMenu
-              (despertar … puerta blindada,           (ascensor a la superficie, sectores 1 a 6,
-               cinemática de salida, guardado)          Alfa, guardado)
+MainMenu ──«Jugar»──▶ Nivel1_Bunker ──(cruzan la puerta blindada)──▶ Nivel2_Ciudad ──(derrota de Alfa)──▶ MainMenu
+              (despertar … puzle del contrapeso,              (salen del búnker a la ciudad destruida,
+               la puerta se abre, guardado)                     sectores 1 a 6, Alfa, guardado)
 ```
 
 **Escenas del build, en orden:**
@@ -20,16 +20,18 @@ MainMenu ──«Jugar»──▶ Nivel1_Bunker ──(final del Nivel 1)──�
 
 ## Cómo se conectan
 
-1. **Final del Nivel 1** (cinemática `Cinematica_Salida`, 21,5 s).
-   - Se abre la puerta, se revela la ciudad y aparece el título «CAPÍTULO 2 — LA CIUDAD MUERTA».
-   - A los 15 s se guarda el progreso: Nivel 1 completado y Nivel 2 desbloqueado.
-   - A los 19,8 s empieza un **fundido a negro** de 1,2 s.
-   - A los 21,1 s el marcador **`LoadScene:Nivel2_Ciudad`** carga el Nivel 2. Antes este marcador era `ReturnToMenu`.
-2. **Inicio del Nivel 2** (`SurfaceArrival`).
-   - Empieza en negro con el zumbido y el golpe del ascensor.
-   - Funde a la imagen con los dos protagonistas en la salida del ascensor (x 2,5 y 4,5, de pie en la calle).
-   - Hace la panorámica de la ciudad y devuelve el control.
-   - En total hay unos 3 s de negro, con sonido: es la llegada del ascensor, no una carga.
+1. **Final del Nivel 1** (cinemática `Cinematica_Salida`).
+   - Se abre la puerta blindada, entra la luz exterior y los dos salen (siluetas en la puerta).
+   - A los 4,8 s se guarda el progreso: Nivel 1 completado y Nivel 2 desbloqueado.
+   - A los 5 s empieza un **fundido a negro** de 1 s.
+   - A los 6,1 s el marcador **`LoadScene:Nivel2_Ciudad`** carga el Nivel 2.
+   - El Nivel 1 ya no muestra su propia ciudad provisional ni el título: eso se ve en el Nivel 2, con su arte definitivo.
+2. **Inicio del Nivel 2** (`SurfaceArrival`): continúa en esa misma puerta.
+   - La misma puerta blindada, abierta, en la fachada del búnker.
+   - Alex y Eva de pie en la calle, recién salidos (x 2,5 y 4,5).
+   - Tras 0,3 s de negro, fundido de 1,2 s.
+   - Panorámica de la ciudad destruida con el título **«CAPÍTULO 2 — LA CIUDAD MUERTA»**.
+   - La cámara vuelve a los dos, el título se retira y empieza el juego del sector 1.
 3. **Final del Nivel 2.**
    - DEATH de Alfa, fundido y título «LA CIUDAD MUERTA — HACIA LA ZONA CONTAMINADA».
    - Se guarda el progreso (Nivel 2 completado) y se vuelve al menú.
@@ -66,7 +68,9 @@ Los eventos estáticos se desuscriben al destruirse la escena: no quedan suscrip
 | Archivo | Cambio |
 |---|---|
 | `CinematicEvents` | Marcador `LoadScene:<escena>` |
-| `CinematicBuilder` | El final del Nivel 1 hace un fundido y carga el Nivel 2 (`NextLevelEvent`) |
+| `CinematicBuilder` | El final del Nivel 1 termina al cruzar la puerta: guardado, fundido y carga del Nivel 2 (`NextLevelEvent`) |
+| `SurfaceArrival` / `ChapterTitle` | El Nivel 2 empieza en la puerta del búnker (sin ascensor), con la panorámica y el título del capítulo, que ahora se puede ocultar |
+| `CitySectors.S1S2` | Puerta blindada abierta en la fachada del búnker, donde aparecen los protagonistas (sustituye al hueco del ascensor) |
 | `GameFlowSetup` (nuevo, editor) | Conecta los niveles sin reconstruirlos. Comprueba el flujo. `Last Dawn > Partida > Jugar desde el menú principal` entra en Play desde el menú, como el ejecutable |
 | `BatBrain`, `AlphaBoss`, `EnemyBrain` | La vida está disponible aunque el enemigo siga desactivado esperando a su encuentro |
 | `CitySectors.S4S6` | El puesto de la rampa metálica, delante del pie de la rampa |
@@ -80,6 +84,7 @@ Los eventos estáticos se desuscriben al destruirse la escena: no quedan suscrip
 | **Escenas guardadas en mal estado** (16:00 y 16:05): el Nivel 1 con `UI_Nivel` desactivado (fallaban los fundidos: «Coroutine couldn't be started… UI_Nivel is inactive») y el Nivel 2 con dos luces globales («More than one global light») y su interfaz desactivada. Las escenas se generan por código | Copia en `Backups/2026-11-15_escenas_modificadas_16h/`; restauradas las versiones del último commit (escena, cinemáticas y controllers juntos) y reconectadas. Nuevo test que lo vigila |
 | **Rampa metálica:** desplegada, los que la habían bajado quedaban atrapados bajo la pendiente | Puesto movido delante del pie de la rampa |
 | El final del Nivel 1 volvía al menú | Ahora continúa en el Nivel 2 con fundido |
+| Al cruzar la puerta se veía primero la ciudad provisional del Nivel 1 y el Nivel 2 empezaba en un ascensor | Tras la puerta se pasa a la ciudad del Nivel 2, que empieza en esa misma puerta |
 
 ## Pruebas
 
@@ -97,9 +102,9 @@ Los eventos estáticos se desuscriben al destruirse la escena: no quedan suscrip
 1. **Arranque.** Abre Unity, menú `Last Dawn > Partida > Jugar desde el menú principal` (o compila el ejecutable).
    Debes ver el menú; con «Jugar» empieza el despertar del Nivel 1 con los dos personajes.
 2. **Final del Nivel 1.** Al cruzar la puerta blindada verás:
-   - la cinemática y el título «CAPÍTULO 2»;
-   - un fundido a negro;
-   - el zumbido del ascensor y la imagen de la ciudad con Alex y Eva en la salida del ascensor.
+   - la puerta abriéndose y a los dos saliendo a la luz;
+   - un fundido corto;
+   - la ciudad destruida con el título «CAPÍTULO 2 — LA CIUDAD MUERTA», con Alex y Eva junto a la puerta del búnker.
    Comprueba que los dos se mueven y saltan con sus teclas (y con las que hayas reasignado en Opciones).
 3. **Reinicio en cada nivel.** Deja que muera uno de los dos (o cae a un abismo de la autopista):
    - debe aparecer «HABÉIS CAÍDO»;

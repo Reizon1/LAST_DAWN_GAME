@@ -32,6 +32,27 @@ namespace LastDawn.UI
             StartCoroutine(FadeIn(Mathf.Max(0.01f, fadeDuration)));
         }
 
+        /// <summary>Oculta el título con un fundido.</summary>
+        public void Hide(float fadeDuration)
+        {
+            if (label == null || !label.gameObject.activeSelf) return;
+            StopAllCoroutines();
+            StartCoroutine(FadeOut(Mathf.Max(0.01f, fadeDuration)));
+        }
+
+        IEnumerator FadeOut(float duration)
+        {
+            var c = label.color;
+            var from = c.a;
+            for (var t = 0f; t < duration; t += Time.deltaTime)
+            {
+                label.color = new Color(c.r, c.g, c.b, Mathf.Lerp(from, 0f, t / duration));
+                yield return null;
+            }
+            label.gameObject.SetActive(false);
+            IsShown = false;
+        }
+
         IEnumerator FadeIn(float duration)
         {
             var c = label.color;
