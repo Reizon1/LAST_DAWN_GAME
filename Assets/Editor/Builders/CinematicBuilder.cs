@@ -176,49 +176,47 @@ namespace LastDawn.EditorTools.Builders
         }
 
         /// <summary>Ciudad destruida con marcadores visuales (sin arte definitivo).</summary>
+        /// <summary>
+        /// Exterior que se ve al abrir la puerta blindada del Nivel 1: la ciudad destruida con el arte del Nivel 2 (cielo de
+        /// atardecer, siluetas, calle de edificios, vehículos y escombros), la misma ciudad en la que empieza el Nivel 2.
+        /// </summary>
         public static void BuildCity(Transform parent, float x0, float x1, float groundY)
         {
-            var city = Blockout.Group(parent, "CiudadDestruida_Marcador");
-            var sky = Blockout.Visual(city, "CieloGrisNublado", x0, groundY - 1f, x1 - x0 + 20f, 16f, new Color32(118, 122, 128, 255), "BackgroundFar", -10);
-            Retile(sky, "bg_sky", x1 - x0 + 20f, 16f);
-            var ruins = Blockout.Visual(city, "SiluetaCiudadDestruida", x0, groundY, x1 - x0 + 20f, 6f, Color.white, "BackgroundFar", -7);
-            Retile(ruins, "bg_city_ruins", x1 - x0 + 20f, 6f);
-            ruins.AddComponent<ParallaxLayer>().Configure(0.6f, new Vector2(x0 + 22f, groundY + 4.6f));
-            var far = Blockout.Group(city, "EdificiosLejanos");
-            far.gameObject.AddComponent<ParallaxLayer>().Configure(0.4f, new Vector2(x0 + 22f, groundY + 4.6f));
-            float[] heights = { 7f, 10f, 5f, 12f, 8f, 6f, 11f, 9f, 4f, 10f };
-            for (var i = 0; i < heights.Length; i++)
-            {
-                var bx = x0 + 2f + i * 5f;
-                var b = Blockout.Visual(far, "EdificioDerrumbado_" + i, bx, groundY, 3.5f, heights[i], new Color32(70, 72, 76, 255), "BackgroundFar", -5);
-                for (var w = 1f; w < heights[i] - 1f; w += 2f)
-                    Blockout.Visual(b.transform, "Ventana", 0f, 0f, 0.5f, 0.5f, new Color32(35, 36, 40, 255), "BackgroundFar", -4).transform.localPosition = new Vector3(-0.8f, w - heights[i] / 2f, 0f);
-                // Parte superior rota.
-                Blockout.Visual(far, "Rotura_" + i, bx + 2.25f, groundY + heights[i] - 1.5f, 1.25f, 1.5f, new Color32(118, 122, 128, 255), "BackgroundFar", -4);
-            }
+            var city = Blockout.Group(parent, "CiudadDestruida");
+            var width = x1 - x0 + 20f;
+            // Empiezan justo en la puerta (no asoman dentro del búnker) y son fijas: solo se ven unos segundos al abrirla.
+            Layer(city, "Cielo_Atardecer", "BG_Ciudad_Atardecer", x0, width, groundY + 5f, "BackgroundFar", -10, Color.white);
+            Layer(city, "Siluetas_Ciudad", "MG_Siluetas_S1", x0, width, groundY + 4.2f, "BackgroundFar", -7, new Color(0.88f, 0.74f, 0.74f));
+            Layer(city, "Calle_Edificios", "MG_Calles_S2", x0, width, groundY + 4.6f, "BackgroundFar", -5, new Color(0.8f, 0.68f, 0.68f));
+
+            // Primer plano del exterior: piezas del Nivel 2 sobre el suelo.
             var near = Blockout.Group(city, "PrimerPlanoExterior");
-            for (var i = 0; i < 6; i++)
+            (string piece, float dx)[] props =
             {
-                var cx = x0 + 4f + i * 7.5f;
-                Blockout.Visual(near, "VehiculoAbandonado_" + i, cx, groundY, 2.25f, 0.9f, new Color32(80, 60, 50, 255), "Props", 0);
-                Blockout.Visual(near, "Escombros_" + i, cx + 3f, groundY, 1.5f, 0.6f, new Color32(95, 88, 80, 255), "Props", 0);
-                Blockout.Visual(near, "Vegetacion_" + i, cx + 5f, groundY, 0.75f, 1f, new Color32(60, 110, 50, 255), "Props", 1);
-            }
-            Blockout.Visual(near, "SenalMilitar_Poste", x0 + 9f, groundY, 0.15f, 2.5f, new Color32(60, 60, 60, 255), "Props", 0);
-            Blockout.Visual(near, "SenalMilitar", x0 + 8.5f, groundY + 2f, 1.25f, 0.75f, new Color32(150, 130, 40, 255), "Props", 1);
+                ("S1_FG_16", 1.5f), ("S1_FG_01", 5f), ("S1_FG_05", 9.5f), ("S1_FG_09", 12.5f), ("S1_FG_02", 17f),
+                ("S1_FG_04", 22.5f), ("S1_FG_21", 26f), ("S1_FG_06", 30f), ("S1_FG_17", 34f), ("S1_FG_03", 41f),
+            };
+            foreach (var (piece, dx) in props)
+                if (x0 + dx < x1) Level2.CityKit.Piece(near, piece, x0 + dx, groundY, "Props", 0);
             for (var i = 0; i < 3; i++)
                 Smoke(city, new Vector3(x0 + 15f + i * 14f, groundY + 4f, 0f));
         }
 
-        static void Retile(GameObject go, string sprite, float w, float h)
+        static void Layer(Transform parent, string name, string sprite, float x0, float width, float centerY, string sortingLayer, int order,
+            Color tint)
         {
-            var s = AssetDatabase.LoadAssetAtPath<Sprite>($"Assets/Art/Environment/Backgrounds/{sprite}.png");
-            if (s == null) return;
-            var sr = go.GetComponent<SpriteRenderer>();
-            sr.sprite = s;
-            sr.color = Color.white;
+            var art = Level2.CityArt.Layer(sprite);
+            if (art == null) return;
+            var go = new GameObject(name);
+            go.transform.SetParent(parent, false);
+            go.transform.position = new Vector3(x0 + width * 0.5f, centerY, 0f);
+            var sr = go.AddComponent<SpriteRenderer>();
+            sr.sprite = art;
             sr.drawMode = SpriteDrawMode.Tiled;
-            sr.size = new Vector2(w, h);
+            sr.size = new Vector2(width, art.bounds.size.y);
+            sr.sortingLayerName = sortingLayer;
+            sr.sortingOrder = order;
+            sr.color = tint;
         }
 
         static void Smoke(Transform parent, Vector3 pos)
