@@ -2,7 +2,7 @@
 
 Arte en alta resolución (decisión del usuario, nov. 2026), integrado en las secciones 1 a 6. En la sección 6 se reutilizan el fondo, el suelo y la decoración del búnker y se añade el arte del ascensor y del puzle del contrapeso (ver «Sección 6» al final). La ciudad exterior no se toca.
 
-La escena se genera por código: `Last Dawn/Construir nivel 1` llama a `BunkerArtBuilder.Apply` (`Assets/Editor/Builders/BunkerArtBuilder.cs`). Los cambios hechos a mano en la escena se pierden al reconstruirla: se ajusta el constructor o los prefabs.
+La composición actual está guardada manualmente en `Assets/Scenes/Nivel1_Bunker.unity`. `Last Dawn/Construir nivel 1` abre esa escena sin reconstruirla. `BunkerArtBuilder` queda como referencia histórica; no se aplica a la escena manual.
 
 ## Archivos
 

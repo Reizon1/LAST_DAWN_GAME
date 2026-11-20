@@ -13,9 +13,8 @@ using UnityEngine.SceneManagement;
 namespace LastDawn.EditorTools.Builders
 {
     /// <summary>
-    /// Construye la escena única del Nivel 1 a partir de código (blockout reproducible).
-    /// Menú: Last Dawn/Construir nivel 1. Regenera la escena y los prefabs: los ajustes finos de balance van en
-    /// los ScriptableObjects, que no se sobrescriben.
+    /// Conserva la escena manual del Nivel 1. La opción histórica del menú abre esa escena
+    /// sin regenerar su jerarquía, arte, prefabs ni otros recursos.
     /// </summary>
     public static class LevelBuilder
     {
@@ -24,6 +23,12 @@ namespace LastDawn.EditorTools.Builders
 
         [MenuItem("Last Dawn/Construir nivel 1")]
         public static string Build()
+        {
+            return OpenLevel();
+        }
+
+        // Constructor antiguo conservado solo como referencia. No tiene entrada en el menú.
+        private static string BuildGeneratedBlockout()
         {
             var log = new StringBuilder();
             log.AppendLine(ProjectSetup.Run());
@@ -264,8 +269,14 @@ namespace LastDawn.EditorTools.Builders
         /// <summary>Abre la escena del nivel (para el puente de pruebas).</summary>
         public static string OpenLevel()
         {
+            if (AssetDatabase.LoadAssetAtPath<SceneAsset>(ScenePath) == null)
+                throw new System.IO.FileNotFoundException("No se encontró la escena manual del Nivel 1.", ScenePath);
+
+            if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())
+                return "Apertura cancelada; no se modificó la escena actual.";
+
             EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
-            return "Abierta " + ScenePath;
+            return "Abierta la escena manual " + ScenePath + " sin reconstruirla.";
         }
     }
 }

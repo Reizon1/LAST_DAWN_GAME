@@ -18,7 +18,7 @@ Juego 2D de acción/plataformas, cooperativo local (2 jugadores, mismo teclado).
 - Una sola escena continua para el nivel, dividida en 6 sectores (= 6 secciones).
 - Partida continua: `MainMenu` → `Nivel1_Bunker` → `Nivel2_Ciudad` → menú. Cada nivel es una escena autocontenida (sin `DontDestroyOnLoad`); el final del Nivel 1 carga el Nivel 2 con el marcador `LoadScene:Nivel2_Ciudad` (`Docs/INTEGRACION_NIVELES.md`, `GameFlowSetup`).
 - 640×360 de referencia, **32 PPU**, Pixel Perfect Camera, filtro Point, sin compresión, pivote en los pies. Sin rotación/escala no entera de sprites.
-- Excepción: las capas de arte del búnker (`Assets/Art/Nivel1_Bunker/Capas`) son de alta resolución con PPU por familia; ver `Docs/CAPAS_NIVEL1.md`. Se integran con `BunkerArtBuilder` (llamado desde `LevelBuilder.Build`).
+- Excepción: las capas de arte del búnker (`Assets/Art/Nivel1_Bunker/Capas`) son de alta resolución con PPU por familia; ver `Docs/CAPAS_NIVEL1.md`. La composición del Nivel 1 ya está guardada manualmente en `Assets/Scenes/Nivel1_Bunker.unity`.
 - Excepción: el arte del Nivel 2 (`Assets/Art/Nivel2_Ciudad`) es de alta resolución con PPU por hoja, Slime y Bat a 22,86 PPU y Alfa al doble; lo prepara `Tools/art/prepare_city_art.py` y lo importa `CityArt` (`Assets/Editor/Level2`). La escena se genera con `Last Dawn/Construir nivel 2` (`Level2Builder.Build`).
 - Excepción: Alex y Eva usan su arte definitivo (40 px de alto) a 22,86 PPU para medir 1,75 u, en lienzo de 96×64. Hojas generadas por `Tools/art/import_characters.py` desde `Tools/art/source/personajes`; ver «Integración del arte definitivo» en `Docs/Personajes_Animaciones.md`.
 - Input System: un Action Map por jugador en el mismo teclado, reasignable. Alex = J1 (A/D mover, Espacio saltar, F disparar, E interactuar, S agacharse), Eva = J2 (←/→, Enter, L, Mayús der., ↓). Esc = pausa. Sin mandos.
@@ -38,7 +38,7 @@ Juego 2D de acción/plataformas, cooperativo local (2 jugadores, mismo teclado).
   - `Tools/bridge.sh play 10` → Play Mode 10 s y devuelve la consola de ese tramo.
   - `Tools/bridge.sh exec Tipo.Completo.Metodo [arg]` → método estático (p. ej. `LastDawn.EditorTools.Builders.LevelBuilder.Build`, `LastDawn.EditorTools.Probe.State`, `LastDawn.EditorTools.Probe.Drive "Alex,1"`).
   - Consola completa: `ClaudeBridge/console.log`. Si el puente no responde, el usuario debe dar foco a Unity una vez.
-- La escena se regenera con `Last Dawn/Construir nivel 1` (`LevelBuilder.Build`): no editar a mano la escena ni los prefabs generados.
+- `Last Dawn/Construir nivel 1` (`LevelBuilder.Build`) abre la escena manual guardada. No regenera la escena ni los recursos. Conservar la disposición manual y sus GUID; no ejecutar el constructor antiguo.
 - Tests en batch (solo con el editor cerrado):
   `"C:\Program Files\Unity\Hub\Editor\6000.3.26f1\Editor\Unity.exe" -batchmode -projectPath . -runTests -testPlatform EditMode -testResults Logs/editmode.xml -logFile Logs/test-editmode.log`
   (igual con `-testPlatform PlayMode`).
