@@ -39,6 +39,8 @@ Los cambios manuales que ya estaban abiertos en el Editor se guardaron y respald
 | Build Windows 64 bits | `Succeeded`, 0 errores y 0 advertencias; tres escenas incluidas; 180.552.704 bytes |
 | Arranque del ejecutable | Proceso vivo y respondiendo; carga de ensamblados e inicialización de Input System registradas en el log |
 
-El recorrido falló inicialmente en x≈75,8 y pasó después del ajuste de colisión. Un segundo intento quedó detenido por una escena marcada como modificada y se canceló; se guardó la escena, se abrió el menú como escena limpia y la siguiente ejecución terminó correctamente. El test de guardado corrupto produce una advertencia esperada en su caso de prueba; la consola del Editor terminó con cero errores y cero advertencias activos.
+El recorrido falló inicialmente en x≈75,8 y pasó después del ajuste de colisión. Un segundo intento quedó detenido por una escena marcada como modificada y se canceló; se guardó la escena, se abrió el menú como escena limpia y la siguiente ejecución terminó correctamente. El test de guardado corrupto produce una advertencia esperada en su caso de prueba.
+
+Las pruebas de juego y el build terminaron sin errores de compilación ni del juego. En la revisión posterior apareció una excepción de `UnityEditor.Connect.TokenExchange`: `UnityConnectWebRequestException: Token Exchange failed due a failure with the web request`. Corresponde a la conexión del Editor con los servicios de Unity, fuera de los scripts y escenas de Last Dawn. Sigue visible en la consola del Editor; no se borró ni se cambió la configuración de servicios para ocultarla.
 
 La prueba del ejecutable confirma arranque técnico; no reproduce el recorrido dentro del Player. La percepción visual, la audibilidad real y la comodidad de controles requieren una pasada humana en pantalla y con altavoces.
