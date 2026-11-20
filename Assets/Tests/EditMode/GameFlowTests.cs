@@ -32,6 +32,23 @@ namespace LastDawn.Tests.EditMode
         }
 
         [Test]
+        public void MainMenu_HasOneActiveAudioListener()
+        {
+            var scene = EditorSceneManager.OpenScene(MenuBuilder.MainMenuScenePath, OpenSceneMode.Additive);
+            try
+            {
+                var listeners = scene.GetRootGameObjects()
+                    .SelectMany(root => root.GetComponentsInChildren<AudioListener>(true)).ToList();
+                Assert.AreEqual(1, listeners.Count, "el menú debe tener un solo AudioListener");
+                Assert.IsTrue(listeners[0].isActiveAndEnabled, "el AudioListener debe poder reproducir música y efectos");
+            }
+            finally
+            {
+                EditorSceneManager.CloseScene(scene, true);
+            }
+        }
+
+        [Test]
         public void Level1Ending_FadesToBlack_ThenLoadsLevel2()
         {
             var timeline = AssetDatabase.LoadAssetAtPath<TimelineAsset>(CinematicBuilder.EndingPath);

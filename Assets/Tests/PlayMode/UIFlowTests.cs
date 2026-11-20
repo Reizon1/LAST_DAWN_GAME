@@ -1,5 +1,6 @@
 using System.Collections;
 using System.IO;
+using LastDawn.Audio;
 using LastDawn.Combat;
 using LastDawn.Core;
 using LastDawn.UI;
@@ -38,6 +39,21 @@ namespace LastDawn.Tests.PlayMode
             var empty = SceneManager.CreateScene("TestEmpty_m" + Time.frameCount);
             SceneManager.SetActiveScene(empty);
             yield return SceneManager.UnloadSceneAsync(menu);
+        }
+
+        [UnityTest]
+        public IEnumerator MainMenu_PlaysMusicAndUiSound_WithOneListener()
+        {
+            SceneManager.LoadScene(SceneNames.MainMenu);
+            yield return null;
+            yield return null;
+            Assert.AreEqual(1, Object.FindObjectsByType<AudioListener>(FindObjectsSortMode.None).Length);
+            Assert.IsNotNull(AudioManager.Instance);
+            Assert.AreEqual("music_menu", AudioManager.Instance.CurrentMusic);
+            var played = AudioManager.Instance.PlayedCount;
+            AudioManager.Play("ui_move");
+            yield return null;
+            Assert.Greater(AudioManager.Instance.PlayedCount, played, "el efecto de interfaz se reproduce");
         }
 
         [UnityTest]

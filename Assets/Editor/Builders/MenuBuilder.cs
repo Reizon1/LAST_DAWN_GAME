@@ -116,6 +116,7 @@ namespace LastDawn.EditorTools.Builders
             cam.clearFlags = CameraClearFlags.SolidColor;
             cam.backgroundColor = new Color32(10, 10, 14, 255);
             camGo.transform.position = new Vector3(0, 0, -10);
+            camGo.AddComponent<AudioListener>();
 
             AudioTools.AudioBuilder.AddManager(null);
             var canvas = UIBuilder.Canvas("UI_MenuPrincipal", 0);
