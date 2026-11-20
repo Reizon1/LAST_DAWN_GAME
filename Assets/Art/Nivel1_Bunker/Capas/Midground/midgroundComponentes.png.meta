@@ -1,0 +1,1248 @@
+fileFormatVersion: 2
+guid: 57f923f4dfeaf814aabc9e7e9c62ffdc
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7889199381699949551
+    second: midgroundComponentes_0
+  - first:
+      213: -8262655226533839230
+    second: midgroundComponentes_1
+  - first:
+      213: -2697100474869644627
+    second: midgroundComponentes_2
+  - first:
+      213: -3806588123374401537
+    second: midgroundComponentes_3
+  - first:
+      213: -5094265902894845987
+    second: midgroundComponentes_4
+  - first:
+      213: -8516669086055624169
+    second: midgroundComponentes_5
+  - first:
+      213: -7653085224248961238
+    second: midgroundComponentes_6
+  - first:
+      213: 1554008902348830759
+    second: midgroundComponentes_7
+  - first:
+      213: -1307636331800635340
+    second: midgroundComponentes_8
+  - first:
+      213: -4106445925538888148
+    second: midgroundComponentes_9
+  - first:
+      213: 6894693399402617912
+    second: midgroundComponentes_10
+  - first:
+      213: -1995620043114318204
+    second: midgroundComponentes_11
+  - first:
+      213: 4502560039447423362
+    second: midgroundComponentes_12
+  - first:
+      213: 4989912195179444511
+    second: midgroundComponentes_13
+  - first:
+      213: -2706213001275380117
+    second: midgroundComponentes_14
+  - first:
+      213: 8821153387759998574
+    second: midgroundComponentes_15
+  - first:
+      213: 1608241320784874766
+    second: midgroundComponentes_16
+  - first:
+      213: -1093133378345504709
+    second: midgroundComponentes_17
+  - first:
+      213: 7605573499670920445
+    second: midgroundComponentes_18
+  - first:
+      213: 878328363451705600
+    second: midgroundComponentes_19
+  - first:
+      213: 6795366837321131780
+    second: midgroundComponentes_20
+  - first:
+      213: 2504537166970967089
+    second: midgroundComponentes_21
+  - first:
+      213: -4556415282299788747
+    second: midgroundComponentes_22
+  - first:
+      213: -677010402095365875
+    second: midgroundComponentes_23
+  - first:
+      213: 5587294271584792572
+    second: midgroundComponentes_24
+  - first:
+      213: -8786940378644551541
+    second: midgroundComponentes_25
+  - first:
+      213: 7289897253341665821
+    second: midgroundComponentes_26
+  - first:
+      213: 6908244689468351763
+    second: midgroundComponentes_27
+  - first:
+      213: -4021055298349830696
+    second: midgroundComponentes_28
+  - first:
+      213: -9057024107630056794
+    second: midgroundComponentes_29
+  - first:
+      213: 5492893090008777381
+    second: midgroundComponentes_30
+  - first:
+      213: 579572038761109295
+    second: midgroundComponentes_31
+  - first:
+      213: -8017030128874502204
+    second: midgroundComponentes_32
+  - first:
+      213: 6846668484135055458
+    second: midgroundComponentes_33
+  - first:
+      213: 2005474630449893006
+    second: midgroundComponentes_34
+  - first:
+      213: -3916541817165354000
+    second: midgroundComponentes_35
+  - first:
+      213: 4404478943007313499
+    second: midgroundComponentes_36
+  - first:
+      213: 2446585020077020663
+    second: midgroundComponentes_37
+  - first:
+      213: -1059710839262031262
+    second: midgroundComponentes_38
+  - first:
+      213: 5490973242382736612
+    second: midgroundComponentes_39
+  - first:
+      213: -8975192019754386713
+    second: midgroundComponentes_40
+  - first:
+      213: -3444257403549493039
+    second: midgroundComponentes_41
+  - first:
+      213: -6557032750217552696
+    second: midgroundComponentes_42
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 0
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 110
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: midgroundComponentes_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 267
+        width: 142
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11c0b8b06fee38290800000000000000
+      internalID: -7889199381699949551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: midgroundComponentes_1
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 235
+        width: 29
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28efce059d6255d80800000000000000
+      internalID: -8262655226533839230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: midgroundComponentes_2
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 243
+        width: 119
+        height: 130
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da28bdf6869f19ad0800000000000000
+      internalID: -2697100474869644627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: midgroundComponentes_3
+      rect:
+        serializedVersion: 2
+        x: 302
+        y: 221
+        width: 17
+        height: 152
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff74c0c15484c2bc0800000000000000
+      internalID: -3806588123374401537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: midgroundComponentes_4
+      rect:
+        serializedVersion: 2
+        x: 326
+        y: 247
+        width: 19
+        height: 126
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ddf6192e6288d49b0800000000000000
+      internalID: -5094265902894845987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: midgroundComponentes_5
+      rect:
+        serializedVersion: 2
+        x: 350
+        y: 235
+        width: 10
+        height: 138
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7129a18e696bec980800000000000000
+      internalID: -8516669086055624169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: midgroundComponentes_6
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 271
+        width: 12
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2799dc4987cac590800000000000000
+      internalID: -7653085224248961238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: midgroundComponentes_7
+      rect:
+        serializedVersion: 2
+        x: 380
+        y: 263
+        width: 277
+        height: 100
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 728fb4afcd2f09510800000000000000
+      internalID: 1554008902348830759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: midgroundComponentes_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 163
+        width: 152
+        height: 83
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 438d0a33fa75adde0800000000000000
+      internalID: -1307636331800635340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: midgroundComponentes_9
+      rect:
+        serializedVersion: 2
+        x: 190
+        y: 186
+        width: 24
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2687e60039f207c0800000000000000
+      internalID: -4106445925538888148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: midgroundComponentes_10
+      rect:
+        serializedVersion: 2
+        x: 233
+        y: 189
+        width: 27
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83c9f9afd1fdeaf50800000000000000
+      internalID: 6894693399402617912
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: midgroundComponentes_11
+      rect:
+        serializedVersion: 2
+        x: 270
+        y: 182
+        width: 24
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 486758fd4222e44e0800000000000000
+      internalID: -1995620043114318204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: midgroundComponentes_12
+      rect:
+        serializedVersion: 2
+        x: 323
+        y: 189
+        width: 22
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 289e123108e4c7e30800000000000000
+      internalID: 4502560039447423362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: midgroundComponentes_13
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 190
+        width: 140
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f197f0e24babf3540800000000000000
+      internalID: 4989912195179444511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: midgroundComponentes_14
+      rect:
+        serializedVersion: 2
+        x: 515
+        y: 196
+        width: 79
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6eef6c0d99917ad0800000000000000
+      internalID: -2706213001275380117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: midgroundComponentes_15
+      rect:
+        serializedVersion: 2
+        x: 597
+        y: 190
+        width: 56
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e661baa05480b6a70800000000000000
+      internalID: 8821153387759998574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: midgroundComponentes_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 122
+        height: 155
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0dcc7ed5fe915610800000000000000
+      internalID: 1608241320784874766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: midgroundComponentes_17
+      rect:
+        serializedVersion: 2
+        x: 169
+        y: 17
+        width: 48
+        height: 160
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b30f79bebf864d0f0800000000000000
+      internalID: -1093133378345504709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: midgroundComponentes_18
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 88
+        width: 68
+        height: 89
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfc72094dcc6c8960800000000000000
+      internalID: 7605573499670920445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: midgroundComponentes_19
+      rect:
+        serializedVersion: 2
+        x: 275
+        y: 121
+        width: 103
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00960b33ef2703c00800000000000000
+      internalID: 878328363451705600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: midgroundComponentes_20
+      rect:
+        serializedVersion: 2
+        x: 383
+        y: 31
+        width: 36
+        height: 146
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 407eef8922efd4e50800000000000000
+      internalID: 6795366837321131780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: midgroundComponentes_21
+      rect:
+        serializedVersion: 2
+        x: 426
+        y: 79
+        width: 21
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1345114a847e1c220800000000000000
+      internalID: 2504537166970967089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: midgroundComponentes_22
+      rect:
+        serializedVersion: 2
+        x: 452
+        y: 61
+        width: 19
+        height: 122
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5322c51117c54c0c0800000000000000
+      internalID: -4556415282299788747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: midgroundComponentes_23
+      rect:
+        serializedVersion: 2
+        x: 473
+        y: 86
+        width: 10
+        height: 94
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d018cd150a6ca96f0800000000000000
+      internalID: -677010402095365875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: midgroundComponentes_24
+      rect:
+        serializedVersion: 2
+        x: 493
+        y: 51
+        width: 9
+        height: 129
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cffe269898e0a8d40800000000000000
+      internalID: 5587294271584792572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: midgroundComponentes_25
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 78
+        width: 10
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b88ea54e7448e0680800000000000000
+      internalID: -8786940378644551541
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: midgroundComponentes_26
+      rect:
+        serializedVersion: 2
+        x: 517
+        y: 128
+        width: 16
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1a968aadeaea2560800000000000000
+      internalID: 7289897253341665821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: midgroundComponentes_27
+      rect:
+        serializedVersion: 2
+        x: 538
+        y: 65
+        width: 11
+        height: 115
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3156d3191f30fdf50800000000000000
+      internalID: 6908244689468351763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: midgroundComponentes_28
+      rect:
+        serializedVersion: 2
+        x: 553
+        y: 136
+        width: 7
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8dde7a7b2875238c0800000000000000
+      internalID: -4021055298349830696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: midgroundComponentes_29
+      rect:
+        serializedVersion: 2
+        x: 564
+        y: 88
+        width: 13
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6aaaf8e6f8cfe4280800000000000000
+      internalID: -9057024107630056794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: midgroundComponentes_30
+      rect:
+        serializedVersion: 2
+        x: 582
+        y: 126
+        width: 9
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a2cb2ba92daa3c40800000000000000
+      internalID: 5492893090008777381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: midgroundComponentes_31
+      rect:
+        serializedVersion: 2
+        x: 594
+        y: 74
+        width: 13
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f27da14d2bd0b0800800000000000000
+      internalID: 579572038761109295
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: midgroundComponentes_32
+      rect:
+        serializedVersion: 2
+        x: 613
+        y: 143
+        width: 7
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c7c4d6e299cdb090800000000000000
+      internalID: -8017030128874502204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: midgroundComponentes_33
+      rect:
+        serializedVersion: 2
+        x: 625
+        y: 13
+        width: 25
+        height: 164
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2607bbb06b0440f50800000000000000
+      internalID: 6846668484135055458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: midgroundComponentes_34
+      rect:
+        serializedVersion: 2
+        x: 223
+        y: 62
+        width: 47
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8e060a0d80e4db10800000000000000
+      internalID: 2005474630449893006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: midgroundComponentes_35
+      rect:
+        serializedVersion: 2
+        x: 227
+        y: 16
+        width: 105
+        height: 86
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fb65efc7f5a5a9c0800000000000000
+      internalID: -3916541817165354000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: midgroundComponentes_36
+      rect:
+        serializedVersion: 2
+        x: 324
+        y: 17
+        width: 55
+        height: 88
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5e83a2434adf1d30800000000000000
+      internalID: 4404478943007313499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: midgroundComponentes_37
+      rect:
+        serializedVersion: 2
+        x: 506
+        y: 14
+        width: 37
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f59b7afc1404f120800000000000000
+      internalID: 2446585020077020663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: midgroundComponentes_38
+      rect:
+        serializedVersion: 2
+        x: 559
+        y: 12
+        width: 57
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 262d7253b962b41f0800000000000000
+      internalID: -1059710839262031262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: midgroundComponentes_39
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 12
+        width: 86
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ecd56f421bd33c40800000000000000
+      internalID: 5490973242382736612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: midgroundComponentes_40
+      rect:
+        serializedVersion: 2
+        x: 418
+        y: 14
+        width: 26
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ea7e9f1966b17380800000000000000
+      internalID: -8975192019754386713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: midgroundComponentes_41
+      rect:
+        serializedVersion: 2
+        x: 447
+        y: 12
+        width: 39
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d85c62d32a8330d0800000000000000
+      internalID: -3444257403549493039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: midgroundComponentes_42
+      rect:
+        serializedVersion: 2
+        x: 470
+        y: 27
+        width: 21
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8cc1eae447db005a0800000000000000
+      internalID: -6557032750217552696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      midgroundComponentes_0: -7889199381699949551
+      midgroundComponentes_1: -8262655226533839230
+      midgroundComponentes_10: 6894693399402617912
+      midgroundComponentes_11: -1995620043114318204
+      midgroundComponentes_12: 4502560039447423362
+      midgroundComponentes_13: 4989912195179444511
+      midgroundComponentes_14: -2706213001275380117
+      midgroundComponentes_15: 8821153387759998574
+      midgroundComponentes_16: 1608241320784874766
+      midgroundComponentes_17: -1093133378345504709
+      midgroundComponentes_18: 7605573499670920445
+      midgroundComponentes_19: 878328363451705600
+      midgroundComponentes_2: -2697100474869644627
+      midgroundComponentes_20: 6795366837321131780
+      midgroundComponentes_21: 2504537166970967089
+      midgroundComponentes_22: -4556415282299788747
+      midgroundComponentes_23: -677010402095365875
+      midgroundComponentes_24: 5587294271584792572
+      midgroundComponentes_25: -8786940378644551541
+      midgroundComponentes_26: 7289897253341665821
+      midgroundComponentes_27: 6908244689468351763
+      midgroundComponentes_28: -4021055298349830696
+      midgroundComponentes_29: -9057024107630056794
+      midgroundComponentes_3: -3806588123374401537
+      midgroundComponentes_30: 5492893090008777381
+      midgroundComponentes_31: 579572038761109295
+      midgroundComponentes_32: -8017030128874502204
+      midgroundComponentes_33: 6846668484135055458
+      midgroundComponentes_34: 2005474630449893006
+      midgroundComponentes_35: -3916541817165354000
+      midgroundComponentes_36: 4404478943007313499
+      midgroundComponentes_37: 2446585020077020663
+      midgroundComponentes_38: -1059710839262031262
+      midgroundComponentes_39: 5490973242382736612
+      midgroundComponentes_4: -5094265902894845987
+      midgroundComponentes_40: -8975192019754386713
+      midgroundComponentes_41: -3444257403549493039
+      midgroundComponentes_42: -6557032750217552696
+      midgroundComponentes_5: -8516669086055624169
+      midgroundComponentes_6: -7653085224248961238
+      midgroundComponentes_7: 1554008902348830759
+      midgroundComponentes_8: -1307636331800635340
+      midgroundComponentes_9: -4106445925538888148
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

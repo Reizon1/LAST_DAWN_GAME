@@ -1,0 +1,1611 @@
+fileFormatVersion: 2
+guid: 5a02e427534eab245a51d52d6b4b46ac
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6742379253457533299
+    second: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_0"
+  - first:
+      213: 4212655484979093100
+    second: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_1"
+  - first:
+      213: -7080824078999215744
+    second: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_2"
+  - first:
+      213: 7977916827009250004
+    second: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_3"
+  - first:
+      213: 6738410965015323274
+    second: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_4"
+  - first:
+      213: 9179417408584989552
+    second: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_5"
+  - first:
+      213: 3339510473979107724
+    second: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_6"
+  - first:
+      213: 7810412965138903796
+    second: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_7"
+  - first:
+      213: -2967009574181510183
+    second: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_8"
+  - first:
+      213: -3840228359165789222
+    second: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_9"
+  - first:
+      213: 6850311932238900674
+    second: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_10"
+  - first:
+      213: -8058977389625724658
+    second: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_11"
+  - first:
+      213: 3796873730396714298
+    second: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_12"
+  - first:
+      213: -5378295605641782553
+    second: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_13"
+  - first:
+      213: 7474090370708839317
+    second: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_14"
+  - first:
+      213: 4556067735156463797
+    second: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_15"
+  - first:
+      213: 1068122395730835654
+    second: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_16"
+  - first:
+      213: -8600168025831361836
+    second: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_17"
+  - first:
+      213: 3963576984908563024
+    second: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_18"
+  - first:
+      213: -3430004413517545976
+    second: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_19"
+  - first:
+      213: -7118554621479606986
+    second: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_20"
+  - first:
+      213: 4632985814843074027
+    second: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_21"
+  - first:
+      213: 2453595782840854507
+    second: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_22"
+  - first:
+      213: -5874095274050407003
+    second: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_23"
+  - first:
+      213: 5645561998154452587
+    second: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_24"
+  - first:
+      213: 549229710695257387
+    second: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_25"
+  - first:
+      213: 4507004365687350965
+    second: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_26"
+  - first:
+      213: 4178344291680746832
+    second: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_27"
+  - first:
+      213: -8410919020278167031
+    second: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_28"
+  - first:
+      213: -6035839160195231041
+    second: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_29"
+  - first:
+      213: -3161822333955291918
+    second: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_30"
+  - first:
+      213: -7625857204933680314
+    second: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_31"
+  - first:
+      213: -3274845472699382862
+    second: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_32"
+  - first:
+      213: -178761484078978996
+    second: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_33"
+  - first:
+      213: 7727489746847426079
+    second: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_34"
+  - first:
+      213: -705805924670257982
+    second: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_35"
+  - first:
+      213: -8949456778841014252
+    second: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_36"
+  - first:
+      213: -1806874039644359378
+    second: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_37"
+  - first:
+      213: -6700651864048293495
+    second: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_38"
+  - first:
+      213: 1617855263172184488
+    second: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_39"
+  - first:
+      213: -1786731758973978959
+    second: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_40"
+  - first:
+      213: -6762262070518216980
+    second: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_41"
+  - first:
+      213: 5094307613963240335
+    second: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_42"
+  - first:
+      213: -7567421954976987396
+    second: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_43"
+  - first:
+      213: -3809759642474113813
+    second: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_44"
+  - first:
+      213: 8059411280422430007
+    second: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_45"
+  - first:
+      213: -4485117210582952122
+    second: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_46"
+  - first:
+      213: 7197526456285165435
+    second: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_47"
+  - first:
+      213: 7372400179742217800
+    second: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_48"
+  - first:
+      213: -2826938585522061208
+    second: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_49"
+  - first:
+      213: -6677724939783964912
+    second: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_50"
+  - first:
+      213: 3413668906933979971
+    second: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_51"
+  - first:
+      213: -9070305128359030394
+    second: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_52"
+  - first:
+      213: 1841589489458048605
+    second: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_53"
+  - first:
+      213: 3382437339075619187
+    second: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_54"
+  - first:
+      213: 3386168898152488222
+    second: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_55"
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 0
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 110
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_0"
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 311
+        width: 80
+        height: 93
+      alignment: 9
+      pivot: {x: -1.1159341, y: -3.1719842}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8643b8aac14e62a0800000000000000
+      internalID: -6742379253457533299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_1"
+      rect:
+        serializedVersion: 2
+        x: 94
+        y: 311
+        width: 66
+        height: 90
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6e974f08db567a30800000000000000
+      internalID: 4212655484979093100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_2"
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 311
+        width: 61
+        height: 90
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0812836140cdbbd90800000000000000
+      internalID: -7080824078999215744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_3"
+      rect:
+        serializedVersion: 2
+        x: 233
+        y: 311
+        width: 66
+        height: 92
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d27f79d51147be60800000000000000
+      internalID: 7977916827009250004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_4"
+      rect:
+        serializedVersion: 2
+        x: 306
+        y: 334
+        width: 55
+        height: 58
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a82e5503215a38d50800000000000000
+      internalID: 6738410965015323274
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_5"
+      rect:
+        serializedVersion: 2
+        x: 369
+        y: 331
+        width: 70
+        height: 62
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07bbebb9f77d36f70800000000000000
+      internalID: 9179417408584989552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_6"
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 333
+        width: 44
+        height: 57
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8998352513585e20800000000000000
+      internalID: 3339510473979107724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ventiladora
+      rect:
+        serializedVersion: 2
+        x: 502
+        y: 334
+        width: 48
+        height: 53
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f2b530e539246c60800000000000000
+      internalID: 7810412965138903796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cerca electrica
+      rect:
+        serializedVersion: 2
+        x: 561
+        y: 334
+        width: 46
+        height: 55
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d36abd138013d6d0800000000000000
+      internalID: -2967009574181510183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_9"
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 216
+        width: 22
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: adbba8b57a4c4bac0800000000000000
+      internalID: -3840228359165789222
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_10"
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 216
+        width: 24
+        height: 81
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2cd28b96862311f50800000000000000
+      internalID: 6850311932238900674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_11"
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 219
+        width: 39
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e01347e23c2c82090800000000000000
+      internalID: -8058977389625724658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_12"
+      rect:
+        serializedVersion: 2
+        x: 94
+        y: 219
+        width: 26
+        height: 37
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a35fe458a8431b430800000000000000
+      internalID: 3796873730396714298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_13"
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 219
+        width: 19
+        height: 70
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ea5da064a47c55b0800000000000000
+      internalID: -5378295605641782553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_14"
+      rect:
+        serializedVersion: 2
+        x: 149
+        y: 218
+        width: 23
+        height: 87
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59b944db79d49b760800000000000000
+      internalID: 7474090370708839317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_15"
+      rect:
+        serializedVersion: 2
+        x: 181
+        y: 218
+        width: 67
+        height: 83
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b89e9e47776a3f30800000000000000
+      internalID: 4556067735156463797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_16"
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 218
+        width: 80
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c8fc26e8abb2de00800000000000000
+      internalID: 1068122395730835654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_17"
+      rect:
+        serializedVersion: 2
+        x: 338
+        y: 218
+        width: 39
+        height: 90
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d236a30fb016a880800000000000000
+      internalID: -8600168025831361836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_18"
+      rect:
+        serializedVersion: 2
+        x: 380
+        y: 218
+        width: 55
+        height: 90
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05283619444710730800000000000000
+      internalID: 3963576984908563024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_19"
+      rect:
+        serializedVersion: 2
+        x: 442
+        y: 219
+        width: 61
+        height: 81
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80eb34aa82d2660d0800000000000000
+      internalID: -3430004413517545976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_20"
+      rect:
+        serializedVersion: 2
+        x: 513
+        y: 219
+        width: 91
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6352e789940d53d90800000000000000
+      internalID: -7118554621479606986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_21"
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 165
+        width: 91
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be5252f4d0cab4040800000000000000
+      internalID: 4632985814843074027
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_22"
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 161
+        width: 113
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be720a26d5cec0220800000000000000
+      internalID: 2453595782840854507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_23"
+      rect:
+        serializedVersion: 2
+        x: 243
+        y: 166
+        width: 94
+        height: 36
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a5bc6578750b7ea0800000000000000
+      internalID: -5874095274050407003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_24"
+      rect:
+        serializedVersion: 2
+        x: 344
+        y: 152
+        width: 64
+        height: 59
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6ec071d9b0195e40800000000000000
+      internalID: 5645561998154452587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_25"
+      rect:
+        serializedVersion: 2
+        x: 404
+        y: 122
+        width: 122
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b25d41e03814f9700800000000000000
+      internalID: 549229710695257387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_26"
+      rect:
+        serializedVersion: 2
+        x: 537
+        y: 121
+        width: 68
+        height: 90
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b6ede967981c8e30800000000000000
+      internalID: 4507004365687350965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_27"
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 119
+        width: 51
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05d79e6def57cf930800000000000000
+      internalID: 4178344291680746832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_28"
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 121
+        width: 29
+        height: 30
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90a4eb9c6b9664b80800000000000000
+      internalID: -8410919020278167031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_29"
+      rect:
+        serializedVersion: 2
+        x: 117
+        y: 116
+        width: 92
+        height: 37
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb2db2753446c3ca0800000000000000
+      internalID: -6035839160195231041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_30"
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 117
+        width: 49
+        height: 36
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f4c2bdd653fe14d0800000000000000
+      internalID: -3161822333955291918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_31"
+      rect:
+        serializedVersion: 2
+        x: 308
+        y: 125
+        width: 40
+        height: 33
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 643231096438b2690800000000000000
+      internalID: -7625857204933680314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_32"
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 117
+        width: 48
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b30579b4696d82d0800000000000000
+      internalID: -3274845472699382862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_33"
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 67
+        width: 45
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4863f99069e48df0800000000000000
+      internalID: -178761484078978996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_34"
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 67
+        width: 45
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1660569bfe8d3b60800000000000000
+      internalID: 7727489746847426079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_35"
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 67
+        width: 50
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c4c9a340497436f0800000000000000
+      internalID: -705805924670257982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_36"
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 68
+        width: 55
+        height: 37
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4104874d9742dc380800000000000000
+      internalID: -8949456778841014252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_37"
+      rect:
+        serializedVersion: 2
+        x: 225
+        y: 65
+        width: 32
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e257f1952a1bce6e0800000000000000
+      internalID: -1806874039644359378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_38"
+      rect:
+        serializedVersion: 2
+        x: 263
+        y: 66
+        width: 22
+        height: 44
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 989a7d791a08203a0800000000000000
+      internalID: -6700651864048293495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_39"
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 66
+        width: 29
+        height: 39
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a9cf534ac6c37610800000000000000
+      internalID: 1617855263172184488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_40"
+      rect:
+        serializedVersion: 2
+        x: 325
+        y: 68
+        width: 50
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b672758ee04437e0800000000000000
+      internalID: -1786731758973978959
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_41"
+      rect:
+        serializedVersion: 2
+        x: 380
+        y: 68
+        width: 40
+        height: 34
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce60aa0997e9722a0800000000000000
+      internalID: -6762262070518216980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_42"
+      rect:
+        serializedVersion: 2
+        x: 427
+        y: 60
+        width: 34
+        height: 53
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f83c8dab8cd92b640800000000000000
+      internalID: 5094307613963240335
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_43"
+      rect:
+        serializedVersion: 2
+        x: 467
+        y: 60
+        width: 31
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf6ca1c63dd1bf690800000000000000
+      internalID: -7567421954976987396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_44"
+      rect:
+        serializedVersion: 2
+        x: 505
+        y: 60
+        width: 36
+        height: 54
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be416b64ac3012bc0800000000000000
+      internalID: -3809759642474113813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_45"
+      rect:
+        serializedVersion: 2
+        x: 553
+        y: 63
+        width: 40
+        height: 54
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 735ea54ebd7c8df60800000000000000
+      internalID: 8059411280422430007
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_46"
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 6
+        width: 87
+        height: 54
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 647563ff8a9a1c1c0800000000000000
+      internalID: -4485117210582952122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_47"
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 4
+        width: 40
+        height: 51
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b777a588d20c2e360800000000000000
+      internalID: 7197526456285165435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_48"
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 7
+        width: 73
+        height: 38
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8469f8f17e6005660800000000000000
+      internalID: 7372400179742217800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_49"
+      rect:
+        serializedVersion: 2
+        x: 230
+        y: 8
+        width: 30
+        height: 28
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 860cc109552b4c8d0800000000000000
+      internalID: -2826938585522061208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_50"
+      rect:
+        serializedVersion: 2
+        x: 266
+        y: 7
+        width: 47
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 017f8602c84f353a0800000000000000
+      internalID: -6677724939783964912
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_51"
+      rect:
+        serializedVersion: 2
+        x: 326
+        y: 7
+        width: 65
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34b8892d8c9cf5f20800000000000000
+      internalID: 3413668906933979971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_52"
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 7
+        width: 32
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68191c3da8dcf1280800000000000000
+      internalID: -9070305128359030394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_53"
+      rect:
+        serializedVersion: 2
+        x: 449
+        y: 7
+        width: 39
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5e6d3d22e3ae8910800000000000000
+      internalID: 1841589489458048605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_54"
+      rect:
+        serializedVersion: 2
+        x: 496
+        y: 8
+        width: 74
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 379ae96c6d4d0fe20800000000000000
+      internalID: 3382437339075619187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_55"
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 6
+        width: 24
+        height: 53
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1ddad31ca61efe20800000000000000
+      internalID: 3386168898152488222
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_7"
+      rect:
+        serializedVersion: 2
+        x: 502
+        y: 334
+        width: 48
+        height: 53
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 366fc66521ee7b54ba582dff3336c133
+      internalID: -1276643775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_0": -6742379253457533299
+      "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_1": 4212655484979093100
+      "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_10": 6850311932238900674
+      "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_11": -8058977389625724658
+      "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_12": 3796873730396714298
+      "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_13": -5378295605641782553
+      "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_14": 7474090370708839317
+      "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_15": 4556067735156463797
+      "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_16": 1068122395730835654
+      "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_17": -8600168025831361836
+      "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_18": 3963576984908563024
+      "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_19": -3430004413517545976
+      "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_2": -7080824078999215744
+      "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_20": -7118554621479606986
+      "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_21": 4632985814843074027
+      "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_22": 2453595782840854507
+      "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_23": -5874095274050407003
+      "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_24": 5645561998154452587
+      "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_25": 549229710695257387
+      "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_26": 4507004365687350965
+      "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_27": 4178344291680746832
+      "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_28": -8410919020278167031
+      "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_29": -6035839160195231041
+      "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_3": 7977916827009250004
+      "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_30": -3161822333955291918
+      "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_31": -7625857204933680314
+      "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_32": -3274845472699382862
+      "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_33": -178761484078978996
+      "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_34": 7727489746847426079
+      "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_35": -705805924670257982
+      "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_36": -8949456778841014252
+      "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_37": -1806874039644359378
+      "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_38": -6700651864048293495
+      "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_39": 1617855263172184488
+      "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_4": 6738410965015323274
+      "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_40": -1786731758973978959
+      "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_41": -6762262070518216980
+      "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_42": 5094307613963240335
+      "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_43": -7567421954976987396
+      "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_44": -3809759642474113813
+      "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_45": 8059411280422430007
+      "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_46": -4485117210582952122
+      "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_47": 7197526456285165435
+      "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_48": 7372400179742217800
+      "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_49": -2826938585522061208
+      "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_5": 9179417408584989552
+      "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_50": -6677724939783964912
+      "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_51": 3413668906933979971
+      "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_52": -9070305128359030394
+      "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_53": 1841589489458048605
+      "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_54": 3382437339075619187
+      "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_55": 3386168898152488222
+      "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_6": 3339510473979107724
+      "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_7": -1276643775
+      "Kit_de_B\xFAnker_Industrial_Postapocal\xEDptico-removebg-preview_9": -3840228359165789222
+      cerca electrica: -2967009574181510183
+      ventiladora: 7810412965138903796
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
