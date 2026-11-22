@@ -103,10 +103,11 @@ namespace LastDawn.EditorTools.Builders
                 var sr = root.Find(n)?.GetComponent<SpriteRenderer>();
                 if (sr != null) sr.enabled = false;
             }
-            var platform = BunkerLayers.Load("Ascensor", "PG_Ascensor_Plataforma");
+            var platform = BunkerLayers.Load("Ascensor", "LD_Ascensor_Cabina_V2");
             var art = new GameObject("Arte_Plataforma");
             art.transform.SetParent(root, false);
             art.transform.localPosition = new Vector3(width / 2f, -CabinDeckDepth, 0f);
+            art.transform.localScale = new Vector3(1.05f, 0.9f, 1f);
             var asr = art.AddComponent<SpriteRenderer>();
             asr.sprite = platform;
             asr.sortingLayerName = "Props";

@@ -16,7 +16,7 @@ namespace LastDawn.Interaction
         PlatePressed,
         /// <summary>Palanca bajada: las cadenas se tensan antes de que la puerta empiece a subir.</summary>
         LeverPulled,
-        /// <summary>La puerta sube. Si Eva suelta la placa, el mecanismo cede y la puerta se cierra.</summary>
+        /// <summary>La puerta sube con el contrapeso enclavado; Eva puede dejar la placa.</summary>
         DoorOpening,
         /// <summary>Puerta abierta y bloqueada: ventana de escape con aviso antes del cierre.</summary>
         DoorOpen,
@@ -30,7 +30,7 @@ namespace LastDawn.Interaction
     /// Puzle cooperativo final (sección 6) con un papel distinto para cada protagonista:
     ///   1. Eva se coloca sobre la placa de presión y la mantiene: el contrapeso se alinea.
     ///   2. Alex mantiene «interactuar» en la palanca (solo cede con la placa pulsada y el contrapeso alineado).
-    ///   3. La puerta sube mientras Eva siga en la placa; si la suelta antes, la puerta se cierra.
+    ///   3. La palanca enclava el contrapeso: Eva puede dejar la placa mientras la puerta sube.
     ///   4. Abierta del todo, queda bloqueada durante la ventana de escape; si no la atraviesan los dos, se cierra
     ///      y el mecanismo vuelve al inicio, listo para repetirse.
     /// La lógica avanza en <see cref="Tick"/> (pública para pruebas deterministas). Las cifras están en
@@ -193,12 +193,10 @@ namespace LastDawn.Interaction
                     break;
 
                 case CounterweightState.LeverPulled:
-                    if (!PlateHeld) { BeginClosing(); break; }
                     if (StateTime >= c.engageDelay) SetState(CounterweightState.DoorOpening);
                     break;
 
                 case CounterweightState.DoorOpening:
-                    if (!PlateHeld) { BeginClosing(); break; }
                     DoorOpenness = Mathf.Min(1f, DoorOpenness + dt / c.doorOpenDuration);
                     if (DoorOpenness >= 1f)
                     {

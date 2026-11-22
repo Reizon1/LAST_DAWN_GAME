@@ -29,6 +29,12 @@ namespace LastDawn.EditorTools
         /// </summary>
         public static readonly (string name, float ppu, SpriteAlignment pivot)[] ElevatorPieces =
         {
+            ("LD_Ascensor_Cabina_V2", 230f, SpriteAlignment.BottomCenter),
+            ("LD_Placa_Presion_V2", 1210f, SpriteAlignment.BottomCenter),
+            ("LD_Palanca_V2", 930f, SpriteAlignment.BottomCenter),
+            ("LD_Polea_V2", 530f, SpriteAlignment.TopCenter),
+            ("LD_Contrapeso_V2", 890f, SpriteAlignment.TopCenter),
+            ("LD_Puerta_Blindada_V2", 455f, SpriteAlignment.BottomCenter),
             ("PG_Ascensor_Plataforma", 1061f / 6f, SpriteAlignment.BottomCenter),   // 6 u = ancho del hueco
             ("MG_Hueco_Estructura", 1213f / 6f, SpriteAlignment.BottomCenter),      // 6 u de ancho, se repite en vertical
             ("PG_Placa_Arriba", 277f, SpriteAlignment.BottomCenter),                // 1,7 u de ancho
@@ -102,7 +108,7 @@ namespace LastDawn.EditorTools
             importer.textureCompression = TextureImporterCompression.Uncompressed;
             importer.mipmapEnabled = false;
             importer.alphaIsTransparency = true;
-            importer.maxTextureSize = 2048;
+            importer.maxTextureSize = path.Contains("/LD_") ? 4096 : 2048;
             // La tira lejana y la niebla se repiten en horizontal; la estructura del hueco y las cadenas, en vertical.
             var repeats = path.Contains("/FarBackground/") || path.Contains("/FX/") || path.Contains("Hueco_Estructura") || path.Contains("Cadena_Vertical");
             importer.wrapMode = repeats ? TextureWrapMode.Repeat : TextureWrapMode.Clamp;

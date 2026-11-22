@@ -42,7 +42,7 @@ namespace LastDawn.EditorTools.Builders
             var plate = new GameObject("PlacaPresion_S6").transform;
             plate.SetParent(root, false);
             plate.position = new Vector3(plateX, floorY, 0f);
-            var plateArt = Art(plate, "Arte", "PG_Placa_Arriba", new Vector3(0f, -PlateSink, 0f), "Default", -1, true);
+            var plateArt = Art(plate, "Arte", "LD_Placa_Presion_V2", new Vector3(0f, -PlateSink, 0f), "Default", -1, true);
             var plateLight = Indicator(lights, "LuzPlaca", new Vector3(plateX, floorY + 0.55f, 0f), Amber, 0.9f, 1.3f);
 
             // ---- Palanca (Alex): interactuable con el aviso de siempre; el rectángulo del blockout se oculta.
@@ -51,7 +51,7 @@ namespace LastDawn.EditorTools.Builders
                 new Color32(90, 160, 80, 255), InteractorFilter.AlexOnly);
             lever.transform.position += Vector3.up * floorY;
             lever.GetComponent<SpriteRenderer>().enabled = false;
-            var leverArt = Art(lever.transform, "Arte", "PG_Palanca_Reposo", new Vector3(0f, -0.75f, 0f), "Props", 2, true);
+            var leverArt = Art(lever.transform, "Arte", "LD_Palanca_V2", new Vector3(0f, -0.75f, 0f), "Props", 2, true);
             var leverLight = Indicator(lights, "LuzPalanca", new Vector3(leverX - 0.3f, floorY + 0.35f, 0f), Red, 0.8f, 1.1f);
             // Panel eléctrico junto a la palanca (decoración, Nivel1Bunker.md §6B).
             Art(root, "PanelElectrico_Decor", "FG_Caja_Electrica", new Vector3(leverX + 1.4f, floorY + 1.7f, 0f), "Props", 0);
@@ -59,14 +59,14 @@ namespace LastDawn.EditorTools.Builders
             // ---- Polea, cadena y contrapeso, colgados del techo junto a la puerta.
             var pulleyX = s6.XStart + SectionBuilders.S6CounterweightX;
             var pulleyTop = ceilingY - 0.1f;
-            var pulley = Art(root, "Polea", "PG_Polea", new Vector3(pulleyX, pulleyTop, 0f), "Props", 1).transform;
+            var pulley = Art(root, "Polea", "LD_Polea_V2", new Vector3(pulleyX, pulleyTop, 0f), "Props", 1).transform;
             var chainX = pulleyX + ChainOffsetX;
             var chainTop = pulleyTop - ChainAxleDepth;
             var weightRest = floorY + WeightRestHeight;
             var chain = Art(root, "Cadena", "PG_Cadena_Vertical", new Vector3(chainX, (chainTop + weightRest) / 2f, 0f), "Props", 0);
             chain.drawMode = SpriteDrawMode.Tiled;
             chain.size = new Vector2(chain.sprite.rect.width / chain.sprite.pixelsPerUnit, chainTop - weightRest);
-            var weight = Art(root, "Contrapeso", "PG_Contrapeso", new Vector3(chainX, weightRest, 0f), "Props", 2).transform;
+            var weight = Art(root, "Contrapeso", "LD_Contrapeso_V2", new Vector3(chainX, weightRest, 0f), "Props", 2).transform;
             // Cable tenso de la polea al dintel y bloque de poleas sobre la puerta: transmiten el movimiento a la puerta.
             var cable = Art(root, "CableTenso", "PG_Cable_Tenso", new Vector3((chainX + doorLeft + 0.4f) / 2f, chainTop + 0.05f, 0f), "Props", 0);
             cable.drawMode = SpriteDrawMode.Tiled;
@@ -76,11 +76,15 @@ namespace LastDawn.EditorTools.Builders
             // ---- Puerta blindada: el colisionador del blockout se queda; el arte va en un hijo apoyado en el suelo.
             var doorSr = doorObject.GetComponent<SpriteRenderer>();
             doorSr.enabled = false;
-            var doorArt = Art(doorObject.transform, "Arte", "PG_Puerta_Cerrada",
-                new Vector3(0f, -SectionBuilders.S6DoorHeight / 2f, 0f), "Props", 3, true);
+            var doorArt = Art(doorObject.transform, "Arte", "LD_Puerta_Blindada_V2",
+                new Vector3(-0.75f, -SectionBuilders.S6DoorHeight / 2f - 0.2f, 0f), "Props", 3, true);
+            var rightPanel = Art(doorArt.transform, "PanelDerecho", "LD_Puerta_Blindada_V2",
+                new Vector3(1.5f, 0f, 0f), "Props", 3, true);
+            rightPanel.flipX = true;
             var door = doorObject.AddComponent<BlastDoor>();
-            door.Configure(doorArt, doorArt.sprite, BunkerLayers.Load("Ascensor", "PG_Puerta_Abriendo"),
-                BunkerLayers.Load("Ascensor", "PG_Puerta_Abierta"), doorObject.GetComponents<Collider2D>());
+            door.Configure(doorArt, doorArt.sprite, doorArt.sprite, doorArt.sprite, doorObject.GetComponents<Collider2D>());
+            door.SetSlidingPanel(true, 3.6f);
+            door.SetSecondPanel(rightPanel);
             var doorLight = Indicator(lights, "LuzPuerta", new Vector3(doorLeft - 0.35f, floorY + 2.6f, 0f), Red, 1.2f, 2.2f);
             // Lámpara de jaula junto a la puerta, con su luz ámbar parpadeante.
             Art(root, "LamparaJaula", "FG_Lampara_Jaula", new Vector3(doorLeft - 0.4f, floorY + 3.4f, 0f), "Props", 1);
@@ -97,10 +101,11 @@ namespace LastDawn.EditorTools.Builders
             // ---- Lógica, arte y barra de progreso.
             var puzzle = root.gameObject.AddComponent<CounterweightPuzzle>();
             puzzle.Configure(Config(), plate, lever, door, doorLeft, doorRight, floorY);
-            root.gameObject.AddComponent<CounterweightVisual>().Configure(puzzle,
-                plateArt, plateArt.sprite, BunkerLayers.Load("Ascensor", "PG_Placa_Pulsada"),
-                leverArt, leverArt.sprite, BunkerLayers.Load("Ascensor", "PG_Palanca_Activa"),
+            var visual = root.gameObject.AddComponent<CounterweightVisual>();
+            visual.Configure(puzzle, plateArt, plateArt.sprite, plateArt.sprite,
+                leverArt, leverArt.sprite, leverArt.sprite,
                 pulley, weight, chain, chainTop, weightRest, plateLight, leverLight, doorLight);
+            visual.SetContinuousMotion(true);
             root.gameObject.AddComponent<LastDawn.UI.CounterweightMessages>().Configure(puzzle);
             CoopBuilder.ProgressBar(root, puzzle, new Vector3((plateX + leverX) / 2f, floorY + 2.6f, 0f));
             return puzzle;

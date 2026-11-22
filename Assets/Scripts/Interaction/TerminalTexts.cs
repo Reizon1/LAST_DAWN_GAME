@@ -12,7 +12,7 @@ namespace LastDawn.Interaction
 
         // Avisos del mecanismo de contrapeso de la puerta blindada (sección 6).
         public const string LeverLocked = "La palanca no cede: el contrapeso debe estabilizarse desde la placa de presión.";
-        public const string CounterweightGaveWay = "El contrapeso ha cedido: hay que mantener la placa hasta que la puerta se abra del todo.";
+        public const string CounterweightLatched = "Contrapeso enclavado. Eva puede dejar la placa. ¡Los dos a la puerta!";
         public const string DoorClosingWarning = "¡La puerta va a cerrarse!";
         public const string DoorClosed = "La puerta se ha cerrado. El mecanismo vuelve a su posición inicial.";
     }

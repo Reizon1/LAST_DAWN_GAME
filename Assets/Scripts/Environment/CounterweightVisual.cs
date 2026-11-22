@@ -13,7 +13,7 @@ namespace LastDawn.Environment
     ///   · Polea: tiembla un píxel mientras la cadena corre.
     ///   · Luces: placa (ámbar → verde), palanca (roja bloqueada → verde lista) y puerta (roja → verde, parpadeo
     ///     rojo en el aviso de cierre).
-    /// Sin rotaciones ni escalas: solo cambios de sprite y desplazamientos ajustados a la rejilla de píxeles.
+    /// Con el nuevo arte, la placa desciende y la palanca gira; el contrapeso y la cadena siguen la apertura.
     /// </summary>
     public class CounterweightVisual : MonoBehaviour
     {
@@ -23,6 +23,8 @@ namespace LastDawn.Environment
         [SerializeField] SpriteRenderer plateArt;
         [SerializeField] Sprite plateUp;
         [SerializeField] Sprite platePressed;
+        [SerializeField] bool continuousMotion;
+        [SerializeField, Min(0f)] float plateTravel = 0.12f;
 
         [Header("Palanca")]
         [SerializeField] SpriteRenderer leverArt;
@@ -30,6 +32,7 @@ namespace LastDawn.Environment
         [SerializeField] Sprite leverPulled;
         [Tooltip("Recorrido de la palanca a partir del cual se muestra bajada.")]
         [SerializeField, Range(0f, 1f)] float leverDownAt = 0.6f;
+        [SerializeField] float leverPullAngle = -42f;
         [Tooltip("Duración del temblor de la palanca cuando no cede (s).")]
         [SerializeField, Min(0f)] float deniedShake = 0.35f;
 
@@ -60,6 +63,7 @@ namespace LastDawn.Environment
         const float Px = 1f / 32f;
         Vector3 _pulleyRest;
         Vector3 _leverRest;
+        Vector3 _plateRest;
         float _deniedTimer;
         float _lastWeightY;
         float _shakeClock;
@@ -89,8 +93,11 @@ namespace LastDawn.Environment
         {
             if (pulley != null) _pulleyRest = pulley.localPosition;
             if (leverArt != null) _leverRest = leverArt.transform.localPosition;
+            if (plateArt != null) _plateRest = plateArt.transform.localPosition;
             _lastWeightY = weightRestY;
         }
+
+        public void SetContinuousMotion(bool enabled) => continuousMotion = enabled;
 
         void OnEnable()
         {
@@ -112,7 +119,11 @@ namespace LastDawn.Environment
             var side = Mathf.FloorToInt(_shakeClock / 0.05f) % 2 == 0 ? 1f : -1f;
 
             // Placa.
-            if (plateArt != null) plateArt.sprite = puzzle.PlateHeld ? platePressed : plateUp;
+            if (plateArt != null)
+            {
+                plateArt.sprite = continuousMotion ? plateUp : puzzle.PlateHeld ? platePressed : plateUp;
+                plateArt.transform.localPosition = _plateRest + Vector3.down * (continuousMotion && puzzle.PlateHeld ? plateTravel : 0f);
+            }
 
             // Palanca: bajada desde que el recorrido pasa la mitad y mientras el mecanismo sigue en marcha.
             if (leverArt != null)
@@ -120,7 +131,13 @@ namespace LastDawn.Environment
                 var down = puzzle.LeverProgress >= leverDownAt || state == CounterweightState.LeverPulled ||
                            state == CounterweightState.DoorOpening || state == CounterweightState.DoorOpen ||
                            state == CounterweightState.Completed;
-                leverArt.sprite = down ? leverPulled : leverRest;
+                var pull = state == CounterweightState.LeverPulled || state == CounterweightState.DoorOpening ||
+                           state == CounterweightState.DoorOpen || state == CounterweightState.Completed
+                    ? 1f : puzzle.LeverProgress;
+                leverArt.sprite = continuousMotion ? leverRest : down ? leverPulled : leverRest;
+                leverArt.transform.localRotation = continuousMotion
+                    ? Quaternion.Euler(0f, 0f, leverPullAngle * pull)
+                    : Quaternion.identity;
                 _deniedTimer = Mathf.Max(0f, _deniedTimer - Time.deltaTime);
                 leverArt.transform.localPosition = _leverRest + Vector3.right * (_deniedTimer > 0f ? side * Px : 0f);
             }
@@ -138,7 +155,7 @@ namespace LastDawn.Environment
                 chain.size = new Vector2(chain.size.x, length);
                 chain.transform.position = new Vector3(chain.transform.position.x, y + length * 0.5f, chain.transform.position.z);
             }
-            if (pulley != null) pulley.localPosition = _pulleyRest + Vector3.up * (movingChain ? side * Px : 0f);
+            if (pulley != null) pulley.localPosition = _pulleyRest + Vector3.up * (!continuousMotion && movingChain ? side * Px : 0f);
 
             // Luces.
             if (plateLight != null) plateLight.color = puzzle.PlateHeld ? readyColor : idleColor;

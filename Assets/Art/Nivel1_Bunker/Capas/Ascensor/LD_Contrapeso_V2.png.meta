@@ -1,0 +1,755 @@
+fileFormatVersion: 2
+guid: 4babfe07e58806846b92802105a751a3
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7207940284515307062
+    second: LD_Contrapeso_V2_0
+  - first:
+      213: -5845122436253945207
+    second: LD_Contrapeso_V2_1
+  - first:
+      213: -2304212749731290991
+    second: LD_Contrapeso_V2_2
+  - first:
+      213: -5848513341020072015
+    second: LD_Contrapeso_V2_3
+  - first:
+      213: -7548508800940517208
+    second: LD_Contrapeso_V2_4
+  - first:
+      213: -3530097435981714694
+    second: LD_Contrapeso_V2_5
+  - first:
+      213: 1899706917554920852
+    second: LD_Contrapeso_V2_6
+  - first:
+      213: 1176015041947442981
+    second: LD_Contrapeso_V2_7
+  - first:
+      213: -3122910925824846761
+    second: LD_Contrapeso_V2_8
+  - first:
+      213: 8394444417379542254
+    second: LD_Contrapeso_V2_9
+  - first:
+      213: 5179823663360459511
+    second: LD_Contrapeso_V2_10
+  - first:
+      213: 7471439816468232224
+    second: LD_Contrapeso_V2_11
+  - first:
+      213: -4478598235305477206
+    second: LD_Contrapeso_V2_12
+  - first:
+      213: 8258653298501180778
+    second: LD_Contrapeso_V2_13
+  - first:
+      213: 6784696987213029386
+    second: LD_Contrapeso_V2_14
+  - first:
+      213: -3526693983866103882
+    second: LD_Contrapeso_V2_15
+  - first:
+      213: -7373336097347297956
+    second: LD_Contrapeso_V2_16
+  - first:
+      213: 5318347088934894045
+    second: LD_Contrapeso_V2_17
+  - first:
+      213: 7940001468306443364
+    second: LD_Contrapeso_V2_18
+  - first:
+      213: -8875956811043474447
+    second: LD_Contrapeso_V2_19
+  - first:
+      213: 7026928744024934385
+    second: LD_Contrapeso_V2_20
+  - first:
+      213: 3601960129906206610
+    second: LD_Contrapeso_V2_21
+  - first:
+      213: -9192748102577920504
+    second: LD_Contrapeso_V2_22
+  - first:
+      213: -461701422819477508
+    second: LD_Contrapeso_V2_23
+  - first:
+      213: 7803964189417599560
+    second: LD_Contrapeso_V2_24
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 0
+  spriteMeshType: 0
+  alignment: 2
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 890
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: LD_Contrapeso_V2_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1027
+        width: 58
+        height: 172
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac1bc33208048fb90800000000000000
+      internalID: -7207940284515307062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Contrapeso_V2_1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1288
+        height: 1176
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 982fa6eec14f1eea0800000000000000
+      internalID: -5845122436253945207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Contrapeso_V2_2
+      rect:
+        serializedVersion: 2
+        x: 1247
+        y: 859
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 190275d56bac500e0800000000000000
+      internalID: -2304212749731290991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Contrapeso_V2_3
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 753
+        width: 60
+        height: 85
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b79d546a18e5dea0800000000000000
+      internalID: -5848513341020072015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Contrapeso_V2_4
+      rect:
+        serializedVersion: 2
+        x: 1265
+        y: 753
+        width: 23
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a8d7004d3f4e3790800000000000000
+      internalID: -7548508800940517208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Contrapeso_V2_5
+      rect:
+        serializedVersion: 2
+        x: 1223
+        y: 672
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afaeac1d513920fc0800000000000000
+      internalID: -3530097435981714694
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Contrapeso_V2_6
+      rect:
+        serializedVersion: 2
+        x: 1231
+        y: 651
+        width: 33
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49d963e506d1d5a10800000000000000
+      internalID: 1899706917554920852
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Contrapeso_V2_7
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 622
+        width: 8
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52f1bc9237b025010800000000000000
+      internalID: 1176015041947442981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Contrapeso_V2_8
+      rect:
+        serializedVersion: 2
+        x: 1257
+        y: 616
+        width: 5
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75416011f0139a4d0800000000000000
+      internalID: -3122910925824846761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Contrapeso_V2_9
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 591
+        width: 13
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee42ba0d8be0f7470800000000000000
+      internalID: 8394444417379542254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Contrapeso_V2_10
+      rect:
+        serializedVersion: 2
+        x: 1250
+        y: 589
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f243cd8d2e62e740800000000000000
+      internalID: 5179823663360459511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Contrapeso_V2_11
+      rect:
+        serializedVersion: 2
+        x: 1265
+        y: 574
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0287c4d7de2efa760800000000000000
+      internalID: 7471439816468232224
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Contrapeso_V2_12
+      rect:
+        serializedVersion: 2
+        x: 1275
+        y: 512
+        width: 5
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aabfce432a2d8d1c0800000000000000
+      internalID: -4478598235305477206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Contrapeso_V2_13
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 452
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6d55443b61ac9270800000000000000
+      internalID: 8258653298501180778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Contrapeso_V2_14
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 452
+        width: 33
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a00ee7786f5182e50800000000000000
+      internalID: 6784696987213029386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Contrapeso_V2_15
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 437
+        width: 5
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b75724c18aae0fc0800000000000000
+      internalID: -3526693983866103882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Contrapeso_V2_16
+      rect:
+        serializedVersion: 2
+        x: 1272
+        y: 429
+        width: 6
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5d9c0492e5aca990800000000000000
+      internalID: -7373336097347297956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Contrapeso_V2_17
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 349
+        width: 37
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd97234ef709ec940800000000000000
+      internalID: 5318347088934894045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Contrapeso_V2_18
+      rect:
+        serializedVersion: 2
+        x: 437
+        y: 61
+        width: 52
+        height: 4
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46c4c7a744d803e60800000000000000
+      internalID: 7940001468306443364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Contrapeso_V2_19
+      rect:
+        serializedVersion: 2
+        x: 904
+        y: 61
+        width: 34
+        height: 4
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f37b04ae4442d480800000000000000
+      internalID: -8875956811043474447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Contrapeso_V2_20
+      rect:
+        serializedVersion: 2
+        x: 447
+        y: 18
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f78691667aa48160800000000000000
+      internalID: 7026928744024934385
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Contrapeso_V2_21
+      rect:
+        serializedVersion: 2
+        x: 745
+        y: 18
+        width: 5
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 297ed2677abbcf130800000000000000
+      internalID: 3601960129906206610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Contrapeso_V2_22
+      rect:
+        serializedVersion: 2
+        x: 777
+        y: 16
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80662345e4ccc6080800000000000000
+      internalID: -9192748102577920504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Contrapeso_V2_23
+      rect:
+        serializedVersion: 2
+        x: 801
+        y: 18
+        width: 5
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf77d8c8005b799f0800000000000000
+      internalID: -461701422819477508
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Contrapeso_V2_24
+      rect:
+        serializedVersion: 2
+        x: 897
+        y: 16
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 842fa1645104d4c60800000000000000
+      internalID: 7803964189417599560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable: {}
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

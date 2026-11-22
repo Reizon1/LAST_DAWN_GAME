@@ -1,0 +1,1655 @@
+fileFormatVersion: 2
+guid: 868b6cabec17b3b4698911d97c78a7dd
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5964364857379965654
+    second: LD_Placa_Presion_V2_0
+  - first:
+      213: -8862552823318855981
+    second: LD_Placa_Presion_V2_1
+  - first:
+      213: 3671821625359569213
+    second: LD_Placa_Presion_V2_2
+  - first:
+      213: -9121160884315445806
+    second: LD_Placa_Presion_V2_3
+  - first:
+      213: 8096462290844869074
+    second: LD_Placa_Presion_V2_4
+  - first:
+      213: 3293509324076681541
+    second: LD_Placa_Presion_V2_5
+  - first:
+      213: 5411488216487577995
+    second: LD_Placa_Presion_V2_6
+  - first:
+      213: 1417814047570306589
+    second: LD_Placa_Presion_V2_7
+  - first:
+      213: 5671429026379465760
+    second: LD_Placa_Presion_V2_8
+  - first:
+      213: 2426516525330267688
+    second: LD_Placa_Presion_V2_9
+  - first:
+      213: -4115587591456792558
+    second: LD_Placa_Presion_V2_10
+  - first:
+      213: 8573238690618354249
+    second: LD_Placa_Presion_V2_11
+  - first:
+      213: 6063610931014683078
+    second: LD_Placa_Presion_V2_12
+  - first:
+      213: 2016258957577085182
+    second: LD_Placa_Presion_V2_13
+  - first:
+      213: 3732123664795439336
+    second: LD_Placa_Presion_V2_14
+  - first:
+      213: -3300438610971490843
+    second: LD_Placa_Presion_V2_15
+  - first:
+      213: -7510476647050825310
+    second: LD_Placa_Presion_V2_16
+  - first:
+      213: -2734912615840897388
+    second: LD_Placa_Presion_V2_17
+  - first:
+      213: -5213582438119552470
+    second: LD_Placa_Presion_V2_18
+  - first:
+      213: 4640041761235538561
+    second: LD_Placa_Presion_V2_19
+  - first:
+      213: -4785907307306565088
+    second: LD_Placa_Presion_V2_20
+  - first:
+      213: 1235654367034967332
+    second: LD_Placa_Presion_V2_21
+  - first:
+      213: -3028079869571636829
+    second: LD_Placa_Presion_V2_22
+  - first:
+      213: 1651130824448075550
+    second: LD_Placa_Presion_V2_23
+  - first:
+      213: -1567120864936456004
+    second: LD_Placa_Presion_V2_24
+  - first:
+      213: -7918544013743918526
+    second: LD_Placa_Presion_V2_25
+  - first:
+      213: 7397954925482105911
+    second: LD_Placa_Presion_V2_26
+  - first:
+      213: 3893591655247564352
+    second: LD_Placa_Presion_V2_27
+  - first:
+      213: -6274558265523723560
+    second: LD_Placa_Presion_V2_28
+  - first:
+      213: -5207840439482265487
+    second: LD_Placa_Presion_V2_29
+  - first:
+      213: 2140355628339173889
+    second: LD_Placa_Presion_V2_30
+  - first:
+      213: 412334565178048837
+    second: LD_Placa_Presion_V2_31
+  - first:
+      213: -2321999520618970516
+    second: LD_Placa_Presion_V2_32
+  - first:
+      213: 3474795901796225654
+    second: LD_Placa_Presion_V2_33
+  - first:
+      213: -7432754019823332857
+    second: LD_Placa_Presion_V2_34
+  - first:
+      213: -2177442478461480059
+    second: LD_Placa_Presion_V2_35
+  - first:
+      213: 1263803131893163430
+    second: LD_Placa_Presion_V2_36
+  - first:
+      213: 5246862663479854348
+    second: LD_Placa_Presion_V2_37
+  - first:
+      213: 1942977189137822071
+    second: LD_Placa_Presion_V2_38
+  - first:
+      213: 6073820577414015868
+    second: LD_Placa_Presion_V2_39
+  - first:
+      213: 2822428242045646389
+    second: LD_Placa_Presion_V2_40
+  - first:
+      213: 2138430500744977718
+    second: LD_Placa_Presion_V2_41
+  - first:
+      213: -6153836032402235856
+    second: LD_Placa_Presion_V2_42
+  - first:
+      213: -2135229969690261932
+    second: LD_Placa_Presion_V2_43
+  - first:
+      213: -1640125187196713840
+    second: LD_Placa_Presion_V2_44
+  - first:
+      213: -8893069068728996029
+    second: LD_Placa_Presion_V2_45
+  - first:
+      213: 8914491290360086617
+    second: LD_Placa_Presion_V2_46
+  - first:
+      213: -3404465953042163307
+    second: LD_Placa_Presion_V2_47
+  - first:
+      213: 1142550486748989071
+    second: LD_Placa_Presion_V2_48
+  - first:
+      213: -849139840948333998
+    second: LD_Placa_Presion_V2_49
+  - first:
+      213: -8779674397397364123
+    second: LD_Placa_Presion_V2_50
+  - first:
+      213: -4767775656960080282
+    second: LD_Placa_Presion_V2_51
+  - first:
+      213: 3059882594374241887
+    second: LD_Placa_Presion_V2_52
+  - first:
+      213: -7801187602893244504
+    second: LD_Placa_Presion_V2_53
+  - first:
+      213: 5523412112808737278
+    second: LD_Placa_Presion_V2_54
+  - first:
+      213: 8422764816824059401
+    second: LD_Placa_Presion_V2_55
+  - first:
+      213: 5143888578980442570
+    second: LD_Placa_Presion_V2_56
+  - first:
+      213: -3186828792090993871
+    second: LD_Placa_Presion_V2_57
+  - first:
+      213: -8109551318734258012
+    second: LD_Placa_Presion_V2_58
+  - first:
+      213: 5373584589444957392
+    second: LD_Placa_Presion_V2_59
+  - first:
+      213: 2096090821893203676
+    second: LD_Placa_Presion_V2_60
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 0
+  spriteMeshType: 0
+  alignment: 7
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1210
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: LD_Placa_Presion_V2_0
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 515
+        width: 292
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6dac4fabc3ea5c250800000000000000
+      internalID: 5964364857379965654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Placa_Presion_V2_1
+      rect:
+        serializedVersion: 2
+        x: 669
+        y: 627
+        width: 148
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3deb1fab923e10580800000000000000
+      internalID: -8862552823318855981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Placa_Presion_V2_2
+      rect:
+        serializedVersion: 2
+        x: 862
+        y: 627
+        width: 23
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d31972a605ee4f230800000000000000
+      internalID: 3671821625359569213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Placa_Presion_V2_3
+      rect:
+        serializedVersion: 2
+        x: 886
+        y: 631
+        width: 5
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d5a03f60802b6180800000000000000
+      internalID: -9121160884315445806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Placa_Presion_V2_4
+      rect:
+        serializedVersion: 2
+        x: 892
+        y: 625
+        width: 43
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d1672f7e896c5070800000000000000
+      internalID: 8096462290844869074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Placa_Presion_V2_5
+      rect:
+        serializedVersion: 2
+        x: 942
+        y: 579
+        width: 56
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 549070ec745e4bd20800000000000000
+      internalID: 3293509324076681541
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Placa_Presion_V2_6
+      rect:
+        serializedVersion: 2
+        x: 992
+        y: 599
+        width: 22
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8944f19cd7791b40800000000000000
+      internalID: 5411488216487577995
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Placa_Presion_V2_7
+      rect:
+        serializedVersion: 2
+        x: 1023
+        y: 628
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d16acf64d561da310800000000000000
+      internalID: 1417814047570306589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Placa_Presion_V2_8
+      rect:
+        serializedVersion: 2
+        x: 1029
+        y: 603
+        width: 37
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0240036a6a6f4be40800000000000000
+      internalID: 5671429026379465760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Placa_Presion_V2_9
+      rect:
+        serializedVersion: 2
+        x: 1039
+        y: 628
+        width: 5
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82efced6ce7bca120800000000000000
+      internalID: 2426516525330267688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Placa_Presion_V2_10
+      rect:
+        serializedVersion: 2
+        x: 1069
+        y: 613
+        width: 9
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 210663114ee72e6c0800000000000000
+      internalID: -4115587591456792558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Placa_Presion_V2_11
+      rect:
+        serializedVersion: 2
+        x: 1083
+        y: 617
+        width: 27
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94a21f88a234af670800000000000000
+      internalID: 8573238690618354249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Placa_Presion_V2_12
+      rect:
+        serializedVersion: 2
+        x: 1194
+        y: 519
+        width: 226
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c94e4fe306462450800000000000000
+      internalID: 6063610931014683078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Placa_Presion_V2_13
+      rect:
+        serializedVersion: 2
+        x: 1463
+        y: 605
+        width: 249
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef0e49dd6d03bfb10800000000000000
+      internalID: 2016258957577085182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Placa_Presion_V2_14
+      rect:
+        serializedVersion: 2
+        x: 1759
+        y: 516
+        width: 226
+        height: 132
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e016f113ba2bc330800000000000000
+      internalID: 3732123664795439336
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Placa_Presion_V2_15
+      rect:
+        serializedVersion: 2
+        x: 468
+        y: 501
+        width: 99
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e58f0ed19c7232d0800000000000000
+      internalID: -3300438610971490843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Placa_Presion_V2_16
+      rect:
+        serializedVersion: 2
+        x: 898
+        y: 553
+        width: 16
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a13bae184d65c790800000000000000
+      internalID: -7510476647050825310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Placa_Presion_V2_17
+      rect:
+        serializedVersion: 2
+        x: 1063
+        y: 613
+        width: 5
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 496a1115773ab0ad0800000000000000
+      internalID: -2734912615840897388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Placa_Presion_V2_18
+      rect:
+        serializedVersion: 2
+        x: 1083
+        y: 613
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2a4ba03562a5a7b0800000000000000
+      internalID: -5213582438119552470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Placa_Presion_V2_19
+      rect:
+        serializedVersion: 2
+        x: 379
+        y: 521
+        width: 19
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1821c69d56db46040800000000000000
+      internalID: 4640041761235538561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Placa_Presion_V2_20
+      rect:
+        serializedVersion: 2
+        x: 819
+        y: 501
+        width: 18
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 022cb0c29aa059db0800000000000000
+      internalID: -4785907307306565088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Placa_Presion_V2_21
+      rect:
+        serializedVersion: 2
+        x: 844
+        y: 530
+        width: 13
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 425874c991de52110800000000000000
+      internalID: 1235654367034967332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Placa_Presion_V2_22
+      rect:
+        serializedVersion: 2
+        x: 860
+        y: 531
+        width: 21
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a1ebaee6691af5d0800000000000000
+      internalID: -3028079869571636829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Placa_Presion_V2_23
+      rect:
+        serializedVersion: 2
+        x: 924
+        y: 521
+        width: 25
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e17ecec9cbef9e610800000000000000
+      internalID: 1651130824448075550
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Placa_Presion_V2_24
+      rect:
+        serializedVersion: 2
+        x: 990
+        y: 499
+        width: 148
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb01c5550e7704ae0800000000000000
+      internalID: -1567120864936456004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Placa_Presion_V2_25
+      rect:
+        serializedVersion: 2
+        x: 1596
+        y: 486
+        width: 101
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2427f7a7c2eab1290800000000000000
+      internalID: -7918544013743918526
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Placa_Presion_V2_26
+      rect:
+        serializedVersion: 2
+        x: 1071
+        y: 510
+        width: 5
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73c56b50fc0daa660800000000000000
+      internalID: 7397954925482105911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Placa_Presion_V2_27
+      rect:
+        serializedVersion: 2
+        x: 1626
+        y: 491
+        width: 5
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04ec4773bf0d80630800000000000000
+      internalID: 3893591655247564352
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Placa_Presion_V2_28
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 55
+        width: 4
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d2a7f4608a4ce8a0800000000000000
+      internalID: -6274558265523723560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Placa_Presion_V2_29
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 0
+        width: 2101
+        height: 470
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 170debd66b80ab7b0800000000000000
+      internalID: -5207840439482265487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Placa_Presion_V2_30
+      rect:
+        serializedVersion: 2
+        x: 73
+        y: 16
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10a1a289a1214bd10800000000000000
+      internalID: 2140355628339173889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Placa_Presion_V2_31
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 0
+        width: 43
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5418d063a18e8b500800000000000000
+      internalID: 412334565178048837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Placa_Presion_V2_32
+      rect:
+        serializedVersion: 2
+        x: 89
+        y: 48
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6201ec0db996cfd0800000000000000
+      internalID: -2321999520618970516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Placa_Presion_V2_33
+      rect:
+        serializedVersion: 2
+        x: 146
+        y: 82
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6721c816674f83030800000000000000
+      internalID: 3474795901796225654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Placa_Presion_V2_34
+      rect:
+        serializedVersion: 2
+        x: 315
+        y: 22
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 702d291799d89d890800000000000000
+      internalID: -7432754019823332857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Placa_Presion_V2_35
+      rect:
+        serializedVersion: 2
+        x: 323
+        y: 34
+        width: 5
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58315783a9b28c1e0800000000000000
+      internalID: -2177442478461480059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Placa_Presion_V2_36
+      rect:
+        serializedVersion: 2
+        x: 339
+        y: 32
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a5a486a04ee98110800000000000000
+      internalID: 1263803131893163430
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Placa_Presion_V2_37
+      rect:
+        serializedVersion: 2
+        x: 578
+        y: 16
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c050af91bc990d840800000000000000
+      internalID: 5246862663479854348
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Placa_Presion_V2_38
+      rect:
+        serializedVersion: 2
+        x: 586
+        y: 16
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7713f3d8577d6fa10800000000000000
+      internalID: 1942977189137822071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Placa_Presion_V2_39
+      rect:
+        serializedVersion: 2
+        x: 749
+        y: 0
+        width: 39
+        height: 4
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7b683a72ab8a4450800000000000000
+      internalID: 6073820577414015868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Placa_Presion_V2_40
+      rect:
+        serializedVersion: 2
+        x: 827
+        y: 32
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 536392348874b2720800000000000000
+      internalID: 2822428242045646389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Placa_Presion_V2_41
+      rect:
+        serializedVersion: 2
+        x: 840
+        y: 60
+        width: 15
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63dd3c5e53b3dad10800000000000000
+      internalID: 2138430500744977718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Placa_Presion_V2_42
+      rect:
+        serializedVersion: 2
+        x: 998
+        y: 57
+        width: 16
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03e5aa2abbe299aa0800000000000000
+      internalID: -6153836032402235856
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Placa_Presion_V2_43
+      rect:
+        serializedVersion: 2
+        x: 1004
+        y: 32
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45608dec7a32e52e0800000000000000
+      internalID: -2135229969690261932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Placa_Presion_V2_44
+      rect:
+        serializedVersion: 2
+        x: 1071
+        y: 96
+        width: 4
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09408fdf4da1d39e0800000000000000
+      internalID: -1640125187196713840
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Placa_Presion_V2_45
+      rect:
+        serializedVersion: 2
+        x: 1117
+        y: 121
+        width: 78
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34fe46bacc8759480800000000000000
+      internalID: -8893069068728996029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Placa_Presion_V2_46
+      rect:
+        serializedVersion: 2
+        x: 1135
+        y: 50
+        width: 5
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9500a3bf892a6bb70800000000000000
+      internalID: 8914491290360086617
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Placa_Presion_V2_47
+      rect:
+        serializedVersion: 2
+        x: 1141
+        y: 50
+        width: 5
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 599920bd048e0c0d0800000000000000
+      internalID: -3404465953042163307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Placa_Presion_V2_48
+      rect:
+        serializedVersion: 2
+        x: 1151
+        y: 49
+        width: 5
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f868f9c3d972bdf00800000000000000
+      internalID: 1142550486748989071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Placa_Presion_V2_49
+      rect:
+        serializedVersion: 2
+        x: 1181
+        y: 24
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25294a740df3734f0800000000000000
+      internalID: -849139840948333998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Placa_Presion_V2_50
+      rect:
+        serializedVersion: 2
+        x: 1254
+        y: 16
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 562d98bf6a4582680800000000000000
+      internalID: -8779674397397364123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Placa_Presion_V2_51
+      rect:
+        serializedVersion: 2
+        x: 1262
+        y: 21
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 666c32efc4575ddb0800000000000000
+      internalID: -4767775656960080282
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Placa_Presion_V2_52
+      rect:
+        serializedVersion: 2
+        x: 1342
+        y: 18
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5ec314f103e67a20800000000000000
+      internalID: 3059882594374241887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Placa_Presion_V2_53
+      rect:
+        serializedVersion: 2
+        x: 1360
+        y: 16
+        width: 4
+        height: 4
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a7fd57253d9cb390800000000000000
+      internalID: -7801187602893244504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Placa_Presion_V2_54
+      rect:
+        serializedVersion: 2
+        x: 1704
+        y: 30
+        width: 16
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef9fd046d0a17ac40800000000000000
+      internalID: 5523412112808737278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Placa_Presion_V2_55
+      rect:
+        serializedVersion: 2
+        x: 1730
+        y: 82
+        width: 4
+        height: 4
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 906c475a9fba3e470800000000000000
+      internalID: 8422764816824059401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Placa_Presion_V2_56
+      rect:
+        serializedVersion: 2
+        x: 1761
+        y: 32
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac1715ab863c26740800000000000000
+      internalID: 5143888578980442570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Placa_Presion_V2_57
+      rect:
+        serializedVersion: 2
+        x: 1821
+        y: 18
+        width: 5
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13bdd6f191c16c3d0800000000000000
+      internalID: -3186828792090993871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Placa_Presion_V2_58
+      rect:
+        serializedVersion: 2
+        x: 1825
+        y: 18
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a04b07ba06157f80800000000000000
+      internalID: -8109551318734258012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Placa_Presion_V2_59
+      rect:
+        serializedVersion: 2
+        x: 1833
+        y: 20
+        width: 7
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d44160b6bec29a40800000000000000
+      internalID: 5373584589444957392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Placa_Presion_V2_60
+      rect:
+        serializedVersion: 2
+        x: 1841
+        y: 18
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd6a6e73f7fc61d10800000000000000
+      internalID: 2096090821893203676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable: {}
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -7,7 +7,7 @@ namespace LastDawn.Environment
     /// Puerta blindada de la superficie (sección 6). No decide cuándo abrirse: la apertura (0 = cerrada, 1 = abierta)
     /// la marca quien la controla (<c>CounterweightPuzzle</c>) o la cinemática con <see cref="Open"/>.
     ///
-    /// Visual: tres sprites (cerrada, abriéndose, abierta) con la base alineada; mientras se mueve tiembla un píxel.
+    /// Visual: una o dos hojas se deslizan hacia arriba; las escenas anteriores conservan los tres sprites.
     /// Colisión: bloquea el paso hasta estar abierta del todo.
     /// </summary>
     public class BlastDoor : MonoBehaviour
@@ -19,6 +19,10 @@ namespace LastDawn.Environment
         [SerializeField] Sprite openSprite;
         [Tooltip("Apertura a partir de la cual se muestra el sprite intermedio.")]
         [SerializeField, Range(0.01f, 0.99f)] float openingThreshold = 0.25f;
+        [Tooltip("Una sola hoja se desliza hacia arriba en vez de cambiar de sprite.")]
+        [SerializeField] bool slidingPanel;
+        [SerializeField, Min(0f)] float liftDistance = 3.6f;
+        [SerializeField] SpriteRenderer secondPanel;
 
         [Header("Temblor mientras se mueve")]
         [Tooltip("Amplitud del temblor (u). 1/32 = un píxel de la cámara.")]
@@ -56,6 +60,15 @@ namespace LastDawn.Environment
             openSprite = open;
             blockers = blocking;
         }
+
+        public void SetSlidingPanel(bool enabled, float distance)
+        {
+            slidingPanel = enabled;
+            liftDistance = Mathf.Max(0f, distance);
+            if (art != null) _artRest = art.transform.localPosition;
+        }
+
+        public void SetSecondPanel(SpriteRenderer panel) => secondPanel = panel;
 
         void Awake()
         {
@@ -97,8 +110,15 @@ namespace LastDawn.Environment
 
             if (art != null)
             {
-                art.sprite = value >= 1f ? openSprite : value >= openingThreshold ? openingSprite : closedSprite;
-                art.transform.localPosition = _artRest + Vector3.right * (_moving ? _shakeSide * shakeAmplitude : 0f);
+                art.sprite = slidingPanel ? closedSprite : value >= 1f ? openSprite : value >= openingThreshold ? openingSprite : closedSprite;
+                art.transform.localPosition = _artRest + Vector3.up * (slidingPanel ? liftDistance * value : 0f)
+                    + Vector3.right * (_moving ? _shakeSide * shakeAmplitude : 0f);
+                art.enabled = !slidingPanel || value < 1f;
+                if (secondPanel != null)
+                {
+                    secondPanel.sprite = art.sprite;
+                    secondPanel.enabled = art.enabled;
+                }
             }
             if (blockers != null)
                 foreach (var c in blockers)
@@ -116,7 +136,8 @@ namespace LastDawn.Environment
             if (_shakeTimer < shakeInterval) return;
             _shakeTimer = 0f;
             _shakeSide = -_shakeSide;
-            art.transform.localPosition = _artRest + Vector3.right * (_shakeSide * shakeAmplitude);
+            art.transform.localPosition = _artRest + Vector3.up * (slidingPanel ? liftDistance * Openness : 0f)
+                + Vector3.right * (_shakeSide * shakeAmplitude);
         }
 
         void LateUpdate()
@@ -124,7 +145,7 @@ namespace LastDawn.Environment
             // Si nadie ha cambiado la apertura en este fotograma, la puerta está quieta.
             if (!_moving || _lastChangeFrame == Time.frameCount) return;
             _moving = false;
-            if (art != null) art.transform.localPosition = _artRest;
+            if (art != null) art.transform.localPosition = _artRest + Vector3.up * (slidingPanel ? liftDistance * Openness : 0f);
         }
     }
 }

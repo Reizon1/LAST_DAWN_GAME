@@ -73,7 +73,8 @@ namespace LastDawn.Tests.PlayMode
             Assert.IsTrue(_p.PlateHeld, "la placa detecta a Eva");
             Assert.AreEqual(CounterweightState.PlatePressed, _p.State);
             var art = _p.Plate.Find("Arte").GetComponent<SpriteRenderer>();
-            Assert.AreEqual("PG_Placa_Pulsada", art.sprite.name, "se ve presionada");
+            Assert.AreEqual("LD_Placa_Presion_V2", art.sprite.name, "se ve la nueva placa");
+            Assert.Less(art.transform.localPosition.y, -0.25f, "la placa desciende al presionarla");
             yield return new WaitForSeconds(0.5f);
             Assert.AreEqual(1f, _p.Alignment, 0.001f, "el contrapeso se alinea");
             Assert.IsTrue(_p.LeverReady);
@@ -138,8 +139,13 @@ namespace LastDawn.Tests.PlayMode
             var door = _p.Door;
             Assert.IsTrue(door.IsOpen);
             Assert.IsFalse(door.GetComponent<Collider2D>().enabled, "se puede pasar");
-            Assert.AreEqual("PG_Puerta_Abierta", door.transform.Find("Arte").GetComponent<SpriteRenderer>().sprite.name);
-            Assert.AreEqual("PG_Palanca_Activa", _p.Lever.transform.Find("Arte").GetComponent<SpriteRenderer>().sprite.name);
+            var doorArt = door.transform.Find("Arte").GetComponent<SpriteRenderer>();
+            Assert.AreEqual("LD_Puerta_Blindada_V2", doorArt.sprite.name);
+            Assert.IsFalse(doorArt.enabled, "las dos hojas han subido fuera del hueco");
+            Assert.IsFalse(doorArt.transform.Find("PanelDerecho").GetComponent<SpriteRenderer>().enabled);
+            var leverArt = _p.Lever.transform.Find("Arte").GetComponent<SpriteRenderer>();
+            Assert.AreEqual("LD_Palanca_V2", leverArt.sprite.name);
+            Assert.Less(leverArt.transform.localEulerAngles.z > 180f ? leverArt.transform.localEulerAngles.z - 360f : leverArt.transform.localEulerAngles.z, -30f);
             // Abierta del todo, la puerta queda bloqueada: Eva ya puede soltar la placa.
             Place(Eva, PlateX - 3f, Floor);
             yield return new WaitForSeconds(0.5f);
@@ -159,7 +165,8 @@ namespace LastDawn.Tests.PlayMode
             AlexIn.interactHeld = false;
             var art = _p.Door.transform.Find("Arte").GetComponent<SpriteRenderer>();
             Assert.AreEqual(CounterweightState.DoorOpening, _p.State);
-            Assert.AreEqual("PG_Puerta_Abriendo", art.sprite.name);
+            Assert.AreEqual("LD_Puerta_Blindada_V2", art.sprite.name);
+            Assert.Greater(art.transform.localPosition.y, 0f, "la hoja sube progresivamente");
             Assert.IsTrue(_p.Door.GetComponent<Collider2D>().enabled, "no se pasa hasta que está abierta del todo");
         }
 
@@ -183,9 +190,9 @@ namespace LastDawn.Tests.PlayMode
             Assert.IsTrue(_p.Door.IsClosed);
         }
 
-        // 5. Eva abandona la placa durante la apertura.
+        // 5. La palanca enclava el mecanismo y Eva puede abandonar la placa durante la apertura.
         [UnityTest]
-        public IEnumerator Eva_LeavesThePlate_WhileTheDoorRises_DoorClosesAndResets()
+        public IEnumerator Eva_LeavesThePlate_AfterLeverLatches_DoorKeepsOpening()
         {
             yield return Setup();
             _cfg.doorOpenDuration = 2f;
@@ -196,13 +203,33 @@ namespace LastDawn.Tests.PlayMode
             yield return WaitFor(() => _p.State == CounterweightState.DoorOpening && _p.DoorOpenness > 0.3f, 5f);
             AlexIn.interactHeld = false;
             Place(Eva, PlateX - 3f, Floor);
-            yield return WaitFor(() => _p.State == CounterweightState.DoorClosing, 1f);
-            Assert.AreEqual(CounterweightState.DoorClosing, _p.State, "el contrapeso cede");
-            yield return WaitFor(() => _p.State == CounterweightState.Idle, 3f);
-            Assert.AreEqual(CounterweightState.Idle, _p.State, "vuelve al estado inicial");
-            Assert.IsTrue(_p.Door.IsClosed);
-            Assert.IsTrue(_p.Door.GetComponent<Collider2D>().enabled);
-            Assert.AreEqual(0f, _p.Alignment, 0.001f);
+            yield return new WaitForSeconds(_cfg.plateReleaseGrace + 0.1f);
+            Assert.IsFalse(_p.PlateHeld, "Eva ha dejado la placa");
+            Assert.AreEqual(CounterweightState.DoorOpening, _p.State, "la palanca mantiene enclavado el mecanismo");
+            yield return WaitFor(() => _p.State == CounterweightState.DoorOpen, 3f);
+            Assert.AreEqual(CounterweightState.DoorOpen, _p.State);
+            Assert.IsTrue(_p.Door.IsOpen);
+        }
+
+        [UnityTest]
+        public IEnumerator Eva_LeavesImmediatelyAfterLeverLatches_EngagementContinues()
+        {
+            yield return Setup();
+            _cfg.engageDelay = 0.6f;
+            _cfg.plateReleaseGrace = 0.1f;
+            Place(Eva, PlateX, Floor);
+            Place(Alex, LeverX, Floor);
+            yield return new WaitForSeconds(0.15f);
+            AlexIn.interactHeld = true;
+            yield return WaitFor(() => _p.State == CounterweightState.LeverPulled, 3f);
+            Assert.AreEqual(CounterweightState.LeverPulled, _p.State);
+            AlexIn.interactHeld = false;
+            Place(Eva, PlateX - 3f, Floor);
+            yield return new WaitForSeconds(0.2f);
+            Assert.IsFalse(_p.PlateHeld);
+            Assert.AreEqual(CounterweightState.LeverPulled, _p.State);
+            yield return WaitFor(() => _p.State == CounterweightState.DoorOpen, 3f);
+            Assert.AreEqual(CounterweightState.DoorOpen, _p.State);
         }
 
         // Un salto corto sobre la placa no rompe el mecanismo (margen de la placa).
@@ -266,7 +293,7 @@ namespace LastDawn.Tests.PlayMode
             Assert.AreEqual(CounterweightState.Idle, _p.State);
             Assert.IsTrue(_p.Door.IsClosed);
             Assert.IsTrue(_p.Door.GetComponent<Collider2D>().enabled, "la puerta vuelve a bloquear el paso");
-            Assert.AreEqual("PG_Palanca_Reposo", _p.Lever.transform.Find("Arte").GetComponent<SpriteRenderer>().sprite.name);
+            Assert.AreEqual("LD_Palanca_V2", _p.Lever.transform.Find("Arte").GetComponent<SpriteRenderer>().sprite.name);
         }
 
         // 8. El puzle se puede repetir varias veces sin errores.
