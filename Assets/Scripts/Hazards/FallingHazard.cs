@@ -35,6 +35,7 @@ namespace LastDawn.Hazards
         readonly HashSet<Health> _damagedPlayers = new HashSet<Health>();
         Rigidbody2D _body;
         float _scheduledFallAt;
+        float _scheduledLandingAt;
 
         public FallingHazardState State { get; private set; } = FallingHazardState.Idle;
         public event System.Action<FallingHazard> Landed;
@@ -85,18 +86,16 @@ namespace LastDawn.Hazards
         {
             State = FallingHazardState.Warning;
             _scheduledFallAt = Time.time + config.fallWarningTime + Random.Range(0f, config.fallWarningJitter);
-            var latest = Time.time;
-            var anotherFallIsActive = false;
+            // Reserve the whole fall, not only its start. A block triggered while another is
+            // already falling must wait until that block has landed before its own drop.
+            var latestLanding = Time.time;
             foreach (var other in FindObjectsByType<FallingHazard>(FindObjectsSortMode.None))
-                if (other != this && other.config == config &&
-                    (other.State == FallingHazardState.Warning || other.State == FallingHazardState.Falling))
-                {
-                    anotherFallIsActive = true;
-                    latest = Mathf.Max(latest, other._scheduledFallAt);
-                }
-            if (anotherFallIsActive)
+                if (other != this && other.config == config && other.State != FallingHazardState.Idle)
+                    latestLanding = Mathf.Max(latestLanding, other._scheduledLandingAt);
+            if (latestLanding > Time.time)
                 _scheduledFallAt = Mathf.Max(_scheduledFallAt,
-                    latest + Random.Range(config.fallMinSpacing, Mathf.Max(config.fallMinSpacing, config.fallMaxSpacing)));
+                    latestLanding + Random.Range(config.fallMinSpacing, Mathf.Max(config.fallMinSpacing, config.fallMaxSpacing)));
+            _scheduledLandingAt = _scheduledFallAt + Mathf.Max(0f, transform.position.y - floorY) / Mathf.Max(0.1f, config.fallSpeed);
             WarningStarted?.Invoke(this);
             while (Time.time < _scheduledFallAt)
             {

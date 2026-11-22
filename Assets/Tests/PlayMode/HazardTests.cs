@@ -105,15 +105,24 @@ namespace LastDawn.Tests.PlayMode
             var hazards = new[] { Debris(5f, out _), Debris(6f, out _), Debris(7f, out _) };
             var startedAt = new float[hazards.Length];
             var recorded = new bool[hazards.Length];
-            for (var t = 0f; t < 3f; t += Time.deltaTime)
+            for (var t = 0f; t < 6f; t += Time.deltaTime)
             {
                 yield return null;
+                var fallingNow = 0;
                 for (var i = 0; i < hazards.Length; i++)
+                {
+                    if (hazards[i].State == FallingHazardState.Falling) fallingNow++;
                     if (!recorded[i] && hazards[i].State >= FallingHazardState.Falling)
                     {
+                        for (var previous = 0; previous < hazards.Length; previous++)
+                            if (previous != i && recorded[previous])
+                                Assert.AreEqual(FallingHazardState.Landed, hazards[previous].State,
+                                    "el siguiente bloque espera a que aterrice el anterior");
                         recorded[i] = true;
                         startedAt[i] = Time.time;
                     }
+                }
+                Assert.LessOrEqual(fallingNow, 1, "solo un bloque puede estar cayendo a la vez");
             }
             Assert.IsTrue(recorded[0] && recorded[1] && recorded[2], "los tres bloques caen");
             System.Array.Sort(startedAt);

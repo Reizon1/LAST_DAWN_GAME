@@ -179,6 +179,12 @@ namespace LastDawn.Tests.EditMode
                 Assert.IsNotNull(solid, hazard.name + " necesita un colisionador sólido");
                 Assert.IsFalse(solid.isTrigger, hazard.name);
                 Assert.AreEqual(Layer.Ground, solid.gameObject.layer, hazard.name);
+                var visual = hazard.GetComponentsInChildren<SpriteRenderer>();
+                Assert.AreEqual(1, visual.Length, hazard.name + " debe mover exactamente su sprite al caer");
+                Assert.AreEqual(visual[0].bounds.center.x, solid.bounds.center.x, 0.03f, hazard.name + " collider desalineado en X");
+                Assert.AreEqual(visual[0].bounds.center.y, solid.bounds.center.y, 0.03f, hazard.name + " collider desalineado en Y");
+                Assert.AreEqual(visual[0].bounds.size.x, solid.bounds.size.x, 0.03f, hazard.name + " collider demasiado estrecho");
+                Assert.AreEqual(visual[0].bounds.size.y, solid.bounds.size.y, 0.03f, hazard.name + " collider demasiado bajo");
                 Assert.IsNotNull(config, hazard.name + " necesita configuración de caída");
                 Assert.Less(trigger, hazard.transform.position.x, hazard.name);
                 Assert.GreaterOrEqual(trigger, hazard.transform.position.x - 8f, hazard.name);
