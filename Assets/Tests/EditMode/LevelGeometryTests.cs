@@ -4,6 +4,7 @@ using LastDawn.Combat;
 using LastDawn.EditorTools.Builders;
 using LastDawn.Interaction;
 using NUnit.Framework;
+using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -161,6 +162,28 @@ namespace LastDawn.Tests.EditMode
             var s5 = LevelLayout.Sectors[4];
             foreach (var h in All<LastDawn.Hazards.FallingHazard>())
                 Assert.That(h.transform.position.x, Is.InRange(s5.XStart, s5.XEnd));
+        }
+
+        [Test]
+        public void Section5_FallingBlocksHaveSolidColliderAndLocalTriggers()
+        {
+            var hazards = All<LastDawn.Hazards.FallingHazard>().ToList();
+            Assert.IsNotEmpty(hazards);
+            var triggerPositions = new HashSet<float>();
+            foreach (var hazard in hazards)
+            {
+                var serialized = new SerializedObject(hazard);
+                var solid = serialized.FindProperty("solid").objectReferenceValue as BoxCollider2D;
+                var config = serialized.FindProperty("config").objectReferenceValue as LastDawn.Config.CollapseConfig;
+                var trigger = serialized.FindProperty("triggerX").floatValue;
+                Assert.IsNotNull(solid, hazard.name + " necesita un colisionador sólido");
+                Assert.IsFalse(solid.isTrigger, hazard.name);
+                Assert.AreEqual(Layer.Ground, solid.gameObject.layer, hazard.name);
+                Assert.IsNotNull(config, hazard.name + " necesita configuración de caída");
+                Assert.Less(trigger, hazard.transform.position.x, hazard.name);
+                Assert.GreaterOrEqual(trigger, hazard.transform.position.x - 8f, hazard.name);
+                Assert.IsTrue(triggerPositions.Add(trigger), "cada bloque debe activarse en un punto distinto");
+            }
         }
 
         [Test]

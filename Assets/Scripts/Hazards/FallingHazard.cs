@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using LastDawn.Combat;
 using LastDawn.Config;
 using LastDawn.Player;
@@ -30,8 +31,10 @@ namespace LastDawn.Hazards
         [SerializeField] BoxCollider2D solid;
         [SerializeField] CinemachineImpulseSource impulse;
 
-        readonly Collider2D[] _hits = new Collider2D[4];
-        float _hitAt = float.NegativeInfinity;
+        readonly RaycastHit2D[] _fallHits = new RaycastHit2D[8];
+        readonly HashSet<Health> _damagedPlayers = new HashSet<Health>();
+        Rigidbody2D _body;
+        float _scheduledFallAt;
 
         public FallingHazardState State { get; private set; } = FallingHazardState.Idle;
         public event System.Action<FallingHazard> Landed;
@@ -55,13 +58,22 @@ namespace LastDawn.Hazards
         {
             if (solid != null) solid.enabled = false;
             if (warningMarker != null) warningMarker.enabled = false;
+            _body = GetComponent<Rigidbody2D>();
+            if (_body == null) _body = gameObject.AddComponent<Rigidbody2D>();
+            _body.bodyType = RigidbodyType2D.Kinematic;
+            _body.useFullKinematicContacts = true;
+            _body.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
+            _body.interpolation = RigidbodyInterpolation2D.Interpolate;
+            _body.freezeRotation = true;
+            _body.gravityScale = 0f;
         }
 
         void Update()
         {
             if (State != FallingHazardState.Idle || config == null) return;
             foreach (var p in PlayerMotor.Active)
-                if (p.transform.position.x >= triggerX) { Trigger(); break; }
+                if (p.transform.position.x >= triggerX && p.transform.position.x <= transform.position.x + config.fallActivationRange)
+                { Trigger(); break; }
         }
 
         public void Trigger()
@@ -72,40 +84,83 @@ namespace LastDawn.Hazards
         IEnumerator Sequence()
         {
             State = FallingHazardState.Warning;
+            _scheduledFallAt = Time.time + config.fallWarningTime + Random.Range(0f, config.fallWarningJitter);
+            var latest = Time.time;
+            var anotherFallIsActive = false;
+            foreach (var other in FindObjectsByType<FallingHazard>(FindObjectsSortMode.None))
+                if (other != this && other.config == config &&
+                    (other.State == FallingHazardState.Warning || other.State == FallingHazardState.Falling))
+                {
+                    anotherFallIsActive = true;
+                    latest = Mathf.Max(latest, other._scheduledFallAt);
+                }
+            if (anotherFallIsActive)
+                _scheduledFallAt = Mathf.Max(_scheduledFallAt,
+                    latest + Random.Range(config.fallMinSpacing, Mathf.Max(config.fallMinSpacing, config.fallMaxSpacing)));
             WarningStarted?.Invoke(this);
-            for (var t = 0f; t < config.fallWarningTime; t += Time.deltaTime)
+            while (Time.time < _scheduledFallAt)
             {
-                if (warningMarker != null) warningMarker.enabled = Mathf.Repeat(t * 8f, 1f) < 0.6f;
+                if (warningMarker != null) warningMarker.enabled = Mathf.Repeat(Time.time * 8f, 1f) < 0.6f;
                 yield return null;
             }
             if (warningMarker != null) warningMarker.enabled = false;
 
             State = FallingHazardState.Falling;
-            while (transform.position.y > floorY)
-            {
-                var y = Mathf.Max(floorY, transform.position.y - config.fallSpeed * Time.deltaTime);
-                transform.position = new Vector3(transform.position.x, y, transform.position.z);
-                HitPlayersBelow();
-                yield return null;
-            }
-            HitPlayersBelow();
-            State = FallingHazardState.Landed;
             if (solid != null) solid.enabled = true;
+            var fixedStep = new WaitForFixedUpdate();
+            while (_body.position.y > floorY)
+            {
+                var step = Mathf.Min(_body.position.y - floorY, config.fallSpeed * Time.fixedDeltaTime);
+                HitPlayersInPath(step);
+                var y = _body.position.y - step;
+                _body.MovePosition(new Vector2(_body.position.x, y));
+                yield return fixedStep;
+                if (y <= floorY) break;
+            }
+            HitPlayersInPath(0f);
+            PushOutEmbeddedPlayers();
+            State = FallingHazardState.Landed;
             if (impulse != null && config.impactShake > 0f) impulse.GenerateImpulse(config.impactShake);
             Landed?.Invoke(this);
         }
 
-        void HitPlayersBelow()
+        void HitPlayersInPath(float distance)
         {
-            if (Time.time - _hitAt < 0.05f) return;
-            var center = (Vector2)transform.position + new Vector2(0f, size.y * 0.5f);
-            var count = Physics2D.OverlapBox(center, size, 0f,
-                new ContactFilter2D { useLayerMask = true, layerMask = Layer.Mask(Layer.Player), useTriggers = true }, _hits);
+            if (solid == null) return;
+            var filter = new ContactFilter2D();
+            filter.SetLayerMask(Layer.Mask(Layer.Player));
+            filter.useTriggers = false;
+            var count = solid.Cast(Vector2.down, filter, _fallHits, distance + Physics2D.defaultContactOffset);
             for (var i = 0; i < count; i++)
+                DamagePlayer(_fallHits[i].collider);
+        }
+
+        void OnCollisionEnter2D(Collision2D collision) => DamagePlayer(collision.collider);
+        void OnCollisionStay2D(Collision2D collision) => DamagePlayer(collision.collider);
+
+        void DamagePlayer(Collider2D hit)
+        {
+            if (State != FallingHazardState.Falling || hit == null) return;
+            var health = hit.GetComponentInParent<Health>();
+            if (health != null && !_damagedPlayers.Contains(health) &&
+                health.TakeDamage(new DamageInfo(Damage, Team.Environment, (Vector2)transform.position + Vector2.up)))
+                _damagedPlayers.Add(health);
+        }
+
+        void PushOutEmbeddedPlayers()
+        {
+            if (solid == null) return;
+            var bounds = solid.bounds;
+            foreach (var player in PlayerMotor.Active)
             {
-                var h = _hits[i].GetComponentInParent<Health>();
-                if (h != null && h.TakeDamage(new DamageInfo(Damage, Team.Environment, (Vector2)transform.position + Vector2.up)))
-                    _hitAt = Time.time;
+                var playerCollider = player.GetComponent<Collider2D>();
+                if (playerCollider == null || !bounds.Intersects(playerCollider.bounds)) continue;
+                DamagePlayer(playerCollider);
+                var margin = playerCollider.bounds.extents.x + Physics2D.defaultContactOffset;
+                var left = bounds.min.x - margin;
+                var right = bounds.max.x + margin;
+                var x = player.Body.position.x < bounds.center.x ? left : right;
+                player.Body.position = new Vector2(x, player.Body.position.y);
             }
         }
     }

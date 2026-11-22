@@ -9,6 +9,14 @@ namespace LastDawn.Config
         [Header("Fragmentos del techo y tuberías")]
         [Tooltip("Tiempo de aviso (polvo y marca en el suelo) antes de la caída (s).")]
         [Min(0f)] public float fallWarningTime = 0.9f;
+        [Tooltip("Variación aleatoria adicional del aviso antes de caer (s).")]
+        [Min(0f)] public float fallWarningJitter = 0.5f;
+        [Tooltip("Separación mínima entre el inicio de dos caídas del mismo derrumbe (s).")]
+        [Min(0f)] public float fallMinSpacing = 0.8f;
+        [Tooltip("Separación máxima aleatoria entre caídas (s).")]
+        [Min(0f)] public float fallMaxSpacing = 1.4f;
+        [Tooltip("Distancia después del fragmento a la que aún puede activarse (u).")]
+        [Min(0f)] public float fallActivationRange = 3f;
         [Min(0.1f)] public float fallSpeed = 12f;
         [Min(0f)] public float debrisDamage = 20f;
         [Min(0f)] public float pipeDamage = 15f;

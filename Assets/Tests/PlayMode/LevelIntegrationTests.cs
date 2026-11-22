@@ -35,14 +35,43 @@ namespace LastDawn.Tests.PlayMode
             foreach (var e in Object.FindObjectsByType<Encounter>(FindObjectsInactive.Include, FindObjectsSortMode.None))
                 e.gameObject.SetActive(false); // solo se prueba el recorrido
             var gateX = GameObject.Find("CompuertaBlindada_S4").transform.position.x;
-            yield return WalkBothTo(gateX - 3f, 60f);
+            yield return WalkBothTo(61.5f, 20f);
+            Assert.GreaterOrEqual(Alex.transform.position.x, 61f);
+            Assert.GreaterOrEqual(Eva.transform.position.x, 61f);
+            AlexIn.crouchHeld = EvaIn.crouchHeld = true;
+            AlexIn.move = EvaIn.move = 1f;
+            for (var t = 0f; t < 7f && (Alex.transform.position.x < 67f || Eva.transform.position.x < 67f);
+                 t += Time.deltaTime) yield return null;
+            AlexIn.crouchHeld = EvaIn.crouchHeld = false;
+            Assert.GreaterOrEqual(Alex.transform.position.x, 67f, "Alex cruza el paso bajo");
+            Assert.GreaterOrEqual(Eva.transform.position.x, 67f, "Eva cruza el paso bajo");
+            yield return WalkBothTo(gateX - 3f, 40f);
             Assert.GreaterOrEqual(Alex.transform.position.x, gateX - 3.2f, "Alex llega a la compuerta");
             Assert.GreaterOrEqual(Eva.transform.position.x, gateX - 3.2f, "Eva llega a la compuerta");
             Assert.IsFalse(Alex.GetComponent<Health>().IsDead || Eva.GetComponent<Health>().IsDead);
         }
 
         [UnityTest]
-        public IEnumerator Section5_Collapse_CanBeCrossedByBoth()
+        public IEnumerator Section2_LowOverhang_IsCrossedByCrouchingWithoutClipping()
+        {
+            yield return LoadLevel();
+            Place(Alex, 62f);
+            Place(Eva, 60.5f);
+            yield return new WaitForFixedUpdate();
+            AlexIn.crouchHeld = EvaIn.crouchHeld = true;
+            AlexIn.move = EvaIn.move = 1f;
+            for (var t = 0f; t < 7f && (Alex.transform.position.x < 67f || Eva.transform.position.x < 67f);
+                 t += Time.deltaTime) yield return null;
+            AlexIn.move = EvaIn.move = 0f;
+            Assert.GreaterOrEqual(Alex.transform.position.x, 67f, "Alex cruza por debajo del bloque");
+            Assert.GreaterOrEqual(Eva.transform.position.x, 67f, "Eva cruza por debajo del bloque");
+            AlexIn.crouchHeld = EvaIn.crouchHeld = false;
+            yield return new WaitForSeconds(0.2f);
+            Assert.IsFalse(Alex.IsCrouching || Eva.IsCrouching, "ambos se levantan fuera del bloque");
+        }
+
+        [UnityTest]
+        public IEnumerator Section5_FallingBlocks_ActivateAndRemainSolid()
         {
             yield return LoadLevel();
             var s5Start = GameObject.Find("CompuertaBlindada_S4").transform.position.x + 3f;
@@ -51,8 +80,11 @@ namespace LastDawn.Tests.PlayMode
             System.Action<PlayerDeath> onDeath = d => deaths.Append($"{d.name} muere en x={d.transform.position.x:F2} y={d.transform.position.y:F2}; ");
             PlayerDeath.AnyPlayerDied += onDeath;
             PlaceBoth(s5Start);
-            var target = s5Start + 72f;
-            yield return RunBothTo(target, 60f);
+            var target = 207f; // antes del primer abismo; la ruta completa se prueba en FullPlaythroughTest
+            yield return RunBothTo(target, 20f);
+            var blocks = Object.FindObjectsByType<LastDawn.Hazards.FallingHazard>(FindObjectsSortMode.None);
+            for (var t = 0f; t < 4f && !blocks.Any(b => b.State == LastDawn.Hazards.FallingHazardState.Landed);
+                 t += Time.deltaTime) yield return null;
             PlayerDeath.AnyPlayerDied -= onDeath;
             Assert.AreEqual("", deaths.ToString());
             var ah = Alex.GetComponent<Health>();
@@ -61,6 +93,8 @@ namespace LastDawn.Tests.PlayMode
             Assert.GreaterOrEqual(Alex.transform.position.x, target - 0.5f);
             Assert.GreaterOrEqual(Eva.transform.position.x, target - 0.5f);
             Assert.IsTrue(Object.FindFirstObjectByType<LastDawn.Hazards.CollapseAlarm>().Triggered, "aviso de integridad estructural");
+            Assert.IsTrue(blocks.Any(b => b.State == LastDawn.Hazards.FallingHazardState.Landed &&
+                b.GetComponent<BoxCollider2D>().enabled), "al menos un fragmento cae y queda sólido");
         }
 
         [UnityTest]

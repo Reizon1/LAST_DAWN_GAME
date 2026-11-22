@@ -13,6 +13,10 @@ MonoBehaviour:
   m_Name: CollapseConfig
   m_EditorClassIdentifier: LastDawn.Runtime::LastDawn.Config.CollapseConfig
   fallWarningTime: 0.9
+  fallWarningJitter: 0.5
+  fallMinSpacing: 0.8
+  fallMaxSpacing: 1.4
+  fallActivationRange: 3
   fallSpeed: 12
   debrisDamage: 20
   pipeDamage: 15

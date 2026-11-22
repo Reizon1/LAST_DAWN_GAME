@@ -137,13 +137,15 @@ namespace LastDawn.Tests.PlayMode
 
                     // Persiguiendo a un enemigo no se camina hacia un hueco (un Bat puede volar sobre un abismo).
                     if (enemy != null && move != 0f && m.IsGrounded && GapToward(m, Mathf.Sign(move))) move = 0f;
-                    if (i == 0 && enemy == null) inputs[i].crouchHeld = false;
+                    if (enemy == null) inputs[i].crouchHeld = move != 0f && LowOverhangAhead(m, Mathf.Sign(move));
                     inputs[i].move = move;
                     stuck[i] = move != 0f && m.HorizontalSpeed < 0.5f && m.ControlEnabled ? stuck[i] + Time.deltaTime : 0f;
                     var gapAhead = jumpGaps && move > 0f && GapAhead(m);
+                    var obstacleAhead = move != 0f && JumpableObstacleAhead(m, Mathf.Sign(move));
                     // Antes de saltar un hueco, si hay un Bat despierto cerca, se espera en el borde y se le hace frente.
                     if (gapAhead && BatNear(m, 4.5f)) { move = 0f; gapAhead = false; done = false; }
-                    if (m.IsGrounded && (gapAhead || stuck[i] > 0.15f)) { inputs[i].PressJump(); stuck[i] = 0f; }
+                    if (m.IsGrounded && (gapAhead || obstacleAhead || stuck[i] > 0.15f))
+                    { inputs[i].PressJump(); stuck[i] = 0f; }
                 }
                 if (done)
                 {
@@ -162,6 +164,29 @@ namespace LastDawn.Tests.PlayMode
             var origin = (Vector2)m.transform.position + new Vector2(0.9f * dir, 0.5f);
             // Solo cuenta como hueco una caída de más de 3 u (abismos), no bajar de un coche o de un escalón.
             return Physics2D.Raycast(origin, Vector2.down, 3.5f, Layer.Mask(Layer.Ground)).collider == null;
+        }
+
+        static bool JumpableObstacleAhead(PlayerMotor m, float dir)
+        {
+            var feet = (Vector2)m.transform.position;
+            var mask = Layer.Mask(Layer.Ground);
+            var low = Physics2D.Raycast(feet + Vector2.up * 0.35f, Vector2.right * dir, 0.9f, mask);
+            if (low.collider == null) return false;
+            var high = Physics2D.Raycast(feet + Vector2.up * (m.Config.jumpHeight - 0.25f),
+                Vector2.right * dir, 0.9f, mask);
+            return high.collider == null;
+        }
+
+        static bool LowOverhangAhead(PlayerMotor m, float dir)
+        {
+            var feet = (Vector2)m.transform.position;
+            var mask = Layer.Mask(Layer.Ground);
+            var head = Physics2D.Raycast(feet + Vector2.up * (m.Config.standingHeight - 0.2f),
+                Vector2.right * dir, 0.9f, mask);
+            if (head.collider == null) return false;
+            var passage = Physics2D.Raycast(feet + Vector2.up * (m.Config.crouchHeight - 0.1f),
+                Vector2.right * dir, 0.9f, mask);
+            return passage.collider == null;
         }
 
         static bool BatNear(PlayerMotor m, float distance) =>
@@ -185,24 +210,39 @@ namespace LastDawn.Tests.PlayMode
         /// Salto de plataforma a plataforma sin teletransporte: camina hasta el borde de despegue, salta hacia el destino y
         /// suelta la dirección al llegar encima (como haría un jugador).
         /// </summary>
-        protected IEnumerator Leap(PlayerMotor m, ScriptedPlayerInput input, float takeoffX, float toX, float toTop, string label)
+        protected IEnumerator Leap(PlayerMotor m, ScriptedPlayerInput input, float takeoffX, float toX, float toTop,
+            string label, bool runUp = false)
         {
-            for (var t = 0f; t < 4f && Mathf.Abs(m.transform.position.x - takeoffX) > 0.15f; t += Time.deltaTime)
+            for (var t = 0f; t < 4f && Mathf.Abs(m.transform.position.x - takeoffX) > 0.15f; t += Time.unscaledDeltaTime)
             {
-                input.move = Mathf.Sign(takeoffX - m.transform.position.x) * 0.6f;
+                if (Dead) { Failure = $"{label}: alguien murió antes del salto ({Where()})"; yield break; }
+                input.move = Mathf.Sign(takeoffX - m.transform.position.x) * (runUp ? 1f : 0.6f);
                 yield return null;
             }
             var dir = Mathf.Sign(toX - takeoffX);
             input.move = dir;
-            yield return WaitWhile(() => !m.IsGrounded, 1f);
-            input.PressJump();
-            for (var t = 0f; t < 1.8f && (t < 0.15f || !m.IsGrounded); t += Time.deltaTime)
+            for (var t = 0f; t < 1f && !m.IsGrounded; t += Time.unscaledDeltaTime)
             {
+                if (Dead) { Failure = $"{label}: alguien murió al preparar el salto ({Where()})"; yield break; }
+                yield return null;
+            }
+            if (!m.IsGrounded)
+            {
+                Failure = $"{label}: {m.name} no está apoyado para saltar ({Where()})";
+                input.move = 0f;
+                yield break;
+            }
+            input.PressJump();
+            for (var t = 0f; t < 1.8f && (t < 0.15f || !m.IsGrounded); t += Time.unscaledDeltaTime)
+            {
+                if (Dead) { Failure = $"{label}: alguien murió durante el salto ({Where()})"; yield break; }
                 if ((m.transform.position.x - toX) * dir >= 0f) input.move = 0f;
                 yield return null;
             }
             input.move = 0f;
-            yield return new WaitForSeconds(0.05f);
+            yield return new WaitForSecondsRealtime(0.05f);
+            if (!m.IsGrounded && Failure == null)
+                Failure = $"{label}: {m.name} no aterrizó ({Where()})";
             if (Mathf.Abs(m.transform.position.y - toTop) > 0.3f && Failure == null)
                 Failure = $"{label}: {m.name} no aterriza en y={toTop} ({Where()})";
         }
@@ -244,7 +284,32 @@ namespace LastDawn.Tests.PlayMode
             // 5. Colapso del búnker hasta el ascensor.
             var cabin = Object.FindFirstObjectByType<ElevatorCabin>();
             var cx = cabin.transform.position.x;
-            yield return Travel(cx + 1.5f, cx + 4f, 90f, "sección 5");
+            yield return Travel(208.8f, 208.8f, 30f, "inicio del colapso", false);
+            Assert.IsNull(Failure, Failure);
+            // Tres huecos consecutivos; la plataforma rompible exige salir de ella antes de que pase el compañero.
+            foreach (var (motor, input) in new[] { (Alex, AlexIn), (Eva, EvaIn) })
+            {
+                yield return Leap(motor, input, 209.3f, 214f, 0f, "primer abismo del búnker");
+                Assert.IsNull(Failure, Failure);
+                yield return Leap(motor, input, 216.3f, 220f, 0f, "plataforma rompible del búnker");
+                Assert.IsNull(Failure, Failure);
+                yield return Leap(motor, input, 220.3f, 224f, 0f, "salida de la plataforma rompible");
+                Assert.IsNull(Failure, Failure);
+            }
+            foreach (var (motor, input) in new[] { (Alex, AlexIn), (Eva, EvaIn) })
+            {
+                yield return Leap(motor, input, 224.3f, 228f, 0f, "abismo corto del búnker");
+                Assert.IsNull(Failure, Failure);
+            }
+            yield return Travel(241.5f, 241.5f, 30f, "colapso avanzado", false);
+            Assert.IsNull(Failure, Failure);
+            foreach (var (motor, input) in new[] { (Alex, AlexIn), (Eva, EvaIn) })
+            {
+                yield return Leap(motor, input, 243.5f, 248f, 0f, "último abismo del búnker", true);
+                Assert.IsNull(Failure, Failure);
+                Assert.Greater(motor.transform.position.x, 247f, "el salto llega al otro lado del último abismo");
+            }
+            yield return Travel(cx + 1.5f, cx + 4f, 30f, "sección 5 final", false);
             Assert.IsNull(Failure, Failure);
 
             // 6. Ascensor.
@@ -407,7 +472,15 @@ namespace LastDawn.Tests.PlayMode
             yield return Travel(446f, 447f, 15f, "subir por la rampa");
             Assert.IsNull(Failure, Failure);
             Assert.Greater(Alex.transform.position.y, 3.4f, "sobre el desnivel");
+            yield return Travel(449.2f, 449.5f, 8f, "borde superior del desnivel", false);
+            Assert.IsNull(Failure, Failure);
+            foreach (var (motor, input) in new[] { (Alex, AlexIn), (Eva, EvaIn) })
+            {
+                yield return Leap(motor, input, 452.15f, 457f, 3.6f, "hueco antes de la revelación", true);
+                Assert.IsNull(Failure, Failure);
+            }
             yield return Travel(464f, 465f, 20f, "revelación de la autopista");
+            Assert.IsNull(Failure, Failure);
             var reveal = Object.FindObjectsByType<CameraSequence>(FindObjectsSortMode.None).First(s => s.name == "Revelacion_Autopista");
             Assert.IsTrue(reveal.Played, "revelación de la autopista");
             yield return WaitWhile(() => reveal.IsPlaying, 15f);

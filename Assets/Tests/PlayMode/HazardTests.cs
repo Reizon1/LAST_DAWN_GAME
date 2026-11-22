@@ -76,6 +76,69 @@ namespace LastDawn.Tests.PlayMode
         }
 
         [UnityTest]
+        public IEnumerator FallingDebris_IsSolidWhileFalling_AndDoesNotTrapPlayer()
+        {
+            _world.Ground(-10f, 30f);
+            var (motor, health) = Player(5f);
+            var debris = Debris(5f, out var solid);
+            for (var t = 0f; t < 2f && debris.State != FallingHazardState.Falling; t += Time.deltaTime)
+                yield return null;
+            Assert.AreEqual(FallingHazardState.Falling, debris.State);
+            Assert.IsTrue(solid.enabled, "el bloque debe colisionar mientras cae");
+            for (var t = 0f; t < 3f && debris.State != FallingHazardState.Landed; t += Time.deltaTime)
+                yield return null;
+            Assert.AreEqual(FallingHazardState.Landed, debris.State);
+            Assert.Less(health.Current, health.Max, "el impacto hace daño");
+            Assert.IsFalse(solid.bounds.Intersects(motor.GetComponent<CapsuleCollider2D>().bounds),
+                "el jugador no queda dentro del bloque caído");
+        }
+
+        [UnityTest]
+        public IEnumerator FallingDebris_TriggeredTogether_FallAtSeparateRandomizedTimes()
+        {
+            _config.fallWarningTime = 0.2f;
+            _config.fallWarningJitter = 0.2f;
+            _config.fallMinSpacing = 0.4f;
+            _config.fallMaxSpacing = 0.6f;
+            _world.Ground(-10f, 30f);
+            Player(5f);
+            var hazards = new[] { Debris(5f, out _), Debris(6f, out _), Debris(7f, out _) };
+            var startedAt = new float[hazards.Length];
+            var recorded = new bool[hazards.Length];
+            for (var t = 0f; t < 3f; t += Time.deltaTime)
+            {
+                yield return null;
+                for (var i = 0; i < hazards.Length; i++)
+                    if (!recorded[i] && hazards[i].State >= FallingHazardState.Falling)
+                    {
+                        recorded[i] = true;
+                        startedAt[i] = Time.time;
+                    }
+            }
+            Assert.IsTrue(recorded[0] && recorded[1] && recorded[2], "los tres bloques caen");
+            System.Array.Sort(startedAt);
+            for (var i = 1; i < startedAt.Length; i++)
+                Assert.GreaterOrEqual(startedAt[i] - startedAt[i - 1], _config.fallMinSpacing - 0.05f,
+                    "las caídas se escalonan aunque se activen a la vez");
+        }
+
+        [UnityTest]
+        public IEnumerator FallingDebris_LandedBlockStopsPlayerWalkingThrough()
+        {
+            _world.Ground(-10f, 30f);
+            var (motor, input) = _world.Player("Eva", 3f, 0.05f);
+            var debris = Debris(5f, out var solid);
+            for (var t = 0f; t < 3f && debris.State != FallingHazardState.Landed; t += Time.deltaTime)
+                yield return null;
+            Assert.AreEqual(FallingHazardState.Landed, debris.State);
+            input.move = 1f;
+            yield return new WaitForSeconds(1.2f);
+            Assert.LessOrEqual(motor.GetComponent<CapsuleCollider2D>().bounds.max.x,
+                solid.bounds.min.x + Physics2D.defaultContactOffset,
+                "Eva no atraviesa el bloque que quedó en el suelo");
+        }
+
+        [UnityTest]
         public IEnumerator BreakingPlatform_BreaksAfterStanding_ThenRespawns()
         {
             _config.platformRespawnTime = 1f;

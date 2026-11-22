@@ -13,6 +13,8 @@ namespace LastDawn.Player
 
         Rigidbody2D _body;
         CapsuleCollider2D _capsule;
+        readonly ContactPoint2D[] _groundContacts = new ContactPoint2D[8];
+        readonly RaycastHit2D[] _headClearanceHits = new RaycastHit2D[8];
         IPlayerInputSource _input;
         float _holdTime;
         float _minX = float.NegativeInfinity, _maxX = float.PositiveInfinity;
@@ -128,12 +130,31 @@ namespace LastDawn.Player
         void UpdateCrouch()
         {
             var wants = IsGrounded && _input != null && _input.CrouchHeld && ControlEnabled;
+            if (IsCrouching && !wants && !CanStand()) wants = true;
             if (wants == IsCrouching) return;
             IsCrouching = wants;
             if (_capsule == null) return;
             var h = IsCrouching ? config.crouchHeight : config.standingHeight;
             _capsule.size = new Vector2(_capsule.size.x, h);
             _capsule.offset = new Vector2(_capsule.offset.x, h * 0.5f);
+        }
+
+        bool CanStand()
+        {
+            if (_capsule == null) return true;
+            var rise = config.standingHeight - _capsule.size.y;
+            if (rise <= 0f) return true;
+            var filter = new ContactFilter2D();
+            filter.SetLayerMask(Physics2D.GetLayerCollisionMask(gameObject.layer));
+            filter.useTriggers = false;
+            var count = _capsule.Cast(Vector2.up, filter, _headClearanceHits, rise);
+            for (var i = 0; i < count; i++)
+            {
+                var hit = _headClearanceHits[i];
+                if (hit.collider != null && hit.collider.bounds.max.y > _capsule.bounds.min.y + Physics2D.defaultContactOffset)
+                    return false;
+            }
+            return true;
         }
 
         float ComputeHorizontal(float current, float move, float dt)
@@ -159,8 +180,14 @@ namespace LastDawn.Player
         bool CheckGround()
         {
             if (_body.linearVelocity.y > 0.05f) return false;
-            var origin = (Vector2)transform.position + Vector2.down * (config.groundCheckSize.y * 0.5f);
-            return Physics2D.OverlapBox(origin, config.groundCheckSize, 0f, config.groundMask) != null;
+            if (_capsule == null) return false;
+            var filter = new ContactFilter2D();
+            filter.SetLayerMask(config.groundMask);
+            filter.useTriggers = false;
+            var count = _capsule.GetContacts(filter, _groundContacts);
+            for (var i = 0; i < count; i++)
+                if (_groundContacts[i].normal.y > 0.5f) return true;
+            return false;
         }
 
         void OnDrawGizmosSelected()

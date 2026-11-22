@@ -47,6 +47,29 @@ namespace LastDawn.Tests.PlayMode
         }
 
         [UnityTest]
+        [TestCase("Alex", ExpectedResult = null)]
+        [TestCase("Eva", ExpectedResult = null)]
+        public IEnumerator WallContact_DoesNotAllowRepeatedAirJumps(string playerName)
+        {
+            var wall = new GameObject("Wall") { layer = Layer.Ground };
+            wall.transform.SetParent(_world.Root.transform);
+            wall.transform.position = new Vector3(1f, 0f, 0f);
+            wall.AddComponent<BoxCollider2D>().size = new Vector2(1f, 20f);
+            var (motor, input) = _world.Player(playerName, 0f, 3f);
+            input.move = 1f;
+            var jumps = 0;
+            motor.Jumped += () => jumps++;
+            yield return new WaitForSeconds(0.25f);
+            Assert.IsFalse(motor.IsGrounded, "el contacto lateral no es suelo");
+            for (var i = 0; i < 8; i++)
+            {
+                input.PressJump();
+                yield return new WaitForFixedUpdate();
+            }
+            Assert.AreEqual(0, jumps, "ninguno de los dos jugadores puede saltar en una pared");
+        }
+
+        [UnityTest]
         public IEnumerator Separation_NeverExceedsMax_LeaderStops()
         {
             _world.Ground(-50f, 200f);

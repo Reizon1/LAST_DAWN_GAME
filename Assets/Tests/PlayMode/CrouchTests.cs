@@ -57,6 +57,33 @@ namespace LastDawn.Tests.PlayMode
             Assert.Greater(motor.HorizontalSpeed, 0.5f, "de pie vuelve a caminar");
         }
 
+        [UnityTest]
+        [TestCase("Alex", ExpectedResult = null)]
+        [TestCase("Eva", ExpectedResult = null)]
+        public IEnumerator ReleasingCrouchUnderLowCeiling_KeepsColliderShortUntilClear(string playerName)
+        {
+            var ceiling = new GameObject("LowCeiling") { layer = Layer.Ground };
+            ceiling.transform.SetParent(_world.Root.transform);
+            ceiling.transform.position = new Vector3(1.5f, 1.5f, 0f);
+            var ceilingCollider = ceiling.AddComponent<BoxCollider2D>();
+            ceilingCollider.size = new Vector2(2.5f, 0.4f);
+            var (motor, input) = _world.Player(playerName, -1f, 0.05f);
+            var capsule = motor.GetComponent<CapsuleCollider2D>();
+            yield return new WaitForSeconds(0.2f);
+            input.crouchHeld = true;
+            input.move = 1f;
+            yield return new WaitForSeconds(1.6f);
+            Assert.IsTrue(motor.IsCrouching, "entra agachado bajo el bloque");
+            Assert.Greater(motor.transform.position.x, 0.6f);
+            input.crouchHeld = false;
+            yield return new WaitForSeconds(0.15f);
+            Assert.IsTrue(motor.IsCrouching, "no se pone de pie dentro del bloque");
+            Assert.Less(capsule.bounds.max.y, ceilingCollider.bounds.min.y);
+            yield return new WaitForSeconds(2.1f);
+            Assert.IsFalse(motor.IsCrouching, "se levanta al salir del bloque");
+            Assert.AreEqual(_world.Movement.standingHeight, capsule.size.y, 0.001f);
+        }
+
         Health LowEnemy(float x, float height)
         {
             var go = new GameObject("EnemigoBajo") { layer = Layer.Enemy };
