@@ -94,7 +94,7 @@ namespace LastDawn.EditorTools.Builders
         /// <summary>
         /// Arte definitivo de la cabina (Capas/Ascensor): plataforma con estructura y compuerta lateral derecha.
         /// Los bloques del blockout conservan su colisión y su lógica; solo se ocultan sus rectángulos de color.
-        /// La puerta de entrada (izquierda) se ve como una cadena de seguridad cuando se cierra.
+        /// La puerta de entrada (izquierda) se ve como un cable de seguridad cuando se cierra.
         /// </summary>
         static void DressCabin(Transform root, float width, GameObject entry, GameObject exit)
         {
@@ -114,7 +114,7 @@ namespace LastDawn.EditorTools.Builders
             asr.sortingOrder = 1;
 
             // Entrada: cadena vertical (modo Tiled) que aparece al cerrarse; ElevatorCabin activa su SpriteRenderer.
-            var chain = BunkerLayers.Load("Ascensor", "PG_Cadena_Vertical");
+            var chain = BunkerLayers.Load("Ascensor", "LD_Cable_Ascensor_V3");
             var esr = entry.GetComponent<SpriteRenderer>();
             esr.sprite = chain;
             esr.drawMode = SpriteDrawMode.Tiled;

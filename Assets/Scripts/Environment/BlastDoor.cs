@@ -98,6 +98,8 @@ namespace LastDawn.Environment
         /// <summary>Cierra del todo al instante (reinicio del mecanismo).</summary>
         public void CloseImmediately() => Apply(0f, true);
 
+        float VisualLift(float openness) => slidingPanel ? liftDistance * Mathf.SmoothStep(0f, 1f, openness) : 0f;
+
         void Apply(float value, bool silent)
         {
             EnsureInit();
@@ -111,7 +113,7 @@ namespace LastDawn.Environment
             if (art != null)
             {
                 art.sprite = slidingPanel ? closedSprite : value >= 1f ? openSprite : value >= openingThreshold ? openingSprite : closedSprite;
-                art.transform.localPosition = _artRest + Vector3.up * (slidingPanel ? liftDistance * value : 0f)
+                art.transform.localPosition = _artRest + Vector3.up * VisualLift(value)
                     + Vector3.right * (_moving ? _shakeSide * shakeAmplitude : 0f);
                 art.enabled = !slidingPanel || value < 1f;
                 if (secondPanel != null)
@@ -136,7 +138,7 @@ namespace LastDawn.Environment
             if (_shakeTimer < shakeInterval) return;
             _shakeTimer = 0f;
             _shakeSide = -_shakeSide;
-            art.transform.localPosition = _artRest + Vector3.up * (slidingPanel ? liftDistance * Openness : 0f)
+            art.transform.localPosition = _artRest + Vector3.up * VisualLift(Openness)
                 + Vector3.right * (_shakeSide * shakeAmplitude);
         }
 
@@ -145,7 +147,7 @@ namespace LastDawn.Environment
             // Si nadie ha cambiado la apertura en este fotograma, la puerta está quieta.
             if (!_moving || _lastChangeFrame == Time.frameCount) return;
             _moving = false;
-            if (art != null) art.transform.localPosition = _artRest + Vector3.up * (slidingPanel ? liftDistance * Openness : 0f);
+            if (art != null) art.transform.localPosition = _artRest + Vector3.up * VisualLift(Openness);
         }
     }
 }

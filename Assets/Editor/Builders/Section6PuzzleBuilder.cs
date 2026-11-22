@@ -59,19 +59,19 @@ namespace LastDawn.EditorTools.Builders
             // ---- Polea, cadena y contrapeso, colgados del techo junto a la puerta.
             var pulleyX = s6.XStart + SectionBuilders.S6CounterweightX;
             var pulleyTop = ceilingY - 0.1f;
-            var pulley = Art(root, "Polea", "LD_Polea_V2", new Vector3(pulleyX, pulleyTop, 0f), "Props", 1).transform;
+            var pulley = Art(root, "Polea", "LD_Soporte_Contrapeso_V3", new Vector3(pulleyX, pulleyTop, 0f), "Props", 1).transform;
+            var wheel = Art(pulley, "Rueda", "LD_Rueda_Contrapeso_V3", new Vector3(0f, -0.55f, 0f), "Props", 0, true);
             var chainX = pulleyX + ChainOffsetX;
             var chainTop = pulleyTop - ChainAxleDepth;
             var weightRest = floorY + WeightRestHeight;
-            var chain = Art(root, "Cadena", "PG_Cadena_Vertical", new Vector3(chainX, (chainTop + weightRest) / 2f, 0f), "Props", 0);
+            var chain = Art(root, "Cadena", "LD_Cadena_Contrapeso_V3", new Vector3(chainX, (chainTop + weightRest) / 2f, 0f), "Props", 0);
             chain.drawMode = SpriteDrawMode.Tiled;
             chain.size = new Vector2(chain.sprite.rect.width / chain.sprite.pixelsPerUnit, chainTop - weightRest);
-            var weight = Art(root, "Contrapeso", "LD_Contrapeso_V2", new Vector3(chainX, weightRest, 0f), "Props", 2).transform;
+            var weight = Art(root, "Contrapeso", "LD_Peso_Contrapeso_V3", new Vector3(chainX, weightRest, 0f), "Props", 2).transform;
             // Cable tenso de la polea al dintel y bloque de poleas sobre la puerta: transmiten el movimiento a la puerta.
-            var cable = Art(root, "CableTenso", "PG_Cable_Tenso", new Vector3((chainX + doorLeft + 0.4f) / 2f, chainTop + 0.05f, 0f), "Props", 0);
-            cable.drawMode = SpriteDrawMode.Tiled;
-            cable.size = new Vector2(Mathf.Max(0.5f, doorLeft + 0.4f - chainX), cable.sprite.rect.height / cable.sprite.pixelsPerUnit);
-            Art(root, "BloquePoleas", "PG_Bloque_Poleas", new Vector3(doorLeft + 0.55f, chainTop + 0.05f, 0f), "Props", 1);
+            var cable = Art(root, "CableTenso", "LD_Cable_Transmision_V3", new Vector3((chainX + doorLeft + 0.4f) / 2f, chainTop + 0.05f, 0f), "Props", 0);
+            cable.transform.localScale = new Vector3(Mathf.Max(0.5f, doorLeft + 0.4f - chainX) / cable.sprite.bounds.size.x, 1f, 1f);
+            Art(root, "BloquePoleas", "LD_Anclaje_Puerta_V3", new Vector3(doorLeft + 0.55f, chainTop + 0.05f, 0f), "Props", 1);
 
             // ---- Puerta blindada: el colisionador del blockout se queda; el arte va en un hijo apoyado en el suelo.
             var doorSr = doorObject.GetComponent<SpriteRenderer>();
@@ -106,6 +106,7 @@ namespace LastDawn.EditorTools.Builders
                 leverArt, leverArt.sprite, leverArt.sprite,
                 pulley, weight, chain, chainTop, weightRest, plateLight, leverLight, doorLight);
             visual.SetContinuousMotion(true);
+            visual.SetPulleyWheel(wheel.transform);
             root.gameObject.AddComponent<LastDawn.UI.CounterweightMessages>().Configure(puzzle);
             CoopBuilder.ProgressBar(root, puzzle, new Vector3((plateX + leverX) / 2f, floorY + 2.6f, 0f));
             return puzzle;

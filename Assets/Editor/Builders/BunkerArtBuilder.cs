@@ -622,6 +622,21 @@ namespace LastDawn.EditorTools.Builders
             sr.color = MidTint;
             sr.sortingLayerName = "Background_Mid";
             sr.sortingOrder = 5;
+
+            var cableSprite = BunkerLayers.Load("Ascensor", "LD_Cable_Ascensor_V3");
+            if (cableSprite == null) return;
+            foreach (var offset in new[] { -1.35f, 1.35f })
+            {
+                var cable = new GameObject(offset < 0f ? "CableIzquierdo" : "CableDerecho");
+                cable.transform.SetParent(go.transform, false);
+                cable.transform.localPosition = new Vector3(offset, 11f, 0f);
+                var cableArt = cable.AddComponent<SpriteRenderer>();
+                cableArt.sprite = cableSprite;
+                cableArt.drawMode = SpriteDrawMode.Tiled;
+                cableArt.size = new Vector2(cableSprite.bounds.size.x, 22f);
+                cableArt.sortingLayerName = "Background_Mid";
+                cableArt.sortingOrder = 6;
+            }
         }
 
         /// <summary>Gota de la tubería rota: partículas pequeñas en vez de un sprite fijo.</summary>

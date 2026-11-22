@@ -20,6 +20,7 @@ namespace LastDawn.Player
         float _minX = float.NegativeInfinity, _maxX = float.PositiveInfinity;
         int _lockCount;
         int _controlLocks;
+        Rigidbody2D _rideSupport;
         float _jumpRequestedAt = float.NegativeInfinity;
 
         public PlayerMovementConfig Config => config;
@@ -30,6 +31,7 @@ namespace LastDawn.Player
         public int Facing { get; private set; } = 1;
         public float HorizontalSpeed => _body != null ? Mathf.Abs(_body.linearVelocity.x) : 0f;
         public Vector2 Velocity => _body != null ? _body.linearVelocity : Vector2.zero;
+        public float AnimationVerticalSpeed => _rideSupport != null ? 0f : Velocity.y;
         public bool IsRunning => IsGrounded && config != null && HorizontalSpeed >= config.runSpeed * 0.95f;
         public bool MovementLocked => _lockCount > 0 || _controlLocks > 0;
         /// <summary>False durante cinemáticas, muerte o reacción al daño: sin mover ni atacar.</summary>
@@ -80,6 +82,9 @@ namespace LastDawn.Player
         /// <summary>Bloquea o libera todo el control (movimiento y acciones). Admite bloqueos anidados.</summary>
         public void SetControlLocked(bool value) => _controlLocks = Mathf.Max(0, _controlLocks + (value ? 1 : -1));
 
+        /// <summary>La cabina transporta al jugador; su subida no cuenta como salto.</summary>
+        public void SetRideSupport(Rigidbody2D support) => _rideSupport = support;
+
         /// <summary>Libera todos los bloqueos.</summary>
         public void ClearLocks() { _lockCount = 0; _controlLocks = 0; }
 
@@ -90,7 +95,7 @@ namespace LastDawn.Player
         {
             if (config == null) return;
             _body.gravityScale = config.gravityScale;
-            IsGrounded = CheckGround();
+            IsGrounded = _rideSupport != null || CheckGround();
 
             UpdateCrouch();
             var move = MovementLocked || _input == null ? 0f : _input.Move;

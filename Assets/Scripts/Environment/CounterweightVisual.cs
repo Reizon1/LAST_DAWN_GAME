@@ -10,7 +10,7 @@ namespace LastDawn.Environment
     ///   · Placa: sprite levantado o hundido.
     ///   · Palanca: arriba o bajada; tiembla si Alex la intenta mover antes de tiempo.
     ///   · Contrapeso: sube un poco al alinearse y baja mientras la puerta sube (la cadena se alarga en modo Tiled).
-    ///   · Polea: tiembla un píxel mientras la cadena corre.
+    ///   · Polea: la rueda gira de acuerdo con el desplazamiento del peso.
     ///   · Luces: placa (ámbar → verde), palanca (roja bloqueada → verde lista) y puerta (roja → verde, parpadeo
     ///     rojo en el aviso de cierre).
     /// Con el nuevo arte, la placa desciende y la palanca gira; el contrapeso y la cadena siguen la apertura.
@@ -38,6 +38,7 @@ namespace LastDawn.Environment
 
         [Header("Contrapeso y cadena")]
         [SerializeField] Transform pulley;
+        [SerializeField] Transform pulleyWheel;
         [SerializeField] Transform weight;
         [Tooltip("Cadena en modo Tiled con pivote centrado: se estira entre el eje de la polea y el contrapeso.")]
         [SerializeField] SpriteRenderer chain;
@@ -49,6 +50,8 @@ namespace LastDawn.Environment
         [SerializeField] float alignRise = 0.35f;
         [Tooltip("Cuánto baja el contrapeso con la puerta abierta del todo (u).")]
         [SerializeField] float dropDistance = 1.5f;
+        [SerializeField, Min(0.01f)] float weightSmoothTime = 0.12f;
+        [SerializeField] float wheelDegreesPerUnit = 135f;
 
         [Header("Luces indicadoras")]
         [SerializeField] Light2D plateLight;
@@ -67,6 +70,10 @@ namespace LastDawn.Environment
         float _deniedTimer;
         float _lastWeightY;
         float _shakeClock;
+        float _displayedWeightY;
+        float _weightVelocity;
+        float _platePress;
+        float _leverPullShown;
 
         public void Configure(CounterweightPuzzle source, SpriteRenderer plateRenderer, Sprite up, Sprite pressed,
             SpriteRenderer leverRenderer, Sprite rest, Sprite pulled, Transform pulleyTransform, Transform weightTransform,
@@ -95,9 +102,11 @@ namespace LastDawn.Environment
             if (leverArt != null) _leverRest = leverArt.transform.localPosition;
             if (plateArt != null) _plateRest = plateArt.transform.localPosition;
             _lastWeightY = weightRestY;
+            _displayedWeightY = weightRestY;
         }
 
         public void SetContinuousMotion(bool enabled) => continuousMotion = enabled;
+        public void SetPulleyWheel(Transform wheel) => pulleyWheel = wheel;
 
         void OnEnable()
         {
@@ -121,8 +130,9 @@ namespace LastDawn.Environment
             // Placa.
             if (plateArt != null)
             {
+                _platePress = Mathf.MoveTowards(_platePress, puzzle.PlateHeld ? 1f : 0f, Time.deltaTime / 0.12f);
                 plateArt.sprite = continuousMotion ? plateUp : puzzle.PlateHeld ? platePressed : plateUp;
-                plateArt.transform.localPosition = _plateRest + Vector3.down * (continuousMotion && puzzle.PlateHeld ? plateTravel : 0f);
+                plateArt.transform.localPosition = _plateRest + Vector3.down * (continuousMotion ? plateTravel * _platePress : 0f);
             }
 
             // Palanca: bajada desde que el recorrido pasa la mitad y mientras el mecanismo sigue en marcha.
@@ -134,17 +144,22 @@ namespace LastDawn.Environment
                 var pull = state == CounterweightState.LeverPulled || state == CounterweightState.DoorOpening ||
                            state == CounterweightState.DoorOpen || state == CounterweightState.Completed
                     ? 1f : puzzle.LeverProgress;
+                _leverPullShown = Mathf.MoveTowards(_leverPullShown, pull, Time.deltaTime * 4f);
                 leverArt.sprite = continuousMotion ? leverRest : down ? leverPulled : leverRest;
                 leverArt.transform.localRotation = continuousMotion
-                    ? Quaternion.Euler(0f, 0f, leverPullAngle * pull)
+                    ? Quaternion.Euler(0f, 0f, leverPullAngle * _leverPullShown)
                     : Quaternion.identity;
                 _deniedTimer = Mathf.Max(0f, _deniedTimer - Time.deltaTime);
                 leverArt.transform.localPosition = _leverRest + Vector3.right * (_deniedTimer > 0f ? side * Px : 0f);
             }
 
             // Contrapeso: alineación (sube) y apertura de la puerta (baja). Posiciones en la rejilla de 32 PPU.
-            var y = weightRestY + alignRise * puzzle.Alignment - dropDistance * puzzle.DoorOpenness;
-            y = Mathf.Round(y / Px) * Px;
+            var targetY = weightRestY + alignRise * Mathf.SmoothStep(0f, 1f, puzzle.Alignment)
+                - dropDistance * Mathf.SmoothStep(0f, 1f, puzzle.DoorOpenness);
+            var y = continuousMotion
+                ? Mathf.SmoothDamp(_displayedWeightY, targetY, ref _weightVelocity, weightSmoothTime)
+                : Mathf.Round(targetY / Px) * Px;
+            _displayedWeightY = y;
             var movingChain = !Mathf.Approximately(y, _lastWeightY) ||
                               (state == CounterweightState.LeverPulled); // las cadenas se tensan
             _lastWeightY = y;
@@ -156,6 +171,7 @@ namespace LastDawn.Environment
                 chain.transform.position = new Vector3(chain.transform.position.x, y + length * 0.5f, chain.transform.position.z);
             }
             if (pulley != null) pulley.localPosition = _pulleyRest + Vector3.up * (!continuousMotion && movingChain ? side * Px : 0f);
+            if (pulleyWheel != null) pulleyWheel.localRotation = Quaternion.Euler(0f, 0f, (y - weightRestY) * wheelDegreesPerUnit);
 
             // Luces.
             if (plateLight != null) plateLight.color = puzzle.PlateHeld ? readyColor : idleColor;

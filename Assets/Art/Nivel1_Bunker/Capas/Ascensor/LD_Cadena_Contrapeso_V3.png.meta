@@ -1,0 +1,1205 @@
+fileFormatVersion: 2
+guid: e331d20e83eb5be4cbd447f9a9317c04
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6414610623481566659
+    second: LD_Cadena_Contrapeso_V3_0
+  - first:
+      213: 6010577372395486963
+    second: LD_Cadena_Contrapeso_V3_1
+  - first:
+      213: 3993966264874562399
+    second: LD_Cadena_Contrapeso_V3_2
+  - first:
+      213: 2757423250293380349
+    second: LD_Cadena_Contrapeso_V3_3
+  - first:
+      213: -2656274861656580175
+    second: LD_Cadena_Contrapeso_V3_4
+  - first:
+      213: 4894575955092263304
+    second: LD_Cadena_Contrapeso_V3_5
+  - first:
+      213: 4671594642069163852
+    second: LD_Cadena_Contrapeso_V3_6
+  - first:
+      213: -7489259128350072401
+    second: LD_Cadena_Contrapeso_V3_7
+  - first:
+      213: -9156233666023010894
+    second: LD_Cadena_Contrapeso_V3_8
+  - first:
+      213: -8480704720877126845
+    second: LD_Cadena_Contrapeso_V3_9
+  - first:
+      213: 682013779779180289
+    second: LD_Cadena_Contrapeso_V3_10
+  - first:
+      213: 2863006400839341071
+    second: LD_Cadena_Contrapeso_V3_11
+  - first:
+      213: 3271904767111511784
+    second: LD_Cadena_Contrapeso_V3_12
+  - first:
+      213: -1312442096339165694
+    second: LD_Cadena_Contrapeso_V3_13
+  - first:
+      213: 5585927952914011205
+    second: LD_Cadena_Contrapeso_V3_14
+  - first:
+      213: 7994464463831264417
+    second: LD_Cadena_Contrapeso_V3_15
+  - first:
+      213: -4698566262284889809
+    second: LD_Cadena_Contrapeso_V3_16
+  - first:
+      213: 5850354628456032862
+    second: LD_Cadena_Contrapeso_V3_17
+  - first:
+      213: 6492896541431831404
+    second: LD_Cadena_Contrapeso_V3_18
+  - first:
+      213: 2644241222269009528
+    second: LD_Cadena_Contrapeso_V3_19
+  - first:
+      213: 8257668882402072715
+    second: LD_Cadena_Contrapeso_V3_20
+  - first:
+      213: -987219787948502267
+    second: LD_Cadena_Contrapeso_V3_21
+  - first:
+      213: 4981226117402176075
+    second: LD_Cadena_Contrapeso_V3_22
+  - first:
+      213: 1382826017638797088
+    second: LD_Cadena_Contrapeso_V3_23
+  - first:
+      213: 952033496699425023
+    second: LD_Cadena_Contrapeso_V3_24
+  - first:
+      213: 2753475710642661257
+    second: LD_Cadena_Contrapeso_V3_25
+  - first:
+      213: 5711138648423224464
+    second: LD_Cadena_Contrapeso_V3_26
+  - first:
+      213: -6451487992951974681
+    second: LD_Cadena_Contrapeso_V3_27
+  - first:
+      213: 7518065894742275028
+    second: LD_Cadena_Contrapeso_V3_28
+  - first:
+      213: -7969285122478748217
+    second: LD_Cadena_Contrapeso_V3_29
+  - first:
+      213: -5035000227122319056
+    second: LD_Cadena_Contrapeso_V3_30
+  - first:
+      213: -3342181136244659288
+    second: LD_Cadena_Contrapeso_V3_31
+  - first:
+      213: 5543620610401411062
+    second: LD_Cadena_Contrapeso_V3_32
+  - first:
+      213: 8027155800590868065
+    second: LD_Cadena_Contrapeso_V3_33
+  - first:
+      213: -7821446513882858936
+    second: LD_Cadena_Contrapeso_V3_34
+  - first:
+      213: 6289886179553362743
+    second: LD_Cadena_Contrapeso_V3_35
+  - first:
+      213: 7432188957044994422
+    second: LD_Cadena_Contrapeso_V3_36
+  - first:
+      213: -6073597261204072802
+    second: LD_Cadena_Contrapeso_V3_37
+  - first:
+      213: -7487640523587082830
+    second: LD_Cadena_Contrapeso_V3_38
+  - first:
+      213: 5473271910025406816
+    second: LD_Cadena_Contrapeso_V3_39
+  - first:
+      213: 238950110205009657
+    second: LD_Cadena_Contrapeso_V3_40
+  - first:
+      213: 1456706553701647795
+    second: LD_Cadena_Contrapeso_V3_41
+  - first:
+      213: 7193018590671570755
+    second: LD_Cadena_Contrapeso_V3_42
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 0
+    wrapV: 0
+    wrapW: 0
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 0
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 595
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: LD_Cadena_Contrapeso_V3_0
+      rect:
+        serializedVersion: 2
+        x: 73
+        y: 2003
+        width: 124
+        height: 152
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c5d0114066450950800000000000000
+      internalID: 6414610623481566659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Cadena_Contrapeso_V3_1
+      rect:
+        serializedVersion: 2
+        x: 146
+        y: 1848
+        width: 47
+        height: 173
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fe32a8564cd96350800000000000000
+      internalID: 6010577372395486963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Cadena_Contrapeso_V3_2
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 0
+        width: 408
+        height: 2172
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f53fdbe282b6d6730800000000000000
+      internalID: 3993966264874562399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Cadena_Contrapeso_V3_3
+      rect:
+        serializedVersion: 2
+        x: 540
+        y: 1933
+        width: 5
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df4d32136d5544620800000000000000
+      internalID: 2757423250293380349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Cadena_Contrapeso_V3_4
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 1779
+        width: 90
+        height: 87
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1bfd82d3614032bd0800000000000000
+      internalID: -2656274861656580175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Cadena_Contrapeso_V3_5
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 1452
+        width: 166
+        height: 379
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 881517906e60de340800000000000000
+      internalID: 4894575955092263304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Cadena_Contrapeso_V3_6
+      rect:
+        serializedVersion: 2
+        x: 546
+        y: 1691
+        width: 13
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4f86276396d4d040800000000000000
+      internalID: 4671594642069163852
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Cadena_Contrapeso_V3_7
+      rect:
+        serializedVersion: 2
+        x: 564
+        y: 1679
+        width: 5
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa1a7d7a08ec01890800000000000000
+      internalID: -7489259128350072401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Cadena_Contrapeso_V3_8
+      rect:
+        serializedVersion: 2
+        x: 564
+        y: 1651
+        width: 5
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2bdc9381ef58ee080800000000000000
+      internalID: -9156233666023010894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Cadena_Contrapeso_V3_9
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 1632
+        width: 19
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34bf3233dfb7e4a80800000000000000
+      internalID: -8480704720877126845
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Cadena_Contrapeso_V3_10
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 1524
+        width: 55
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 107d8a35beff67900800000000000000
+      internalID: 682013779779180289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Cadena_Contrapeso_V3_11
+      rect:
+        serializedVersion: 2
+        x: 538
+        y: 1508
+        width: 9
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f04d2b717217bb720800000000000000
+      internalID: 2863006400839341071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Cadena_Contrapeso_V3_12
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 1470
+        width: 8
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8eeb696ec04286d20800000000000000
+      internalID: 3271904767111511784
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Cadena_Contrapeso_V3_13
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 1496
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20e5f63fdd449cde0800000000000000
+      internalID: -1312442096339165694
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Cadena_Contrapeso_V3_14
+      rect:
+        serializedVersion: 2
+        x: 548
+        y: 1503
+        width: 5
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5445d5ea0e3358d40800000000000000
+      internalID: 5585927952914011205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Cadena_Contrapeso_V3_15
+      rect:
+        serializedVersion: 2
+        x: 554
+        y: 1479
+        width: 17
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ac6528c21b02fe60800000000000000
+      internalID: 7994464463831264417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Cadena_Contrapeso_V3_16
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 1464
+        width: 5
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f21dfd6e0e65bceb0800000000000000
+      internalID: -4698566262284889809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Cadena_Contrapeso_V3_17
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 1166
+        width: 57
+        height: 275
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5a2f2fb982a03150800000000000000
+      internalID: 5850354628456032862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Cadena_Contrapeso_V3_18
+      rect:
+        serializedVersion: 2
+        x: 530
+        y: 1306
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6b186be0076b1a50800000000000000
+      internalID: 6492896541431831404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Cadena_Contrapeso_V3_19
+      rect:
+        serializedVersion: 2
+        x: 538
+        y: 1349
+        width: 9
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87ef9c1c16b32b420800000000000000
+      internalID: 2644241222269009528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Cadena_Contrapeso_V3_20
+      rect:
+        serializedVersion: 2
+        x: 544
+        y: 1360
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b885f58f812299270800000000000000
+      internalID: 8257668882402072715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Cadena_Contrapeso_V3_21
+      rect:
+        serializedVersion: 2
+        x: 546
+        y: 1300
+        width: 9
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 503d71855d0bc42f0800000000000000
+      internalID: -987219787948502267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Cadena_Contrapeso_V3_22
+      rect:
+        serializedVersion: 2
+        x: 554
+        y: 1366
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4aa7a913ced02540800000000000000
+      internalID: 4981226117402176075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Cadena_Contrapeso_V3_23
+      rect:
+        serializedVersion: 2
+        x: 556
+        y: 1361
+        width: 5
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02f478fbfe8c03310800000000000000
+      internalID: 1382826017638797088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Cadena_Contrapeso_V3_24
+      rect:
+        serializedVersion: 2
+        x: 146
+        y: 1062
+        width: 39
+        height: 73
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff0da01db6d463d00800000000000000
+      internalID: 952033496699425023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Cadena_Contrapeso_V3_25
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 955
+        width: 16
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 987a58ef19f463620800000000000000
+      internalID: 2753475710642661257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Cadena_Contrapeso_V3_26
+      rect:
+        serializedVersion: 2
+        x: 548
+        y: 941
+        width: 5
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0945542875a024f40800000000000000
+      internalID: 5711138648423224464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Cadena_Contrapeso_V3_27
+      rect:
+        serializedVersion: 2
+        x: 83
+        y: 744
+        width: 110
+        height: 164
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e456631ad5b776a0800000000000000
+      internalID: -6451487992951974681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Cadena_Contrapeso_V3_28
+      rect:
+        serializedVersion: 2
+        x: 146
+        y: 674
+        width: 31
+        height: 77
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d3b71e4919855860800000000000000
+      internalID: 7518065894742275028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Cadena_Contrapeso_V3_29
+      rect:
+        serializedVersion: 2
+        x: 532
+        y: 764
+        width: 7
+        height: 4
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7cd49d87769676190800000000000000
+      internalID: -7969285122478748217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Cadena_Contrapeso_V3_30
+      rect:
+        serializedVersion: 2
+        x: 538
+        y: 779
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 031fc5258f5102ab0800000000000000
+      internalID: -5035000227122319056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Cadena_Contrapeso_V3_31
+      rect:
+        serializedVersion: 2
+        x: 530
+        y: 692
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ab2027d6ff2e91d0800000000000000
+      internalID: -3342181136244659288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Cadena_Contrapeso_V3_32
+      rect:
+        serializedVersion: 2
+        x: 538
+        y: 597
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ff9284e295eeec40800000000000000
+      internalID: 5543620610401411062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Cadena_Contrapeso_V3_33
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 466
+        width: 49
+        height: 122
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16e5fe2cbaf266f60800000000000000
+      internalID: 8027155800590868065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Cadena_Contrapeso_V3_34
+      rect:
+        serializedVersion: 2
+        x: 546
+        y: 547
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84a7b4ed5d3a47390800000000000000
+      internalID: -7821446513882858936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Cadena_Contrapeso_V3_35
+      rect:
+        serializedVersion: 2
+        x: 548
+        y: 530
+        width: 9
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 733cae1b72a2a4750800000000000000
+      internalID: 6289886179553362743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Cadena_Contrapeso_V3_36
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 330
+        width: 32
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6717f30aa70742760800000000000000
+      internalID: 7432188957044994422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Cadena_Contrapeso_V3_37
+      rect:
+        serializedVersion: 2
+        x: 146
+        y: 384
+        width: 47
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e965521687f36bba0800000000000000
+      internalID: -6073597261204072802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Cadena_Contrapeso_V3_38
+      rect:
+        serializedVersion: 2
+        x: 530
+        y: 385
+        width: 19
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b5a5c17d9e861890800000000000000
+      internalID: -7487640523587082830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Cadena_Contrapeso_V3_39
+      rect:
+        serializedVersion: 2
+        x: 554
+        y: 356
+        width: 7
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0692034bdc7f4fb40800000000000000
+      internalID: 5473271910025406816
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Cadena_Contrapeso_V3_40
+      rect:
+        serializedVersion: 2
+        x: 540
+        y: 340
+        width: 11
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9fe5fc5fbdbe05300800000000000000
+      internalID: 238950110205009657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Cadena_Contrapeso_V3_41
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 169
+        width: 35
+        height: 144
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b5ce5384e2473410800000000000000
+      internalID: 1456706553701647795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Cadena_Contrapeso_V3_42
+      rect:
+        serializedVersion: 2
+        x: 146
+        y: 20
+        width: 43
+        height: 144
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34782c74c4cb2d360800000000000000
+      internalID: 7193018590671570755
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable: {}
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

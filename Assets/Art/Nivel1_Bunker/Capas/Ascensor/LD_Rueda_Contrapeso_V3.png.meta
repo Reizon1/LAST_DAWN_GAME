@@ -1,0 +1,755 @@
+fileFormatVersion: 2
+guid: 6622824ef9f7d2444b385cab3b2707f2
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7335457682918484046
+    second: LD_Rueda_Contrapeso_V3_0
+  - first:
+      213: 7163658806731420990
+    second: LD_Rueda_Contrapeso_V3_1
+  - first:
+      213: -4014848768819157540
+    second: LD_Rueda_Contrapeso_V3_2
+  - first:
+      213: 1544444519481451886
+    second: LD_Rueda_Contrapeso_V3_3
+  - first:
+      213: -7802425830460128938
+    second: LD_Rueda_Contrapeso_V3_4
+  - first:
+      213: -8771708383513057360
+    second: LD_Rueda_Contrapeso_V3_5
+  - first:
+      213: -5170434089951812757
+    second: LD_Rueda_Contrapeso_V3_6
+  - first:
+      213: -8595572217765764936
+    second: LD_Rueda_Contrapeso_V3_7
+  - first:
+      213: -5368876929676743678
+    second: LD_Rueda_Contrapeso_V3_8
+  - first:
+      213: -3826323887147060618
+    second: LD_Rueda_Contrapeso_V3_9
+  - first:
+      213: -2297404267883661778
+    second: LD_Rueda_Contrapeso_V3_10
+  - first:
+      213: 3512321886103672531
+    second: LD_Rueda_Contrapeso_V3_11
+  - first:
+      213: -2875070430524761138
+    second: LD_Rueda_Contrapeso_V3_12
+  - first:
+      213: -6435017377550416174
+    second: LD_Rueda_Contrapeso_V3_13
+  - first:
+      213: 1575643099713320242
+    second: LD_Rueda_Contrapeso_V3_14
+  - first:
+      213: -6698160692148377665
+    second: LD_Rueda_Contrapeso_V3_15
+  - first:
+      213: 3730397241935093647
+    second: LD_Rueda_Contrapeso_V3_16
+  - first:
+      213: -6176018009916835130
+    second: LD_Rueda_Contrapeso_V3_17
+  - first:
+      213: 1536304398774874046
+    second: LD_Rueda_Contrapeso_V3_18
+  - first:
+      213: 8521578780567088989
+    second: LD_Rueda_Contrapeso_V3_19
+  - first:
+      213: 5897779573000234939
+    second: LD_Rueda_Contrapeso_V3_20
+  - first:
+      213: -257439889874093402
+    second: LD_Rueda_Contrapeso_V3_21
+  - first:
+      213: -9146632127421047435
+    second: LD_Rueda_Contrapeso_V3_22
+  - first:
+      213: 1439968497293765897
+    second: LD_Rueda_Contrapeso_V3_23
+  - first:
+      213: 6371093739175779294
+    second: LD_Rueda_Contrapeso_V3_24
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 0
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 859
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: LD_Rueda_Contrapeso_V3_0
+      rect:
+        serializedVersion: 2
+        x: 114
+        y: 30
+        width: 508
+        height: 625
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b7dbb03a18333a90800000000000000
+      internalID: -7335457682918484046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Rueda_Contrapeso_V3_1
+      rect:
+        serializedVersion: 2
+        x: 548
+        y: 22
+        width: 991
+        height: 672
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e353353eabd6a6360800000000000000
+      internalID: 7163658806731420990
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Rueda_Contrapeso_V3_2
+      rect:
+        serializedVersion: 2
+        x: 1517
+        y: 402
+        width: 32
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd5ae9bf0546848c0800000000000000
+      internalID: -4014848768819157540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Rueda_Contrapeso_V3_3
+      rect:
+        serializedVersion: 2
+        x: 1527
+        y: 24
+        width: 545
+        height: 534
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e65adfe8b18fe6510800000000000000
+      internalID: 1544444519481451886
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Rueda_Contrapeso_V3_4
+      rect:
+        serializedVersion: 2
+        x: 1537
+        y: 475
+        width: 4
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6518715db0738b390800000000000000
+      internalID: -7802425830460128938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Rueda_Contrapeso_V3_5
+      rect:
+        serializedVersion: 2
+        x: 620
+        y: 400
+        width: 14
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b7636f13b1a44680800000000000000
+      internalID: -8771708383513057360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Rueda_Contrapeso_V3_6
+      rect:
+        serializedVersion: 2
+        x: 1541
+        y: 400
+        width: 20
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b632addd69dee38b0800000000000000
+      internalID: -5170434089951812757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Rueda_Contrapeso_V3_7
+      rect:
+        serializedVersion: 2
+        x: 1558
+        y: 405
+        width: 15
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b0ead6fb9466b880800000000000000
+      internalID: -8595572217765764936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Rueda_Contrapeso_V3_8
+      rect:
+        serializedVersion: 2
+        x: 594
+        y: 352
+        width: 15
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20ce3d3c0eaed75b0800000000000000
+      internalID: -5368876929676743678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Rueda_Contrapeso_V3_9
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 346
+        width: 32
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 672f10782ba26eac0800000000000000
+      internalID: -3826323887147060618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Rueda_Contrapeso_V3_10
+      rect:
+        serializedVersion: 2
+        x: 594
+        y: 314
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e26f3539dfafd10e0800000000000000
+      internalID: -2297404267883661778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Rueda_Contrapeso_V3_11
+      rect:
+        serializedVersion: 2
+        x: 604
+        y: 296
+        width: 54
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d61a0675264eb030800000000000000
+      internalID: 3512321886103672531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Rueda_Contrapeso_V3_12
+      rect:
+        serializedVersion: 2
+        x: 1551
+        y: 322
+        width: 22
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ecb975c1da2b918d0800000000000000
+      internalID: -2875070430524761138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Rueda_Contrapeso_V3_13
+      rect:
+        serializedVersion: 2
+        x: 594
+        y: 281
+        width: 19
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d644af0ac932b6a0800000000000000
+      internalID: -6435017377550416174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Rueda_Contrapeso_V3_14
+      rect:
+        serializedVersion: 2
+        x: 1527
+        y: 302
+        width: 34
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23535331d0fcdd510800000000000000
+      internalID: 1575643099713320242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Rueda_Contrapeso_V3_15
+      rect:
+        serializedVersion: 2
+        x: 617
+        y: 290
+        width: 7
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb7e200c65a5b03a0800000000000000
+      internalID: -6698160692148377665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Rueda_Contrapeso_V3_16
+      rect:
+        serializedVersion: 2
+        x: 610
+        y: 246
+        width: 23
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8f53ace68805c330800000000000000
+      internalID: 3730397241935093647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Rueda_Contrapeso_V3_17
+      rect:
+        serializedVersion: 2
+        x: 636
+        y: 267
+        width: 4
+        height: 4
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6cafd7887506a4aa0800000000000000
+      internalID: -6176018009916835130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Rueda_Contrapeso_V3_18
+      rect:
+        serializedVersion: 2
+        x: 641
+        y: 269
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebfa8d306bc025510800000000000000
+      internalID: 1536304398774874046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Rueda_Contrapeso_V3_19
+      rect:
+        serializedVersion: 2
+        x: 1527
+        y: 261
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5f253d60cab24670800000000000000
+      internalID: 8521578780567088989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Rueda_Contrapeso_V3_20
+      rect:
+        serializedVersion: 2
+        x: 1538
+        y: 259
+        width: 15
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb7eb3c164f19d150800000000000000
+      internalID: 5897779573000234939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Rueda_Contrapeso_V3_21
+      rect:
+        serializedVersion: 2
+        x: 632
+        y: 245
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6aaf90db8c36d6cf0800000000000000
+      internalID: -257439889874093402
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Rueda_Contrapeso_V3_22
+      rect:
+        serializedVersion: 2
+        x: 636
+        y: 243
+        width: 6
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57d94e18a82a01180800000000000000
+      internalID: -9146632127421047435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Rueda_Contrapeso_V3_23
+      rect:
+        serializedVersion: 2
+        x: 691
+        y: 98
+        width: 9
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90da2f018bbcbf310800000000000000
+      internalID: 1439968497293765897
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LD_Rueda_Contrapeso_V3_24
+      rect:
+        serializedVersion: 2
+        x: 1449
+        y: 105
+        width: 5
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: edb9942100caa6850800000000000000
+      internalID: 6371093739175779294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable: {}
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
