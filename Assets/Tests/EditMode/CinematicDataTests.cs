@@ -26,7 +26,7 @@ namespace LastDawn.Tests.EditMode
             Assert.IsTrue(t.GetOutputTracks().OfType<CinemachineTrack>().Any(), "pista de Cinemachine");
             var e = Events(CinematicBuilder.IntroPath).ToList();
             Assert.Less(e.IndexOf("Black"), e.IndexOf("FadeFromBlack"), "empieza a oscuras");
-            Assert.Less(e.IndexOf("TerminalInfo"), e.IndexOf("OpenCapsuleAlex"));
+            CollectionAssert.DoesNotContain(e, "TerminalInfo", "la introducción comienza sin texto superpuesto");
             Assert.Less(e.IndexOf("OpenCapsuleAlex"), e.IndexOf("OpenCapsuleEva"), "primero despierta Alex");
         }
 

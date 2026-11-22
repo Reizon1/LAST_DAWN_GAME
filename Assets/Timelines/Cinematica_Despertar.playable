@@ -45,21 +45,6 @@ MonoBehaviour:
   m_Time: 8.5
   eventName: Sfx:capsule_open
   value: 0
---- !u!114 &-5036960714090373700
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7bf7fcfcae66c664db6899ee335f7bf2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: LastDawn.Runtime::LastDawn.Cinematics.CinematicEventMarker
-  m_Time: 3
-  eventName: Sfx:terminal_text
-  value: 0
 --- !u!114 &-4814700105515998674
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -75,21 +60,6 @@ MonoBehaviour:
   m_Time: 0.01
   eventName: HideHud
   value: 0
---- !u!114 &-4271904870253893507
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7bf7fcfcae66c664db6899ee335f7bf2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: LastDawn.Runtime::LastDawn.Cinematics.CinematicEventMarker
-  m_Time: 3
-  eventName: TerminalInfo
-  value: 4
 --- !u!114 &-4135062890509574439
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -119,8 +89,6 @@ MonoBehaviour:
     - {fileID: 4752120040879230617}
     - {fileID: 8735644652371130634}
     - {fileID: 3258764357827221790}
-    - {fileID: -4271904870253893507}
-    - {fileID: -5036960714090373700}
     - {fileID: -6970915257203351834}
     - {fileID: 2921576987385117159}
     - {fileID: -3385721079814096816}

@@ -201,8 +201,8 @@ namespace LastDawn.EditorTools.Builders
             ppc.refResolutionX = 640;
             ppc.refResolutionY = 360;
             ppc.gridSnapping = PixelPerfectCamera.GridSnapping.UpscaleRenderTexture;
-            // Windowbox: siempre 640×360 visibles, escalados solo por múltiplos enteros (bordes negros si sobra).
-            ppc.cropFrame = PixelPerfectCamera.CropFrame.Windowbox;
+            // Usa todo el área de juego; la resolución de referencia conserva la escala pixel art.
+            ppc.cropFrame = PixelPerfectCamera.CropFrame.None;
 
             var target = new GameObject("CoopCameraTarget").AddComponent<CoopCameraTarget>();
             target.transform.SetParent(systems);

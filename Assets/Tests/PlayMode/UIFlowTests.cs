@@ -57,15 +57,16 @@ namespace LastDawn.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator Hud_HealthBarsFollowDamage()
+        public IEnumerator Health_WorksWithHudHidden()
         {
             yield return LoadLevel();
-            var bars = Object.FindObjectsByType<HealthBarUI>(FindObjectsSortMode.None);
-            Assert.AreEqual(2, bars.Length, "una barra por jugador");
+            var bars = Object.FindObjectsByType<HealthBarUI>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+            Assert.AreEqual(2, bars.Length, "las barras se conservan para uso posterior");
+            foreach (var bar in bars)
+                Assert.IsFalse(bar.gameObject.activeInHierarchy, "la interfaz de vida permanece oculta");
             Alex.GetComponent<Health>().TakeDamage(new DamageInfo(40f, Team.Enemies, Vector2.zero));
             yield return null;
-            var alexBar = System.Array.Find(bars, b => b.name.Contains("Alex"));
-            Assert.That(alexBar.Shown, Is.EqualTo(0.6f).Within(0.001f));
+            Assert.That(Alex.GetComponent<Health>().Normalized, Is.EqualTo(0.6f).Within(0.001f));
         }
 
         [UnityTest]

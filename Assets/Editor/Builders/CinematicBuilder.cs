@@ -111,8 +111,6 @@ namespace LastDawn.EditorTools.Builders
             Marker(t, 0.05, "Loop:alarm"); // alarmas e interferencias
             Marker(t, 0.06, "Music:music_bunker");
             Marker(t, 1.0, "FadeFromBlack", 3f);
-            Marker(t, 3.0, "TerminalInfo", 4f);
-            Marker(t, 3.0, "Sfx:terminal_text");
             Marker(t, 6.0, "OpenCapsuleAlex");
             Marker(t, 6.0, "Sfx:capsule_open");
             Marker(t, 8.5, "OpenCapsuleEva");

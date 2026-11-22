@@ -107,7 +107,6 @@ namespace LastDawn.Cinematics
                 case "HideHud": if (hud != null) hud.SetActive(false); break;
                 case "ShowHud": if (hud != null) hud.SetActive(true); break;
                 case "HidePlayers": SetPlayersVisible(false, false); break;
-                case "TerminalInfo": ScreenMessage.Show(LastDawn.Interaction.TerminalTexts.Project, Mathf.Max(1f, m.Value)); break;
                 case "OpenCapsuleAlex": OpenCapsule(capsuleAlex); SetPlayerVisible("Alex", true); break;
                 case "OpenCapsuleEva": OpenCapsule(capsuleEva); SetPlayerVisible("Eva", true); break;
                 case "OpenFinalDoor": if (finalDoor != null) finalDoor.Open(); break;
