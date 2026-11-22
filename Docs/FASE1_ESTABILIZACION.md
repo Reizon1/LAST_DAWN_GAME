@@ -24,7 +24,7 @@ Los cambios manuales que ya estaban abiertos en el Editor se guardaron y respald
 - `git ls-files --others --exclude-standard` devolvió cero archivos. No había PNG pendientes de incorporar.
 - La escena del Nivel 1 referencia 77 GUID de PNG; los 77 archivos existen y están versionados, junto con sus archivos `.meta`.
 - `Packages/manifest.json` y `Packages/packages-lock.json` registran 2D Pixel Perfect 5.1.1, instalado antes de esta fase. No se cambiaron las versiones de los demás paquetes.
-- `Builds/Windows` está ignorado por Git. El build anterior está en la copia externa; el nuevo queda en `Builds/Windows/LastDawn.exe`.
+- `Builds/Windows` está ignorado por Git. El build de la primera etapa de estabilización quedó en `Builds/Windows/LastDawn.exe`; el build posterior a las correcciones de colisiones se conserva por separado en `Builds/Windows_Fase1/LastDawn.exe`.
 
 ## Validación
 
@@ -44,3 +44,29 @@ El recorrido falló inicialmente en x≈75,8 y pasó después del ajuste de coli
 Las pruebas de juego y el build terminaron sin errores de compilación ni del juego. En la revisión posterior apareció una excepción de `UnityEditor.Connect.TokenExchange`: `UnityConnectWebRequestException: Token Exchange failed due a failure with the web request`. Corresponde a la conexión del Editor con los servicios de Unity, fuera de los scripts y escenas de Last Dawn. Sigue visible en la consola del Editor; no se borró ni se cambió la configuración de servicios para ocultarla.
 
 La prueba del ejecutable confirma arranque técnico; no reproduce el recorrido dentro del Player. La percepción visual, la audibilidad real y la comodidad de controles requieren una pasada humana en pantalla y con altavoces.
+
+## Correcciones de colisiones y derrumbe del búnker (21 de noviembre de 2026)
+
+| Problema observado | Corrección |
+|---|---|
+| Al soltar agacharse bajo un bloque, el personaje recuperaba la altura completa dentro del techo. | `PlayerMotor` comprueba el espacio sobre su cápsula antes de ponerse de pie. Alex y Eva siguen agachados hasta salir del paso bajo. |
+| Tocar una pared de la capa Ground permitía saltar repetidamente en el aire. | La detección de suelo exige un contacto de la cápsula con normal ascendente. El contacto lateral ya no habilita el salto. |
+| Los fragmentos del techo atravesaban a los jugadores, caían casi juntos y podían dejarlos incrustados. | `FallingHazard` usa un cuerpo cinemático con detección continua y colisionador activo durante la caída. Comprueba el trayecto del impacto, aplica daño y despeja al jugador si queda dentro al aterrizar. El aviso varía y las caídas próximas se espacian mediante `CollapseConfig`. Cada bloque se activa cerca de su propia posición. |
+
+Se mantuvieron intactos `Nivel1_Bunker.unity`, `Nivel2_Ciudad.unity`, `MainMenu.unity`, sus jerarquías y todos los GUID. No se ejecutó ningún constructor de niveles. Los cambios de ruta en `PlaythroughBase` y los tests usan saltos y agachamiento reales para recorrer los pasos que antes superaban gracias al bug de pared; el hueco anterior a la revelación del Nivel 2 también necesita un salto desde el borde.
+
+### Comprobación
+
+| Verificación en Unity 6.3.26f1 | Resultado |
+|---|---|
+| Compilación de scripts con Unity CLI | 0 errores, 0 advertencias |
+| `MovementAndCameraTests` | 7/7 |
+| `CrouchTests` | 5/5 |
+| `HazardTests` | 8/8 |
+| `LevelGeometryTests` EditMode | 10/10 |
+| `LevelIntegrationTests` | 7/7 en una misma ejecución |
+| MENÚ → NIVEL 1 → NIVEL 2 → ALFA | 1/1 en Play Mode, 342,6 s |
+| Build Windows 64 bits | `Succeeded`, 0 errores, 0 advertencias, tres escenas (`level0`, `level1`, `level2`), 180.554.768 bytes |
+| Arranque técnico del nuevo Player | El log registra motor 6000.3.26f1, Input System y carga de ensamblados; no hay errores registrados |
+
+Build actualizado: `Builds/Windows_Fase1/LastDawn.exe`. La carpeta `Builds/Windows` se conserva como versión anterior. El recorrido completo se ejecutó en Play Mode; aún conviene una pasada humana del Player para valorar sensación de salto, claridad del aviso de caída, sonido y posibles combinaciones de teclas que el teclado físico no registre.
