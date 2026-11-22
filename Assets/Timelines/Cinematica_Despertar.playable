@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7bf7fcfcae66c664db6899ee335f7bf2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: LastDawn.Runtime::LastDawn.Cinematics.CinematicEventMarker
-  m_Time: 6
+  m_Time: 2
   eventName: OpenCapsuleAlex
   value: 0
 --- !u!114 &-6099793852161368366
@@ -42,7 +42,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7bf7fcfcae66c664db6899ee335f7bf2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: LastDawn.Runtime::LastDawn.Cinematics.CinematicEventMarker
-  m_Time: 8.5
+  m_Time: 3.8
   eventName: Sfx:capsule_open
   value: 0
 --- !u!114 &-4814700105515998674
@@ -95,6 +95,8 @@ MonoBehaviour:
     - {fileID: -5330645168955307008}
     - {fileID: 858130123665074887}
     - {fileID: -116244231121082832}
+    - {fileID: -1700036241424571330}
+    - {fileID: 1132271146854541571}
 --- !u!114 &-3385721079814096816
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -107,8 +109,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7bf7fcfcae66c664db6899ee335f7bf2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: LastDawn.Runtime::LastDawn.Cinematics.CinematicEventMarker
-  m_Time: 8.5
+  m_Time: 3.8
   eventName: OpenCapsuleEva
+  value: 0
+--- !u!114 &-1700036241424571330
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7bf7fcfcae66c664db6899ee335f7bf2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LastDawn.Runtime::LastDawn.Cinematics.CinematicEventMarker
+  m_Time: 2.12
+  eventName: Sfx:steam_hiss
   value: 0
 --- !u!114 &-568299069173367723
 MonoBehaviour:
@@ -135,7 +152,7 @@ MonoBehaviour:
     m_Start: 0
     m_ClipIn: 0
     m_Asset: {fileID: 5853446751180347709}
-    m_Duration: 12.5
+    m_Duration: 7.199999809265137
     m_TimeScale: 1
     m_ParentTrack: {fileID: -568299069173367723}
     m_EaseInDuration: 0
@@ -215,7 +232,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7bf7fcfcae66c664db6899ee335f7bf2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: LastDawn.Runtime::LastDawn.Cinematics.CinematicEventMarker
-  m_Time: 12
+  m_Time: 6.6
   eventName: ShowHud
   value: 0
 --- !u!114 &11400000
@@ -251,8 +268,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7bf7fcfcae66c664db6899ee335f7bf2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: LastDawn.Runtime::LastDawn.Cinematics.CinematicEventMarker
-  m_Time: 11
+  m_Time: 5.5
   eventName: StopLoop:alarm
+  value: 0
+--- !u!114 &1132271146854541571
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7bf7fcfcae66c664db6899ee335f7bf2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LastDawn.Runtime::LastDawn.Cinematics.CinematicEventMarker
+  m_Time: 3.92
+  eventName: Sfx:steam_hiss
   value: 0
 --- !u!114 &2921576987385117159
 MonoBehaviour:
@@ -266,7 +298,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7bf7fcfcae66c664db6899ee335f7bf2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: LastDawn.Runtime::LastDawn.Cinematics.CinematicEventMarker
-  m_Time: 6
+  m_Time: 2
   eventName: Sfx:capsule_open
   value: 0
 --- !u!114 &3258764357827221790
@@ -281,9 +313,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7bf7fcfcae66c664db6899ee335f7bf2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: LastDawn.Runtime::LastDawn.Cinematics.CinematicEventMarker
-  m_Time: 1
+  m_Time: 0.35
   eventName: FadeFromBlack
-  value: 3
+  value: 1.1
 --- !u!114 &4752120040879230617
 MonoBehaviour:
   m_ObjectHideFlags: 1

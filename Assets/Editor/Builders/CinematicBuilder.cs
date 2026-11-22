@@ -28,7 +28,7 @@ namespace LastDawn.EditorTools.Builders
 
         /// <summary>Último marcador del final del Nivel 1: carga el Nivel 2.</summary>
         public const string NextLevelEvent = "LoadScene:" + LastDawn.Core.SceneNames.Level2;
-        public const float IntroDuration = 12.5f;
+        public const float IntroDuration = 7.2f;
         public const float EndingDuration = 21.5f;
 
         public class UIRefs
@@ -95,6 +95,8 @@ namespace LastDawn.EditorTools.Builders
         /// <summary>Cinemática inicial del despertar (se reproduce al cargar el nivel).</summary>
         public static PlayableDirector BuildIntro(Transform systems, CinemachineBrain brain, UIRefs ui, SpriteRenderer capsuleAlex, SpriteRenderer capsuleEva)
         {
+            IntroArtBuilder.Ensure(capsuleAlex);
+            IntroArtBuilder.Ensure(capsuleEva);
             var t = NewTimeline(IntroPath);
             var cam = CoopBuilder.FixedCamera(systems, "CM_Intro_Sala", new Vector3(9.5f, 3.625f, 0f));
             var d = Director(systems, "Cinematica_Despertar", t, true, out var events);
@@ -110,13 +112,13 @@ namespace LastDawn.EditorTools.Builders
             Marker(t, 0.01, "HideHud");
             Marker(t, 0.05, "Loop:alarm"); // alarmas e interferencias
             Marker(t, 0.06, "Music:music_bunker");
-            Marker(t, 1.0, "FadeFromBlack", 3f);
-            Marker(t, 6.0, "OpenCapsuleAlex");
-            Marker(t, 6.0, "Sfx:capsule_open");
-            Marker(t, 8.5, "OpenCapsuleEva");
-            Marker(t, 8.5, "Sfx:capsule_open");
-            Marker(t, 11.0, "StopLoop:alarm");
-            Marker(t, 12.0, "ShowHud");
+            Marker(t, 0.35, "FadeFromBlack", 1.1f);
+            Marker(t, 2.0, "OpenCapsuleAlex");
+            Marker(t, 2.0, "Sfx:capsule_open");
+            Marker(t, 3.8, "OpenCapsuleEva");
+            Marker(t, 3.8, "Sfx:capsule_open");
+            Marker(t, 5.5, "StopLoop:alarm");
+            Marker(t, 6.6, "ShowHud");
             EditorUtility.SetDirty(t);
             return d;
         }

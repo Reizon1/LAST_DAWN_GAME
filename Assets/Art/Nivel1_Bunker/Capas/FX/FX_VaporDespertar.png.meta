@@ -1,0 +1,1105 @@
+fileFormatVersion: 2
+guid: 63adeb8e943b7be4294a4c9a9f4151ea
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4419625073180770146
+    second: FX_VaporDespertar_0
+  - first:
+      213: -6682427552563155733
+    second: FX_VaporDespertar_1
+  - first:
+      213: -4516397267499756150
+    second: FX_VaporDespertar_2
+  - first:
+      213: 1392413080094259581
+    second: FX_VaporDespertar_3
+  - first:
+      213: -733721620792575662
+    second: FX_VaporDespertar_4
+  - first:
+      213: 7208789937509356630
+    second: FX_VaporDespertar_5
+  - first:
+      213: 8838469261746123998
+    second: FX_VaporDespertar_6
+  - first:
+      213: -8863579845909247243
+    second: FX_VaporDespertar_7
+  - first:
+      213: 4942810404119545532
+    second: FX_VaporDespertar_8
+  - first:
+      213: 2265760347529227517
+    second: FX_VaporDespertar_9
+  - first:
+      213: 8064033024326860103
+    second: FX_VaporDespertar_10
+  - first:
+      213: 5225626572522226248
+    second: FX_VaporDespertar_11
+  - first:
+      213: -2978128977144068589
+    second: FX_VaporDespertar_12
+  - first:
+      213: 2594379450769276067
+    second: FX_VaporDespertar_13
+  - first:
+      213: -7189791027569848521
+    second: FX_VaporDespertar_14
+  - first:
+      213: -459399550451212147
+    second: FX_VaporDespertar_15
+  - first:
+      213: 7916970171028599876
+    second: FX_VaporDespertar_16
+  - first:
+      213: -5219472014642620851
+    second: FX_VaporDespertar_17
+  - first:
+      213: 1320393672538082316
+    second: FX_VaporDespertar_18
+  - first:
+      213: -7392337561126615730
+    second: FX_VaporDespertar_19
+  - first:
+      213: -3996519823559592178
+    second: FX_VaporDespertar_20
+  - first:
+      213: 5401379747651442755
+    second: FX_VaporDespertar_21
+  - first:
+      213: -5462924389516080762
+    second: FX_VaporDespertar_22
+  - first:
+      213: 7553473334615952828
+    second: FX_VaporDespertar_23
+  - first:
+      213: -8354417962643735069
+    second: FX_VaporDespertar_24
+  - first:
+      213: -8720956211866311730
+    second: FX_VaporDespertar_25
+  - first:
+      213: -4985405547934910997
+    second: FX_VaporDespertar_26
+  - first:
+      213: 1629041847859819216
+    second: FX_VaporDespertar_27
+  - first:
+      213: 1374882002007993929
+    second: FX_VaporDespertar_28
+  - first:
+      213: -6272421327397386781
+    second: FX_VaporDespertar_29
+  - first:
+      213: -3411663047950621945
+    second: FX_VaporDespertar_30
+  - first:
+      213: 7581930922202544432
+    second: FX_VaporDespertar_31
+  - first:
+      213: -4844322173035534968
+    second: FX_VaporDespertar_32
+  - first:
+      213: 1440658358874113774
+    second: FX_VaporDespertar_33
+  - first:
+      213: 4316275759619282323
+    second: FX_VaporDespertar_34
+  - first:
+      213: 6959828022891484897
+    second: FX_VaporDespertar_35
+  - first:
+      213: -8835136364542783105
+    second: FX_VaporDespertar_36
+  - first:
+      213: -731410486198280620
+    second: FX_VaporDespertar_37
+  - first:
+      213: -2238223998563878667
+    second: FX_VaporDespertar_38
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 0
+    wrapV: 0
+    wrapW: 0
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 0
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1500
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: FX_VaporDespertar_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1522
+        height: 975
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26f795f7699a55d30800000000000000
+      internalID: 4419625073180770146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_VaporDespertar_1
+      rect:
+        serializedVersion: 2
+        x: 1273
+        y: 966
+        width: 73
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: beca034cb8f3343a0800000000000000
+      internalID: -6682427552563155733
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_VaporDespertar_2
+      rect:
+        serializedVersion: 2
+        x: 1295
+        y: 888
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a85d1263d988251c0800000000000000
+      internalID: -4516397267499756150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_VaporDespertar_3
+      rect:
+        serializedVersion: 2
+        x: 1457
+        y: 656
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7930aba158d25310800000000000000
+      internalID: 1392413080094259581
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_VaporDespertar_4
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 429
+        width: 33
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25972a4c21c41d5f0800000000000000
+      internalID: -733721620792575662
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_VaporDespertar_5
+      rect:
+        serializedVersion: 2
+        x: 103
+        y: 486
+        width: 11
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 654d7ad1144ca0460800000000000000
+      internalID: 7208789937509356630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_VaporDespertar_6
+      rect:
+        serializedVersion: 2
+        x: 89
+        y: 472
+        width: 5
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed4369027fc88aa70800000000000000
+      internalID: 8838469261746123998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_VaporDespertar_7
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 428
+        width: 11
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fa8446671d3ef480800000000000000
+      internalID: -8863579845909247243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_VaporDespertar_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 390
+        width: 4
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb686a9dfd3689440800000000000000
+      internalID: 4942810404119545532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_VaporDespertar_9
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 360
+        width: 19
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfc25a41809917f10800000000000000
+      internalID: 2265760347529227517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_VaporDespertar_10
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 301
+        width: 17
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74d75008f4339ef60800000000000000
+      internalID: 8064033024326860103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_VaporDespertar_11
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 306
+        width: 5
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84287006ea7258840800000000000000
+      internalID: 5225626572522226248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_VaporDespertar_12
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 242
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 316c70e597f8ba6d0800000000000000
+      internalID: -2978128977144068589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_VaporDespertar_13
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 242
+        width: 5
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3acfca76d56110420800000000000000
+      internalID: 2594379450769276067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_VaporDespertar_14
+      rect:
+        serializedVersion: 2
+        x: 1469
+        y: 242
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73f8860572bb83c90800000000000000
+      internalID: -7189791027569848521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_VaporDespertar_15
+      rect:
+        serializedVersion: 2
+        x: 1479
+        y: 241
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d80a169fa82ef99f0800000000000000
+      internalID: -459399550451212147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_VaporDespertar_16
+      rect:
+        serializedVersion: 2
+        x: 81
+        y: 228
+        width: 5
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 444f585bc6abedd60800000000000000
+      internalID: 7916970171028599876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_VaporDespertar_17
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 218
+        width: 7
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d46522c4bd5b097b0800000000000000
+      internalID: -5219472014642620851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_VaporDespertar_18
+      rect:
+        serializedVersion: 2
+        x: 628
+        y: 179
+        width: 14
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0c4e47ac0bf25210800000000000000
+      internalID: 1320393672538082316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_VaporDespertar_19
+      rect:
+        serializedVersion: 2
+        x: 663
+        y: 163
+        width: 7
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4545498724296990800000000000000
+      internalID: -7392337561126615730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_VaporDespertar_20
+      rect:
+        serializedVersion: 2
+        x: 1149
+        y: 176
+        width: 37
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e077cea15628988c0800000000000000
+      internalID: -3996519823559592178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_VaporDespertar_21
+      rect:
+        serializedVersion: 2
+        x: 1185
+        y: 178
+        width: 5
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 348d0c3434e85fa40800000000000000
+      internalID: 5401379747651442755
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_VaporDespertar_22
+      rect:
+        serializedVersion: 2
+        x: 1191
+        y: 178
+        width: 4
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6898318263bcf24b0800000000000000
+      internalID: -5462924389516080762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_VaporDespertar_23
+      rect:
+        serializedVersion: 2
+        x: 1193
+        y: 174
+        width: 24
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cbd4b225af353d860800000000000000
+      internalID: 7553473334615952828
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_VaporDespertar_24
+      rect:
+        serializedVersion: 2
+        x: 543
+        y: 166
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ed3a7760252f0c80800000000000000
+      internalID: -8354417962643735069
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_VaporDespertar_25
+      rect:
+        serializedVersion: 2
+        x: 561
+        y: 152
+        width: 5
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec3e8f9e780f8f680800000000000000
+      internalID: -8720956211866311730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_VaporDespertar_26
+      rect:
+        serializedVersion: 2
+        x: 697
+        y: 154
+        width: 9
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be5f316611840dab0800000000000000
+      internalID: -4985405547934910997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_VaporDespertar_27
+      rect:
+        serializedVersion: 2
+        x: 527
+        y: 132
+        width: 21
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d23ee9fde48b9610800000000000000
+      internalID: 1629041847859819216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_VaporDespertar_28
+      rect:
+        serializedVersion: 2
+        x: 553
+        y: 154
+        width: 5
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94ea3c975ef841310800000000000000
+      internalID: 1374882002007993929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_VaporDespertar_29
+      rect:
+        serializedVersion: 2
+        x: 677
+        y: 150
+        width: 5
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e505e21902e3f8a0800000000000000
+      internalID: -6272421327397386781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_VaporDespertar_30
+      rect:
+        serializedVersion: 2
+        x: 865
+        y: 79
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 703a39d988657a0d0800000000000000
+      internalID: -3411663047950621945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_VaporDespertar_31
+      rect:
+        serializedVersion: 2
+        x: 888
+        y: 78
+        width: 20
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 039be61c00e683960800000000000000
+      internalID: 7581930922202544432
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_VaporDespertar_32
+      rect:
+        serializedVersion: 2
+        x: 929
+        y: 76
+        width: 15
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8852ba266a285ccb0800000000000000
+      internalID: -4844322173035534968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_VaporDespertar_33
+      rect:
+        serializedVersion: 2
+        x: 1159
+        y: 88
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee6836bf42f3ef310800000000000000
+      internalID: 1440658358874113774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_VaporDespertar_34
+      rect:
+        serializedVersion: 2
+        x: 949
+        y: 78
+        width: 5
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3959cbc4fed76eb30800000000000000
+      internalID: 4316275759619282323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_VaporDespertar_35
+      rect:
+        serializedVersion: 2
+        x: 945
+        y: 66
+        width: 5
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e6914a46b6469060800000000000000
+      internalID: 6959828022891484897
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_VaporDespertar_36
+      rect:
+        serializedVersion: 2
+        x: 679
+        y: 42
+        width: 19
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f719a49794a436580800000000000000
+      internalID: -8835136364542783105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_VaporDespertar_37
+      rect:
+        serializedVersion: 2
+        x: 705
+        y: 48
+        width: 5
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45ed729b90289d5f0800000000000000
+      internalID: -731410486198280620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_VaporDespertar_38
+      rect:
+        serializedVersion: 2
+        x: 940
+        y: 0
+        width: 66
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f878d5c12b30f0e0800000000000000
+      internalID: -2238223998563878667
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable: {}
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
