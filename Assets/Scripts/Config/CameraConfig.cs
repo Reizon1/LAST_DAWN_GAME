@@ -22,6 +22,12 @@ namespace LastDawn.Config
         [Tooltip("Amortiguación del seguimiento (s).")]
         [Min(0f)] public float damping = 0.15f;
 
+        [Header("Eje vertical")]
+        [Tooltip("Ignora la altura de los jugadores: la cámara mantiene «fixedY» (saltar no mueve el encuadre).")]
+        public bool lockVertical;
+        [Tooltip("Altura fija del punto seguido cuando «lockVertical» está activo (u).")]
+        public float fixedY = 3f;
+
         /// <summary>Separación horizontal máxima permitida entre los dos jugadores.</summary>
         public float MaxSeparation => Mathf.Max(0f, visibleWidth - 2f * screenEdgeMargin);
 

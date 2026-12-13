@@ -79,6 +79,58 @@ namespace LastDawn.EditorTools.Level2
             return box;
         }
 
+        /// <summary>
+        /// Rampa sólida (capa Ground) que sigue el borde superior de una pieza de escalera: tramo plano en el extremo
+        /// alto y pendiente recta por las puntas de los peldaños hasta el extremo bajo. El perfil se lee del PNG, así
+        /// que la colisión coincide con el arte (y con su volteo) sin los dientes del contorno automático.
+        /// </summary>
+        public static PolygonCollider2D StairRamp(Transform parent, string name, SpriteRenderer piece)
+        {
+            var sprite = piece.sprite;
+            var tex = new Texture2D(2, 2);
+            tex.LoadImage(System.IO.File.ReadAllBytes(AssetDatabase.GetAssetPath(sprite)));
+            var r = sprite.rect;
+            int w = (int)r.width, h = (int)r.height;
+            // Altura (en píxeles desde abajo) del primer píxel opaco de cada columna.
+            var top = new int[w];
+            for (var x = 0; x < w; x++)
+            {
+                top[x] = 0;
+                for (var y = h - 1; y >= 0; y--)
+                    if (tex.GetPixel((int)r.x + x, (int)r.y + y).a > 0.15f) { top[x] = y + 1; break; }
+            }
+            Object.DestroyImmediate(tex);
+
+            var highRight = top[w - 1] + top[w - 2] > top[0] + top[1];
+            int High(int i) => highRight ? w - 1 - i : i;
+            var flat = 0;
+            while (flat < w / 3 && top[High(flat)] >= h - 3) flat++;
+            var lip = Mathf.Min(top[High(w - 1)], top[High(w - 2)]);
+
+            // Puntos en píxeles (x desde el extremo alto hacia el bajo) → unidades locales de la pieza.
+            var ppu = sprite.pixelsPerUnit;
+            var pivot = sprite.pivot;
+            Vector2 Local(float fromHigh, float py)
+            {
+                var px = highRight ? w - fromHigh : fromHigh;
+                var lx = (px - pivot.x) / ppu;
+                return new Vector2(piece.flipX ? -lx : lx, (py - pivot.y) / ppu);
+            }
+
+            var go = new GameObject(name) { layer = Layer.Ground };
+            go.transform.SetParent(parent, false);
+            go.transform.position = piece.transform.position;
+            var poly = go.AddComponent<PolygonCollider2D>();
+            poly.SetPath(0, new[]
+            {
+                Local(0f, h), Local(flat, h), Local(w, lip), Local(w, 0f), Local(0f, 0f)
+            });
+            return poly;
+        }
+
+        /// <summary>Altura (u) del extremo bajo de la rampa respecto al borde superior de la pieza.</summary>
+        public static float RampDrop(PolygonCollider2D ramp) => ramp.points[1].y - ramp.points[2].y;
+
         /// <summary>Plataforma de un solo sentido (se atraviesa desde abajo) con su borde superior en yTop.</summary>
         public static BoxCollider2D OneWay(Transform parent, string name, float x0, float x1, float yTop, float thickness = 0.3f)
         {

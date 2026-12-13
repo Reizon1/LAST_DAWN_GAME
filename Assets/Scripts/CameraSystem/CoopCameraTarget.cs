@@ -37,7 +37,8 @@ namespace LastDawn.CameraSystem
             var room = Mathf.Max(0f, config.UsableHalfWidth - half);
             var bias = Mathf.Approximately(a.x, e.x) ? 0f : Mathf.Min(config.leaderBias, room);
             // El nivel avanza hacia la derecha: el que va delante es el de mayor x.
-            return new Vector3(mid.x + bias, mid.y + config.verticalOffset, transform.position.z);
+            var y = config.lockVertical ? config.fixedY : mid.y + config.verticalOffset;
+            return new Vector3(mid.x + bias, y, transform.position.z);
         }
     }
 }

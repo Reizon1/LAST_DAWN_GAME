@@ -16,7 +16,7 @@ namespace LastDawn.EditorTools.Level2
         /// Sector 3 — Distrito destruido. Un Slim entre vehículos, dos Slim (uno de frente y otro saliendo de entre los
         /// escombros), un Bat sobre un edificio derrumbado; zona de plataformas con derrumbe por proximidad (sin daño)
         /// y plataformas que ceden con el peso; el edificio: pasillo con la viga (cooperativa, paso rápido o sótano entre
-        /// escombros), ascenso vertical sin enemigos, salida por el techo con la panorámica de la autopista, descenso por
+        /// escombros), ascenso vertical sin enemigos, salida por el techo, descenso por
         /// la rampa rota y el pasaje final hasta el acceso a la autopista.
         /// </summary>
         static void Sector3(Ctx c, Transform s)
@@ -27,12 +27,12 @@ namespace LastDawn.EditorTools.Level2
             var enemies = Sub(s, "Enemies");
             var hazards = Sub(s, "Collapse Systems");
             var inter = Sub(s, "Interactions");
-            var cine = Sub(s, "Cinematics");
 
             // Calle del distrito y zona de derrumbes.
             CityKit.Ground(env, "Suelo_Distrito", 182f, 246f, 0f, 8f, 2);
             CityKit.Ground(env, "Socavon_Fondo", 246f, 256f, -3f, 5f, 4);
             CityKit.Ground(env, "Suelo_Entrada_Edificio", 256f, 262f, 0f, 8f, 1);
+            AddToxicPool(hazards, "Residuo_Socavon_Distrito", 246f, 256f, -3f, true);
 
             // Tramo 2: un Slim caminando entre vehículos y escombros.
             CityKit.Obstacle(obs, "S1_FG_01", 194.5f, 0f, new Vector2(3.5f, 1.05f));
@@ -56,7 +56,7 @@ namespace LastDawn.EditorTools.Level2
             CityKit.Obstacle(obs, "S3_PG_57", 254.9f, -3f, new Vector2(0.9f, 1.2f));
             CityKit.Obstacle(obs, "S3_PG_60", 255.55f, -3f, new Vector2(0.9f, 2.4f));
 
-            Building(c, s, env, plat, obs, hazards, inter, cine);
+            Building(c, s, env, plat, obs, hazards, inter);
             FinalAccess(env, obs);
 
             // Ambientación del distrito.
@@ -107,25 +107,18 @@ namespace LastDawn.EditorTools.Level2
             var visual = CityKit.PieceTop(go.transform, width > 2.2f ? "S3_PG_31" : "S3_PG_35", x, top + 0.05f, CityKit.LayerProps, 2);
             visual.name = "Visual";
             var warning = Warning(c, go.transform, visual.transform, new Vector2(x, top - 0.35f), new Vector2(width, 0.8f), width, 0f);
+            warning.SetIdleCrackAlpha(0.22f);
             var platform = go.AddComponent<WeightCollapsePlatform>();
             platform.Configure(c.Hazards, visual.transform, warning);
             return platform;
         }
 
-        static void Building(Ctx c, Transform s, Transform env, Transform plat, Transform obs, Transform hazards, Transform inter, Transform cine)
+        static void Building(Ctx c, Transform s, Transform env, Transform plat, Transform obs, Transform hazards, Transform inter)
         {
             var b = Sub(s, "Edificio_Derrumbado");
             // Interior (fondo) y fachada.
             CityKit.Fill(b, "Interior", BuildingX0, 0f, BuildingX1, RoofY, CityKit.InteriorWall, CityKit.LayerNear, 6);
-            // Fondo del interior: paredes con ventanas y puertas en cada piso y forjados rotos detrás.
-            var wallTint = new Color(0.46f, 0.37f, 0.39f);
-            string[] walls = { "S3_PG_49", "S3_PG_48", "S3_PG_26", "S3_PG_59", "S3_PG_50", "S3_PG_24" };
-            CityKit.WallRow(b, "Pared_Planta_Baja", BuildingX0 + 1.2f, BuildingX1, 0f, walls, wallTint, CityKit.LayerNear, 7, 1.4f);
-            CityKit.WallRow(b, "Pared_Piso_1", BuildingX0 + 1.2f, BuildingX1, 4.7f, new[] { "S3_PG_26", "S3_PG_49", "S3_PG_23", "S3_PG_59" }, wallTint, CityKit.LayerNear, 7, 1.1f);
-            CityKit.WallRow(b, "Pared_Piso_2", BuildingX0 + 1.2f, BuildingX1, 9.3f, new[] { "S3_PG_24", "S3_PG_50", "S3_PG_27", "S3_PG_49" }, wallTint, CityKit.LayerNear, 7, 1.3f);
-            CityKit.WallRow(b, "Forjado_Roto_1", ShaftX0 + 0.5f, ShaftX1, 4.5f, new[] { "S3_PG_30", "S3_PG_36", "S3_PG_31" }, new Color(0.4f, 0.32f, 0.34f), CityKit.LayerNear, 8, 2.6f);
-            CityKit.WallRow(b, "Forjado_Roto_2", ShaftX0 + 2f, ShaftX1, 9.1f, new[] { "S3_PG_32", "S3_PG_30" }, new Color(0.4f, 0.32f, 0.34f), CityKit.LayerNear, 8, 3.4f);
-            CityKit.Piece(b, "S3_PG_44", 262f, CorridorCeiling + 0.6f, CityKit.LayerNear, 7, false, new Color(0.7f, 0.6f, 0.6f));
+            AddBuildingBackdrop(b);
             CityKit.Solid(b, "Fachada_Sobre_Entrada", BuildingX0, CorridorCeiling, BuildingX0 + 1f, RoofY);
             CityKit.Piece(b, "S3_PG_23", BuildingX0 + 0.3f, CorridorCeiling, CityKit.LayerProps, 4);
 
@@ -133,6 +126,7 @@ namespace LastDawn.EditorTools.Level2
             CityKit.Solid(b, "Techo_Pasillo", BuildingX0, CorridorCeiling, ShaftX0, CorridorCeiling + 0.8f);
             for (var x = BuildingX0 + 1f; x < ShaftX0; x += 2.2f)
                 CityKit.PieceTop(b, x % 4.4f < 2.2f ? "S3_PG_37" : "S3_PG_38", x + 1.1f, CorridorCeiling + 0.8f, CityKit.LayerProps, 1);
+            PolishBuildingEntrance(b);
             Slab(b, "Suelo_Pasillo_1", 264f, 271.5f);
             CityKit.Ground(b, "Suelo_Pasillo_2", 274f, ShaftX1, 0f, 8f, 3);
             CityKit.Solid(b, "Suelo_Sotano", 260f, -10f, 276f, -2.6f);
@@ -169,26 +163,56 @@ namespace LastDawn.EditorTools.Level2
                 if (x < 286f || x > 295f) CityKit.PieceTop(b, "S3_PG_30", x + 1.5f, RoofY + 0.1f, CityKit.LayerProps, 1);
             CityKit.Piece(b, "S3_PG_28", 309f, RoofY, CityKit.LayerProps, -1);
 
-            // Salida cinematográfica por el techo: la cámara se aleja y revela la autopista destruida.
-            Sequence(c, cine, "Panoramica_Autopista_Techo", 300f, 307f, RoofY - 1f, RoofY + 4f, true, new[]
-            {
-                Shot(303.5f, RoofY + 2.2f, Level2Builder.OrthoSize, 0.8f, 0.8f),
-                Shot(326f, RoofY + 1f, 8.5f, 3f, 2.6f),
-                Shot(310f, RoofY + 1.2f, Level2Builder.OrthoSize, 2f, 0.2f),
-            }, "LA AUTOPISTA");
 
             // Descenso por la rampa parcialmente destruida (tramos inclinados con huecos y pequeños saltos).
-            var tops = new[] { 12.4f, 10.8f, 9.2f, 7.6f, 6.0f, 4.4f, 2.8f };
-            for (var i = 0; i < tops.Length; i++)
+            // Cada tramo empieza donde acaba el anterior (hueco corto y escalón pequeño), y su colisión es una rampa
+            // que sigue el borde de los peldaños dibujados.
+            const float rampGap = 0.4f, rampStep = 0.1f;
+            var rampTop = 12.4f;
+            var rampX = BuildingX1;
+            for (var i = 0; i < 7; i++)
             {
-                var x0 = BuildingX1 + i * 4f + (i == 0 ? 0f : 0.4f);
-                var x1 = BuildingX1 + i * 4f + 3.6f;
-                CityKit.Solid(plat, $"Rampa_Tramo_{i + 1}", x0, tops[i] - 0.5f, x1, tops[i]);
-                CityKit.PieceTop(plat, i % 2 == 0 ? "S3_PG_14" : "S3_PG_16", (x0 + x1) * 0.5f, tops[i] + 0.15f, CityKit.LayerProps, 1, true);
+                var piece = i % 2 == 0 ? "S3_PG_14" : "S3_PG_16";
+                var size = CityKit.Size(piece);
+                var art = CityKit.PieceTop(plat, piece, rampX + size.x * 0.5f, rampTop, CityKit.LayerProps, 1, true, 0f);
+                var ramp = CityKit.StairRamp(plat, $"Rampa_Tramo_{i + 1}", art);
+                rampTop -= CityKit.RampDrop(ramp) + rampStep;
+                rampX += size.x + rampGap;
             }
             CityKit.Ground(env, "Calle_Bajo_Rampa", BuildingX1, CityLayout.Sectors[2].XEnd, 0f, 8f, 1);
             for (var x = BuildingX1 + 2f; x < 340f; x += 8f)
                 CityKit.Piece(env, "S3_PG_21", x, 0f, CityKit.LayerProps, -3, false, new Color(0.7f, 0.6f, 0.6f));
+        }
+
+        /// <summary>Breaks up the corridor's repeated concrete silhouettes and grounds its street entrance.</summary>
+        public static void PolishBuildingEntrance(Transform building)
+        {
+            if (building == null) return;
+            var pieces = new[] { "S3_PG_37", "S3_PG_31", "S3_PG_38", "S3_PG_33" };
+            var roofs = new List<SpriteRenderer>();
+            foreach (var sr in building.GetComponentsInChildren<SpriteRenderer>(true))
+                if (sr.sprite != null && (sr.sprite.name == "S3_PG_37" || sr.sprite.name == "S3_PG_38" || sr.name.StartsWith("Losa_Pasillo_"))
+                    && sr.transform.position.x >= BuildingX0 + 1f && sr.transform.position.x < ShaftX0
+                    && sr.transform.position.y > 2.7f && sr.transform.position.y < 4.2f)
+                    roofs.Add(sr);
+            roofs.Sort((a, b) => a.transform.position.x.CompareTo(b.transform.position.x));
+            for (var i = 0; i < roofs.Count; i++)
+            {
+                var sr = roofs[i];
+                var sprite = CityArt.Piece(pieces[i % pieces.Length]);
+                if (sprite == null) continue;
+                sr.sprite = sprite;
+                sr.name = "Losa_Pasillo_" + (i + 1);
+                var p = sr.transform.position;
+                sr.transform.position = new Vector3(p.x, CorridorCeiling + 0.8f - sprite.bounds.size.y + 0.08f, p.z);
+                sr.color = i % 3 == 1 ? new Color(0.85f, 0.79f, 0.77f) : Color.white;
+            }
+            if (building.Find("Apoyo_Fachada") == null)
+                CityKit.Piece(building, "S3_PG_43", BuildingX0 + 0.85f, 0f, CityKit.LayerNear, 8,
+                    false, new Color(0.58f, 0.49f, 0.47f), "Apoyo_Fachada");
+            if (building.Find("Escombros_Umbral") == null)
+                CityKit.Piece(building, "S3_PG_40", BuildingX0 + 2.2f, -0.85f, CityKit.LayerNear, 8,
+                    false, new Color(0.52f, 0.45f, 0.43f), "Escombros_Umbral");
         }
 
         /// <summary>Losa del pasillo: deja debajo el sótano (2,1 u de alto) por el que se rodea la viga.</summary>

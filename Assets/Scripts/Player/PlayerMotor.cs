@@ -22,6 +22,7 @@ namespace LastDawn.Player
         int _controlLocks;
         Rigidbody2D _rideSupport;
         float _jumpRequestedAt = float.NegativeInfinity;
+        float? _cinematicMove;
 
         public PlayerMovementConfig Config => config;
         public bool IsGrounded { get; private set; }
@@ -82,6 +83,9 @@ namespace LastDawn.Player
         /// <summary>Bloquea o libera todo el control (movimiento y acciones). Admite bloqueos anidados.</summary>
         public void SetControlLocked(bool value) => _controlLocks = Mathf.Max(0, _controlLocks + (value ? 1 : -1));
 
+        /// <summary>Scripted walking while player input is locked, used by short entrance scenes.</summary>
+        public void SetCinematicMove(float? direction) => _cinematicMove = direction;
+
         /// <summary>La cabina transporta al jugador; su subida no cuenta como salto.</summary>
         public void SetRideSupport(Rigidbody2D support) => _rideSupport = support;
 
@@ -98,7 +102,7 @@ namespace LastDawn.Player
             IsGrounded = _rideSupport != null || CheckGround();
 
             UpdateCrouch();
-            var move = MovementLocked || _input == null ? 0f : _input.Move;
+            var move = _cinematicMove ?? (MovementLocked || _input == null ? 0f : _input.Move);
             // La pulsación se conserva un instante (jumpBuffer): si el contacto con el suelo aún se está asentando, no se pierde.
             if (_input != null && _input.ConsumeJump()) _jumpRequestedAt = Time.time;
             var jump = Time.time - _jumpRequestedAt <= config.jumpBuffer && !MovementLocked && !IsCrouching;
@@ -184,14 +188,19 @@ namespace LastDawn.Player
 
         bool CheckGround()
         {
-            if (_body.linearVelocity.y > 0.05f) return false;
             if (_capsule == null) return false;
             var filter = new ContactFilter2D();
             filter.SetLayerMask(config.groundMask);
             filter.useTriggers = false;
             var count = _capsule.GetContacts(filter, _groundContacts);
+            var v = _body.linearVelocity;
+            // Suelo = contacto por debajo sin separarse de él: al subir una rampa la velocidad es tangente a la
+            // superficie (sigue en el suelo); al saltar se aleja de ella (ya no).
             for (var i = 0; i < count; i++)
-                if (_groundContacts[i].normal.y > 0.5f) return true;
+            {
+                var n = _groundContacts[i].normal;
+                if (n.y > 0.5f && Vector2.Dot(v, n) <= 0.05f) return true;
+            }
             return false;
         }
 

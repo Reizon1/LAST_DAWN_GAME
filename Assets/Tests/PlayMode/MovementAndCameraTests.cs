@@ -123,5 +123,28 @@ namespace LastDawn.Tests.PlayMode
                 Assert.LessOrEqual(Mathf.Abs(eva.transform.position.x - cx), half, "Eva dentro de pantalla");
             }
         }
+
+        [UnityTest]
+        public IEnumerator CameraTarget_LockVertical_IgnoresJumps()
+        {
+            _world.Ground(-50f, 200f);
+            var (alex, alexIn) = _world.Player("Alex", 0f, 0.05f);
+            var (eva, _) = _world.Player("Eva", 1f, 0.05f);
+            _world.Camera.lockVertical = true;
+            _world.Camera.fixedY = 3f;
+            var target = new GameObject("Target").AddComponent<CoopCameraTarget>();
+            target.transform.SetParent(_world.Root.transform);
+            target.Configure(_world.Camera, alex.transform, eva.transform);
+            yield return new WaitForSeconds(0.3f);
+            alexIn.PressJump();
+            var maxAlexY = alex.transform.position.y;
+            for (var t = 0f; t < 1f; t += Time.deltaTime)
+            {
+                yield return null;
+                maxAlexY = Mathf.Max(maxAlexY, alex.transform.position.y);
+                Assert.AreEqual(3f, target.transform.position.y, 0.0001f, "la cámara no sube con el salto");
+            }
+            Assert.Greater(maxAlexY, 0.5f, "Alex llegó a saltar");
+        }
     }
 }
