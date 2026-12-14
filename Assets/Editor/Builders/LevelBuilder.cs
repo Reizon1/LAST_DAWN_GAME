@@ -50,8 +50,7 @@ namespace LastDawn.EditorTools.Builders
             new GameObject("GameAudioHooks").AddComponent<LastDawn.Audio.GameAudioHooks>().transform.SetParent(systems);
             VFXTools.VfxBuilder.AddToScene(systems);
             var ratPrefab = EnemyFactory.BuildRat();
-            var roachPrefab = EnemyFactory.BuildRoach();
-            var refs = BuildSectors(level, ratPrefab, roachPrefab);
+            var refs = BuildSectors(level, ratPrefab);
 
             var alex = ((GameObject)PrefabUtility.InstantiatePrefab(alexPrefab, playersRoot)).GetComponent<PlayerMotor>();
             var eva = ((GameObject)PrefabUtility.InstantiatePrefab(evaPrefab, playersRoot)).GetComponent<PlayerMotor>();
@@ -120,7 +119,7 @@ namespace LastDawn.EditorTools.Builders
             public Transform S6CabinStart;
         }
 
-        static SectionRefs BuildSectors(Transform level, GameObject ratPrefab, GameObject roachPrefab)
+        static SectionRefs BuildSectors(Transform level, GameObject ratPrefab)
         {
             var refs = new SectionRefs();
             Transform Root(int i) => Blockout.Group(level, LevelLayout.Sectors[i].ObjectName);
@@ -128,7 +127,7 @@ namespace LastDawn.EditorTools.Builders
             SectionBuilders.Section2(Root(1), LevelLayout.Sectors[1]);
             var s3 = Root(2);
             SectionBuilders.Section3Structure(s3, LevelLayout.Sectors[2]);
-            Section3Builder.Build(s3, LevelLayout.Sectors[2], ratPrefab, roachPrefab);
+            Section3Builder.Build(s3, LevelLayout.Sectors[2], ratPrefab);
             (refs.S4Panel, refs.S4Lever, refs.S4Gate) = SectionBuilders.Section4(Root(3), LevelLayout.Sectors[3]);
             var s5 = Root(4);
             SectionBuilders.Section5Structure(s5, LevelLayout.Sectors[4], false);

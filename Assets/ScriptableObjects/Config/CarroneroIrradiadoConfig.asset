@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 500d16dbed93f71459935a7ca7257742, type: 3}
+  m_Name: CarroneroIrradiadoConfig
+  m_EditorClassIdentifier: LastDawn.Runtime::LastDawn.Config.EnemyConfig
+  displayName: "Carro\xF1ero irradiado"
+  maxHealth: 50
+  moveSpeed: 2.7
+  acceleration: 18
+  detectionRange: 8
+  verticalTolerance: 1.5
+  attackDamage: 12
+  attackInterval: 1.4
+  attackRange: 1.35
+  attackWindup: 0.3
+  lungeSpeed: 2
+  lungeDuration: 0.18
+  hurtStun: 0.25
+  hurtKnockback: 2
+  corpseTime: 0.7
+  colliderSize: {x: 0.85, y: 1.6}
+  attackSound: 
+  strikeSound: 

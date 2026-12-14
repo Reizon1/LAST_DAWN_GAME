@@ -9,7 +9,7 @@ namespace LastDawn.UI
     /// <summary>Screen-space left-to-right wipe followed by the existing level clear artwork.</summary>
     public static class LevelClearScreen
     {
-        public static IEnumerator Show(MonoBehaviour owner, int level, string destination)
+        public static IEnumerator Show(MonoBehaviour owner, int level, string destination, bool automatic = false)
         {
             var canvasObject = new GameObject("LevelClear", typeof(Canvas), typeof(CanvasScaler));
             var canvas = canvasObject.GetComponent<Canvas>();
@@ -52,8 +52,12 @@ namespace LastDawn.UI
 
             // Require a fresh press after the artwork appears.
             yield return null;
-            while (Keyboard.current != null && Keyboard.current.enterKey.isPressed) yield return null;
-            while (Keyboard.current == null || !Keyboard.current.enterKey.wasPressedThisFrame) yield return null;
+            if (automatic) yield return new WaitForSecondsRealtime(1.2f);
+            else
+            {
+                while (Keyboard.current != null && Keyboard.current.enterKey.isPressed) yield return null;
+                while (Keyboard.current == null || !Keyboard.current.enterKey.wasPressedThisFrame) yield return null;
+            }
             Time.timeScale = 1f;
             SceneManager.LoadScene(destination);
         }

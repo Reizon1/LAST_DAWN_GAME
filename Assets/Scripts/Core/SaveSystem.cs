@@ -59,7 +59,7 @@ namespace LastDawn.Core
             var data = Load();
             if (!data.completedLevels.Contains(level)) data.completedLevels.Add(level);
             if (!data.unlockedLevels.Contains(level)) data.unlockedLevels.Add(level);
-            if (!data.unlockedLevels.Contains(level + 1)) data.unlockedLevels.Add(level + 1);
+            if (level < 3 && !data.unlockedLevels.Contains(level + 1)) data.unlockedLevels.Add(level + 1);
             Save(data);
             return data;
         }

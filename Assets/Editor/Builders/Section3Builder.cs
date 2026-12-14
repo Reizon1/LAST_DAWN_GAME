@@ -7,7 +7,7 @@ namespace LastDawn.EditorTools.Builders
 {
     /// <summary>
     /// Sección 3 — Primer contacto. Tramo de entrada sin enemigos (solo restos y marcas) y tres encuentros
-    /// progresivos: ratas, cucarachas y combinado. Cantidades provisionales (se ajustan con pruebas).
+    /// progresivos con las nuevas ratas. Cantidades provisionales (se ajustan con pruebas).
     /// </summary>
     public static class Section3Builder
     {
@@ -18,9 +18,9 @@ namespace LastDawn.EditorTools.Builders
         {
             public readonly string Name;
             public readonly float TriggerX;
-            public readonly (bool rat, float x)[] Enemies;
+            public readonly float[] Enemies;
 
-            public EncounterSpec(string name, float triggerX, params (bool rat, float x)[] enemies)
+            public EncounterSpec(string name, float triggerX, params float[] enemies)
             {
                 Name = name;
                 TriggerX = triggerX;
@@ -31,12 +31,12 @@ namespace LastDawn.EditorTools.Builders
         /// <summary>Posiciones relativas al inicio de la sección.</summary>
         public static readonly EncounterSpec[] Encounters =
         {
-            new EncounterSpec("Encuentro1_Ratas", 16f, (true, 23f), (true, 26f), (true, 29f)),
-            new EncounterSpec("Encuentro2_Cucarachas", 38f, (false, 45f), (false, 49f)),
-            new EncounterSpec("Encuentro3_Combinado", 56f, (true, 62f), (false, 64f), (true, 67f)),
+            new EncounterSpec("Encuentro1_Ratas", 16f, 23f, 26f, 29f),
+            new EncounterSpec("Encuentro2_Ratas", 38f, 45f, 49f),
+            new EncounterSpec("Encuentro3_Ratas", 56f, 62f, 64f, 67f),
         };
 
-        public static void Build(Transform sectorRoot, LevelLayout.Sector s, GameObject ratPrefab, GameObject roachPrefab)
+        public static void Build(Transform sectorRoot, LevelLayout.Sector s, GameObject ratPrefab)
         {
             var decor = Blockout.Group(sectorRoot, "Decor");
             // Tramo inicial: restos de animales y marcas en las paredes (marcadores).
@@ -56,9 +56,9 @@ namespace LastDawn.EditorTools.Builders
                 col.size = new Vector2(1f, s.Height);
 
                 var list = new List<EnemyBrain>();
-                foreach (var (rat, x) in spec.Enemies)
+                foreach (var x in spec.Enemies)
                 {
-                    var e = (GameObject)PrefabUtility.InstantiatePrefab(rat ? ratPrefab : roachPrefab, go.transform);
+                    var e = (GameObject)PrefabUtility.InstantiatePrefab(ratPrefab, go.transform);
                     e.transform.position = new Vector3(s.XStart + x, 0f, 0f);
                     e.SetActive(false);
                     list.Add(e.GetComponent<EnemyBrain>());

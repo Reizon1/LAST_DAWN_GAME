@@ -19,7 +19,8 @@ namespace LastDawn.UI
 
         enum Page { Start, Menu, Options, Controls, Keys, Credits, Levels }
         static readonly string[] Art = { "Start", "Menu", "Options", "Controls", "ConfigureKeys", "Credits", "LevelSelect" };
-        static readonly int[] OptionSourceRows = { 0, 2, 3, 4, 5 };
+        static readonly int[] MenuSourceRows = { 0, 1, 3, 4 };
+        static readonly int[] OptionSourceRows = { 0, 2, 3, 5 };
         static readonly string[] ActionsEn = { "MOVE LEFT", "MOVE RIGHT", "JUMP", "ATTACK / SHOOT", "INTERACT (HOLD)", "CROUCH (HOLD)" };
         static readonly Color White = new Color32(247, 244, 234, 255);
         static readonly Color Amber = new Color32(238, 164, 91, 255);
@@ -49,7 +50,6 @@ namespace LastDawn.UI
         Texture2D _menuMarker;
         Texture2D[] _menuLabels;
         Texture2D[] _optionRows;
-        Texture2D _vibrationOn;
         Texture2D _volumeNumbers;
         RectTransform _visualRoot;
         RectTransform _overlay;
@@ -172,19 +172,19 @@ namespace LastDawn.UI
             switch (_page)
             {
                 case Page.Menu:
-                    if (x < 850 || y < 388 || y > 590) return;
-                    _selected = Mathf.Clamp(Mathf.FloorToInt((y - 392) / 33), 0, 5);
+                    if (x < 850 || y < 388 || y > 557) return;
+                    _selected = Mathf.Clamp(Mathf.FloorToInt((y - 392) / 33), 0, MenuSourceRows.Length);
                     Confirm();
                     break;
                 case Page.Levels:
-                    if (x < 850 || y < 388 || y > 525) return;
+                    if (x < 850 || y < 388 || y > 524) return;
                     _selected = Mathf.Clamp(Mathf.FloorToInt((y - 392) / 44), 0, 2);
                     Confirm();
                     break;
                 case Page.Options:
-                    if (x < 270 || x > 1110 || y < 341 || y > 575) return;
-                    _selected = Mathf.Clamp(Mathf.RoundToInt((y - 366) / 46), 0, 4);
-                    if (_selected == 0 || _selected == 4) Confirm();
+                    if (x < 270 || x > 1110 || y < 341 || y > 530) return;
+                    _selected = Mathf.Clamp(Mathf.RoundToInt((y - 366) / 46), 0, OptionSourceRows.Length - 1);
+                    if (_selected == 0 || _selected == 3) Confirm();
                     else Adjust(x < 985 ? -1 : 1);
                     break;
                 case Page.Controls:
@@ -210,7 +210,8 @@ namespace LastDawn.UI
         void Move(int direction)
         {
             if (_page != Page.Menu && _page != Page.Options && _page != Page.Keys && _page != Page.Levels) return;
-            var count = _page == Page.Options ? 5 : _page == Page.Keys ? 8 : _page == Page.Levels ? 3 : 6;
+            var count = _page == Page.Options ? OptionSourceRows.Length : _page == Page.Keys ? 8 :
+                _page == Page.Levels ? 3 : MenuSourceRows.Length + 1;
             _selected = (_selected + direction + count) % count;
             LastDawn.Audio.AudioManager.Play("ui_move");
         }
@@ -223,11 +224,6 @@ namespace LastDawn.UI
             {
                 case 1: options.OnAdjust(1, direction); return;
                 case 2: options.OnAdjust(2, direction); return;
-                case 3:
-                    var settings = GameSettings.Current;
-                    settings.vibration = direction > 0;
-                    settings.Save();
-                    return;
                 default: return;
             }
         }
@@ -242,10 +238,9 @@ namespace LastDawn.UI
                     {
                         case 0: Play(); break;
                         case 1: OpenOptions(); break;
-                        case 2: break; // INTRO
-                        case 3: SetPage(Page.Credits); break;
-                        case 4: Quit(); break;
-                        case 5: _selected = 0; SetPage(Page.Levels); break;
+                        case 2: SetPage(Page.Credits); break;
+                        case 3: Quit(); break;
+                        case 4: _selected = 0; SetPage(Page.Levels); break;
                     }
                     break;
                 case Page.Levels:
@@ -254,8 +249,8 @@ namespace LastDawn.UI
                     break;
                 case Page.Options:
                     if (_selected == 0) ShowControls();
-                    else if (_selected == 4) OpenConfigure();
-                    else Adjust(_selected == 3 && GameSettings.Current.vibration ? -1 : 1);
+                    else if (_selected == 3) OpenConfigure();
+                    else Adjust(1);
                     break;
                 case Page.Controls:
                     OpenConfigure();
@@ -271,7 +266,7 @@ namespace LastDawn.UI
         public void OpenOptions()
         {
             if (!options.IsOpen) options.Open(() => { });
-            _selected = 3;
+            _selected = 0;
             SetPage(Page.Options);
         }
 
@@ -305,14 +300,14 @@ namespace LastDawn.UI
             switch (_page)
             {
                 case Page.Menu: SetPage(Page.Start); break;
-                case Page.Levels: _selected = 5; SetPage(Page.Menu); break;
+                case Page.Levels: _selected = 4; SetPage(Page.Menu); break;
                 case Page.Options:
                     if (_embeddedInPause) _returnToPause?.Invoke();
-                    else { options.Close(); SetPage(Page.Menu); }
+                    else { options.Close(); _selected = 1; SetPage(Page.Menu); }
                     break;
                 case Page.Controls: HideControls(); break;
-                case Page.Keys: _rebind.Close(); _selected = 4; SetPage(Page.Options); break;
-                case Page.Credits: SetPage(Page.Menu); break;
+                case Page.Keys: _rebind.Close(); _selected = 3; SetPage(Page.Options); break;
+                case Page.Credits: _selected = 2; SetPage(Page.Menu); break;
             }
         }
 
@@ -327,7 +322,7 @@ namespace LastDawn.UI
             var settings = GameSettings.Current;
             var state = _page + ":" + _selected + ":" + _player + ":" +
                 settings.musicVolume + ":" + settings.sfxVolume + ":" +
-                settings.bindingOverrides + ":" + settings.vibration + ":" +
+                settings.bindingOverrides + ":" +
                 (_page == Page.Keys ? CurrentBindings() : "") + ":" +
                 (_rebind != null && _rebind.IsWaitingForKey) + ":" + _hint;
             if (state == _visualState) return;
@@ -348,7 +343,6 @@ namespace LastDawn.UI
         {
             if (_menuClean != null) Destroy(_menuClean);
             if (_optionsClean != null) Destroy(_optionsClean);
-            if (_vibrationOn != null) Destroy(_vibrationOn);
             if (_controlsClean != null) Destroy(_controlsClean);
             if (_keysClean != null) Destroy(_keysClean);
             if (_keySmall != null) Destroy(_keySmall);
@@ -369,7 +363,7 @@ namespace LastDawn.UI
         void RebuildVisual()
         {
             if (_screens == null || _screens[(int)_page] == null) return;
-            _image.texture = _page == Page.Menu && _selected != 0 ? _menuClean :
+            _image.texture = _page == Page.Menu ? _menuClean :
                 _page == Page.Options ? _optionsClean :
                 _page == Page.Controls && !DefaultBindings() ? _controlsClean :
                 _page == Page.Keys ? _keysClean : _screens[(int)_page];
@@ -445,15 +439,9 @@ namespace LastDawn.UI
             }
             if (_page == Page.Menu)
             {
-                if (_selected == 0)
-                {
-                    MenuText("LEVEL SELECT", 1025, 574, White);
-                    return;
-                }
-                Sprite(_menuLabels[0], 930, 392, 220, 32, White);
-                if (_selected < 5)
-                    Sprite(_menuLabels[_selected], 930, 392 + _selected * 33, 220, 32, Amber);
-                MenuText("LEVEL SELECT", 1025, 574, _selected == 5 ? Amber : White);
+                for (var i = 0; i < _menuLabels.Length; i++)
+                    Sprite(_menuLabels[i], 930, 392 + i * 33, 220, 32, i == _selected ? Amber : White);
+                MenuText("LEVEL SELECT", 1025, 541, _selected == MenuSourceRows.Length ? Amber : White);
                 Sprite(_menuMarker, 858, 378 + _selected * 33, 66, 60, Color.white);
             }
             else if (_page == Page.Levels)
@@ -470,9 +458,6 @@ namespace LastDawn.UI
                     Sprite(_optionRows[i], 282, 346 + i * 46, 820, 40, i == _selected ? Amber : White);
                 Volume(GameSettings.Current.musicVolume, 401);
                 Volume(GameSettings.Current.sfxVolume, 447);
-                if (GameSettings.Current.vibration)
-                    Sprite(_vibrationOn, 940, 484, 125, 40, _selected == 3 ? Amber : White);
-                else PixelText("< OFF >", 1000, 502, 130, _selected == 3 ? Amber : White);
             }
             else if (_page == Page.Controls)
             {
@@ -519,15 +504,16 @@ namespace LastDawn.UI
             var menuArt = Readable(_screens[(int)Page.Menu]);
             var menuPixels = menuArt.GetPixels32();
             var menuClean = (Color32[])menuPixels.Clone();
-            for (var y = 378; y < 438; y++)
-            for (var x = 858; x < 924; x++)
+            for (var y = 378; y < 558; y++)
+            for (var x = 858; x < 1152; x++)
                 menuClean[PixelIndex(x, y, menuArt.width, menuArt.height)] =
-                    menuPixels[PixelIndex(x + 340, y, menuArt.width, menuArt.height)];
+                    menuPixels[PixelIndex(1160 + (x - 858) % 200, y, menuArt.width, menuArt.height)];
             _menuClean = TextureFromPixels(menuClean, menuArt.width, menuArt.height);
             _menuMarker = Crop(menuPixels, menuArt.width, menuArt.height, 858, 378, 66, 60);
-            _menuLabels = new Texture2D[5];
+            _menuLabels = new Texture2D[MenuSourceRows.Length];
             for (var i = 0; i < _menuLabels.Length; i++)
-                _menuLabels[i] = ExtractLetters(menuPixels, menuArt.width, menuArt.height, 930, 392 + i * 33, 220, 32, false);
+                _menuLabels[i] = ExtractLetters(menuPixels, menuArt.width, menuArt.height,
+                    930, 392 + MenuSourceRows[i] * 33, 220, 32, false);
 
             var optionsArt = Readable(_screens[(int)Page.Options]);
             var optionsPixels = optionsArt.GetPixels32();
@@ -550,8 +536,6 @@ namespace LastDawn.UI
                 _optionRows[i] = ExtractLetters(optionsPixels, optionsArt.width, optionsArt.height,
                     282, 300 + sourceRow * 46, 820, 40, i == 1 || i == 2, true, i >= 3);
             }
-            _vibrationOn = ExtractLetters(optionsPixels, optionsArt.width, optionsArt.height,
-                940, 484, 125, 40, false);
 
             var controlsArt = Readable(_screens[(int)Page.Controls]);
             var controlsPixels = controlsArt.GetPixels32();

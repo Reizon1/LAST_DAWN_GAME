@@ -117,8 +117,8 @@ namespace LastDawn.EditorTools.Level3
             BuildGround(level);
             BuildFragile(level);
             Level3Expansion.Apply(scene);
-            Level3Rework.Apply(scene);
             BuildFinish(level, alex, eva, completion, endingUI);
+            Level3Rework.Apply(scene);
             var fall = new GameObject("Abismo") { layer = Layer.Trigger };
             fall.transform.SetParent(level);
             fall.transform.position = new Vector3(Length * 0.5f, -6.5f);

@@ -52,7 +52,7 @@
     "alex_aim_hold": 1,
     "alex_aim_walk": 16,
     "alex_aim_run": 16,
-    "eva_crouch_walk": 8
+    "eva_crouch_walk": 24
   },
   "fps": {
     "alex_idle": 8,
@@ -107,7 +107,7 @@
     "alex_aim_hold": 8,
     "alex_aim_walk": 14,
     "alex_aim_run": 22,
-    "eva_crouch_walk": 14
+    "eva_crouch_walk": 30
   },
   "events": {
     "alex_shoot_pistol": [
@@ -245,6 +245,10 @@
     "eva_crouch_walk": [
       {
         "frame": 0,
+        "function": "OnFootstep"
+      },
+      {
+        "frame": 12,
         "function": "OnFootstep"
       }
     ]

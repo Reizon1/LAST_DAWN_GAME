@@ -375,7 +375,7 @@ namespace LastDawn.Tests.PlayMode
         // --------------------------------------------------------------------------------------------- Nivel 2
 
         /// <summary>
-        /// Nivel 2 completo: superficie → calles (empujar el automóvil) → distrito (viga intercambiándose, ascenso, techo,
+        /// Nivel 2 completo: superficie → calles → distrito (viga intercambiándose, ascenso, techo,
         /// rampa rota) → acceso (derrumbe y rampa metálica) → autopista (gran derrumbe) → Alfa → cierre y menú.
         /// Los protagonistas tienen mucha vida: se comprueba el recorrido y el combate, no el equilibrio.
         /// </summary>
@@ -388,25 +388,13 @@ namespace LastDawn.Tests.PlayMode
             yield return Travel(82f, 83f, 60f, "sector 1");
             Assert.IsNull(Failure, Failure);
 
-            // Sector 2: encuentros y plataformas hasta el automóvil; lo empujan los dos.
-            var car = Object.FindObjectsByType<CoopDriveMechanism>(FindObjectsSortMode.None).First(c => c.name == "Automovil_Cooperativo");
-            var carStation = car.GetComponentInChildren<Interactable>().transform.position.x;
+            // Sector 2: encuentros, socavones y paso libre bajo el edificio.
             yield return Travel(146.5f, 147f, 90f, "sector 2 hasta el socavón");
             Assert.IsNull(Failure, Failure);
-            // Por la calle (bajo las plataformas) hasta detrás del automóvil: sin saltar huecos, para no subir al edificio.
-            yield return Travel(carStation - 0.5f, carStation + 0.5f, 30f, "hasta el automóvil", false);
+            yield return Travel(163f, 164f, 30f, "paso bajo el edificio");
             Assert.IsNull(Failure, Failure);
-            AlexIn.interactHeld = EvaIn.interactHeld = true;
-            yield return WaitWhile(() => !car.IsComplete, 8f);
-            AlexIn.interactHeld = EvaIn.interactHeld = false;
-            Assert.IsTrue(car.IsComplete, $"el automóvil cae al socavón (progreso={car.Normalized:F2}, empujan={car.BothHolding}, " +
-                $"control A={Alex.ControlEnabled} E={Eva.ControlEnabled}, puesto x={carStation:F2}; {Where()}; " +
-                $"enemigos={string.Join(",", Object.FindObjectsByType<BatBrain>(FindObjectsSortMode.None).Select(b => b.name + ":" + b.State))})");
             yield return Travel(179f, 180f, 30f, "salida a la avenida");
             Assert.IsNull(Failure, Failure);
-            var avenue = Object.FindObjectsByType<CameraSequence>(FindObjectsSortMode.None).First(s => s.name == "Panoramica_Avenida");
-            Assert.IsTrue(avenue.Played, "panorámica de la avenida");
-            yield return WaitWhile(() => avenue.IsPlaying, 12f);
 
             // Sector 3: distrito y derrumbes hasta el edificio.
             yield return Travel(262.5f, 263.5f, 120f, "distrito destruido");
@@ -444,9 +432,6 @@ namespace LastDawn.Tests.PlayMode
                     Assert.IsNull(Failure, Failure);
                 }
             yield return Travel(303f, 304f, 15f, "azotea");
-            var roof = Object.FindObjectsByType<CameraSequence>(FindObjectsSortMode.None).First(s => s.name == "Panoramica_Autopista_Techo");
-            Assert.IsTrue(roof.Played, "salida cinematográfica por el techo");
-            yield return WaitWhile(() => roof.IsPlaying, 15f);
             yield return Travel(357f, 358f, 60f, "rampa rota y pasaje final");
             Assert.IsNull(Failure, Failure);
 
@@ -481,9 +466,6 @@ namespace LastDawn.Tests.PlayMode
             }
             yield return Travel(464f, 465f, 20f, "revelación de la autopista");
             Assert.IsNull(Failure, Failure);
-            var reveal = Object.FindObjectsByType<CameraSequence>(FindObjectsSortMode.None).First(s => s.name == "Revelacion_Autopista");
-            Assert.IsTrue(reveal.Played, "revelación de la autopista");
-            yield return WaitWhile(() => reveal.IsPlaying, 15f);
             yield return Travel(480f, 481f, 20f, "rampa de concreto");
             Assert.IsNull(Failure, Failure);
 

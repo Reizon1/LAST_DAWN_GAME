@@ -54,8 +54,7 @@ namespace LastDawn.Tests.PlayMode
             Place(Eva, 459.5f, ground.point.y + 0.05f);
             yield return Travel(464f, 465f, 15f, "revelación local de la autopista");
             Assert.IsNull(Failure, Failure);
-            var reveal = GameObject.Find("Revelacion_Autopista").GetComponent<CameraSequence>();
-            Assert.IsTrue(reveal.Played, "los dos jugadores activan la secuencia dentro del área");
+            Assert.IsNull(GameObject.Find("Revelacion_Autopista"), "el recorrido no interrumpe la cámara");
         }
 
         [UnityTest]

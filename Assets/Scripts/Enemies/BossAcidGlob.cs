@@ -36,6 +36,7 @@ namespace LastDawn.Enemies
             _velocity.y -= _gravity * dt;
             var p = (Vector2)transform.position + _velocity * dt;
             transform.position = p;
+            bool hit = false;
             foreach (var player in PlayerMotor.Active)
             {
                 var health = player.GetComponent<Health>();
@@ -44,11 +45,10 @@ namespace LastDawn.Enemies
                 if (Mathf.Abs(centre.x - p.x) < HitRadius + 0.35f && Mathf.Abs(centre.y - p.y) < HitRadius + 0.85f)
                 {
                     health.TakeDamage(new DamageInfo(_damage, Team.Enemies, p));
-                    Splash();
-                    return;
+                    hit = true;
                 }
             }
-            if (p.y <= _groundY && _velocity.y < 0f) Splash();
+            if (hit || (p.y <= _groundY && _velocity.y < 0f)) Splash();
         }
 
         void Splash()

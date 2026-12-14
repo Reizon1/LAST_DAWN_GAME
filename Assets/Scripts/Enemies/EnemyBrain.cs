@@ -132,14 +132,17 @@ namespace LastDawn.Enemies
 
         void TryStrike()
         {
-            if (_strikeDone || !IsValid(_target)) return;
-            var dx = _target.transform.position.x - transform.position.x;
-            // El golpe conecta si el objetivo está delante y dentro del alcance.
-            if (dx * Facing < -0.2f || Mathf.Abs(dx) > config.attackRange + 0.1f || !InVerticalRange(_target)) return;
-            _strikeDone = true;
-            var health = _target.GetComponent<Health>();
-            if (health != null) health.TakeDamage(new DamageInfo(config.attackDamage, Team.Enemies, transform.position));
-            Struck?.Invoke();
+            if (_strikeDone) return;
+            foreach (var player in PlayerMotor.Active)
+            {
+                if (!IsValid(player) || !InVerticalRange(player)) continue;
+                var dx = player.transform.position.x - transform.position.x;
+                if (dx * Facing < -0.2f || Mathf.Abs(dx) > config.attackRange + 0.1f) continue;
+                _strikeDone = true;
+                player.GetComponent<Health>()?.TakeDamage(
+                    new DamageInfo(config.attackDamage, Team.Enemies, transform.position));
+            }
+            if (_strikeDone) Struck?.Invoke();
         }
 
         void OnDamaged(DamageInfo info)

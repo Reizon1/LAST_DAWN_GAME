@@ -60,8 +60,17 @@ namespace LastDawn.EditorTools.Builders
 
             var visual = new GameObject("Visual");
             visual.transform.SetParent(root.transform, false);
+            if (name == "MutatedRat")
+            {
+                // Las hojas Rat tienen 25 px transparentes bajo las patas (48 PPU).
+                visual.transform.localScale = Vector3.one * 1.5f;
+                visual.transform.localPosition = new Vector3(0f, -25f / 48f * 1.5f, 0f);
+            }
             var sr = visual.AddComponent<SpriteRenderer>();
-            var idle = Art.ArtImporter.FirstSprite(name == "MutatedRat" ? "rat_idle" : "roach_idle");
+            var idle = name == "MutatedRat"
+                ? System.Linq.Enumerable.FirstOrDefault(AssetDatabase.LoadAllAssetsAtPath("Assets/Art/Enemies/Rat/idle.png"),
+                    asset => asset is Sprite sprite && sprite.name == "idle_0") as Sprite
+                : Art.ArtImporter.FirstSprite("roach_idle");
             sr.sprite = idle != null ? idle : PlaceholderArt.Load(spritePath);
             sr.sortingLayerName = "Characters";
             sr.sortingOrder = -1;

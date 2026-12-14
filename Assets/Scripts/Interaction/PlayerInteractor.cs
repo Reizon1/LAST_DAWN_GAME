@@ -1,4 +1,5 @@
 using LastDawn.Core;
+using LastDawn.Combat;
 using LastDawn.Input;
 using LastDawn.Player;
 using UnityEngine;
@@ -13,6 +14,8 @@ namespace LastDawn.Interaction
 
         PlayerMotor _motor;
         IPlayerInputSource _input;
+        PlasmaPistol _pistol;
+        KatanaAttack _katana;
 
         public PlayerId Player => player;
         public bool InteractHeld => _input != null && _input.InteractHeld;
@@ -25,11 +28,14 @@ namespace LastDawn.Interaction
         {
             _motor = GetComponent<PlayerMotor>();
             _input ??= GetComponent<IPlayerInputSource>();
+            _pistol = GetComponent<PlasmaPistol>();
+            _katana = GetComponent<KatanaAttack>();
         }
 
         void Update()
         {
-            if (_input == null || !_input.ConsumeInteract() || !CanInteract) return;
+            if (_input == null || !_input.ConsumeInteract() || !CanInteract || _input.AttackHeld ||
+                _pistol != null && _pistol.IsAiming || _katana != null && _katana.IsAttacking) return;
             var best = Nearest();
             if (best != null) best.NotifyInteract(this);
         }

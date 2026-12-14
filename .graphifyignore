@@ -1,0 +1,11 @@
+# Last Dawn: index only project-owned C# source.
+/Assets/*
+!/Assets/Scripts/
+!/Assets/Editor/
+!/Assets/Tests/
+/Docs/
+/Packages/
+/ProjectSettings/
+/Tools/
+/.codex/
+*.meta

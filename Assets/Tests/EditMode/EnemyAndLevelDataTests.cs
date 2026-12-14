@@ -61,7 +61,7 @@ namespace LastDawn.Tests.EditMode
         }
 
         [Test]
-        public void Encounters_AreProgressive_RatsThenRoachesThenMixed()
+        public void Encounters_UseNewRatsWithoutRoaches()
         {
             var scene = OpenLevel();
             try
@@ -72,8 +72,8 @@ namespace LastDawn.Tests.EditMode
                 Assert.AreEqual(3, encounters.Count);
                 string Kinds(Encounter e) => string.Join(",", e.Enemies.Select(b => b.Config.displayName).Distinct().OrderBy(n => n));
                 Assert.AreEqual("Rata mutada", Kinds(encounters[0]));
-                Assert.AreEqual("Cucaracha gigante", Kinds(encounters[1]));
-                Assert.AreEqual("Cucaracha gigante,Rata mutada", Kinds(encounters[2]));
+                Assert.AreEqual("Rata mutada", Kinds(encounters[1]));
+                Assert.AreEqual("Rata mutada", Kinds(encounters[2]));
                 foreach (var enc in encounters)
                 foreach (var b in enc.Enemies)
                     Assert.IsFalse(b.gameObject.activeSelf, "los enemigos esperan a que se cruce el disparador");

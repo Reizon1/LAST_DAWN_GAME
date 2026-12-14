@@ -148,12 +148,16 @@ namespace LastDawn.Enemies
                     var chest = Chest(_target);
                     v = Seek(chest, config.diveSpeed);
                     Face(chest.x - transform.position.x);
-                    if (!_hitDone && Vector2.Distance(transform.position, chest) <= config.hitRadius)
+                    if (!_hitDone)
                     {
-                        _hitDone = true;
-                        var h = _target.GetComponent<Health>();
-                        if (h != null) h.TakeDamage(new DamageInfo(config.attackDamage, Team.Enemies, transform.position));
-                        Struck?.Invoke();
+                        foreach (var player in PlayerMotor.Active)
+                        {
+                            if (!IsValid(player) || Vector2.Distance(transform.position, Chest(player)) > config.hitRadius) continue;
+                            _hitDone = true;
+                            player.GetComponent<Health>()?.TakeDamage(
+                                new DamageInfo(config.attackDamage, Team.Enemies, transform.position));
+                        }
+                        if (_hitDone) Struck?.Invoke();
                     }
                     if (_hitDone || _stateTime >= config.diveMaxTime)
                     {

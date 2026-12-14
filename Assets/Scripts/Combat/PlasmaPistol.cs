@@ -65,7 +65,8 @@ namespace LastDawn.Combat
             if (wants && !_pending && now >= _nextShot) _pending = true;
             IsAiming = _pending || held || now < _lastShot + config.aimHoldTime;
             // Al empezar a apuntar se levanta el arma; el disparo pendiente sale cuando está arriba.
-            if (IsAiming && !wasAiming) _raisedAt = now + config.raiseTime;
+            if (IsAiming && !wasAiming)
+                _raisedAt = now + (_motor.IsCrouching || !_motor.IsGrounded ? 0f : config.raiseTime);
             if (_pending && now >= _raisedAt)
             {
                 _pending = false;

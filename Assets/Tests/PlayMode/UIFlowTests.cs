@@ -133,6 +133,22 @@ namespace LastDawn.Tests.PlayMode
         }
 
         [UnityTest]
+        public IEnumerator Falling_ConsumesOneHeartAndReturnsToStableGround()
+        {
+            yield return LoadLevel();
+            yield return new WaitForSecondsRealtime(0.5f);
+            var start = Alex.Body.position;
+            Alex.Body.position = start + new Vector2(20f, -12f);
+            Physics2D.SyncTransforms();
+            Alex.GetComponent<Health>().Kill();
+            yield return null;
+            Assert.AreEqual(2, Alex.GetComponent<PlayerLives>().HeartsRemaining);
+            Assert.IsFalse(Alex.GetComponent<Health>().IsDead);
+            Assert.Less(Vector2.Distance(start, Alex.Body.position), 2f,
+                "debe volver al último suelo firme, lejos del hueco");
+        }
+
+        [UnityTest]
         public IEnumerator Retry_MainMenuOption_LoadsMenu_AndPlayReturnsToLevel()
         {
             yield return LoadLevel();

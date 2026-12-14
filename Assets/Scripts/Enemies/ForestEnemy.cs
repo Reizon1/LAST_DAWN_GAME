@@ -127,16 +127,17 @@ namespace LastDawn.Enemies
         {
             var velocity = _body.linearVelocity;
             _body.linearVelocity = flying ? Vector2.zero : new Vector2(0f, velocity.y);
-            if (_stateTime >= 0.3f && !_hit && Valid(_target))
+            if (_stateTime >= 0.3f && !_hit)
             {
-                var chest = (Vector2)_target.transform.position + Vector2.up * 0.8f;
-                if (flying) Seek(chest, moveSpeed * 2f);
-                // Desde el centro del cuerpo (collider), no desde el pivote: el pivote de los de suelo está en los pies
-                // y quedaba fuera de alcance del pecho del jugador aunque estuvieran pegados.
-                if (Vector2.Distance(_collider.bounds.center, chest) < (flying ? 0.95f : 1.25f))
+                if (flying && Valid(_target))
+                    Seek((Vector2)_target.transform.position + Vector2.up * 0.8f, moveSpeed * 2f);
+                foreach (var player in PlayerMotor.Active)
                 {
+                    if (!Valid(player)) continue;
+                    var chest = (Vector2)player.transform.position + Vector2.up * 0.8f;
+                    if (Vector2.Distance(_collider.bounds.center, chest) >= (flying ? 0.95f : 1.25f)) continue;
                     _hit = true;
-                    _target.GetComponent<Health>()?.TakeDamage(
+                    player.GetComponent<Health>()?.TakeDamage(
                         new DamageInfo(attackDamage, Team.Enemies, transform.position));
                 }
             }

@@ -1,0 +1,3 @@
+# Keep Graphify answers compact for codebase questions.
+query_budget=600
+query_depth=2

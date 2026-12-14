@@ -33,7 +33,12 @@ namespace LastDawn.Environment
             if (_finishing || completion == null || alex == null || eva == null) return;
             var left = GetComponent<BoxCollider2D>().bounds.min.x;
             if (alex.transform.position.x >= left && eva.transform.position.x >= left)
-                StartCoroutine(Finish());
+                BeginTransition();
+        }
+
+        public void BeginTransition()
+        {
+            if (!_finishing) StartCoroutine(Finish());
         }
 
         IEnumerator Finish()
@@ -46,7 +51,7 @@ namespace LastDawn.Environment
             eva.Body.linearVelocity = Vector2.zero;
             var menus = FindFirstObjectByType<GameMenus>();
             if (menus != null) menus.PauseBlocked = true;
-            yield return LevelClearScreen.Show(this, 3, SceneNames.MainMenu);
+            yield return LevelClearScreen.Show(this, 3, SceneNames.MainMenu, true);
         }
     }
 }

@@ -328,3 +328,24 @@ MonoBehaviour:
     volume: 0.65
     pitchVariance: 0
     loop: 1
+  - name: forest_wood_ground_crack
+    clips:
+    - {fileID: 8300000, guid: 173e707f02234c93a2a3789825c28fa8, type: 3}
+    channel: 0
+    volume: 0.7
+    pitchVariance: 0.05
+    loop: 0
+  - name: forest_wind_loop
+    clips:
+    - {fileID: 8300000, guid: b2161850dfde487aba79ff7a5f4447f7, type: 3}
+    channel: 1
+    volume: 0.35
+    pitchVariance: 0
+    loop: 1
+  - name: music_dead_forest_loop
+    clips:
+    - {fileID: 8300000, guid: b131995243c949ee9324c4a7e469327d, type: 3}
+    channel: 2
+    volume: 0.55
+    pitchVariance: 0
+    loop: 1

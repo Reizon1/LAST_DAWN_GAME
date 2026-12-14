@@ -44,6 +44,9 @@ namespace LastDawn.EditorTools.AudioTools
             ("car_push", AudioChannel.Sfx, 0.6f, 0.05f, false), ("metal_ramp", AudioChannel.Sfx, 0.8f, 0.05f, false),
             ("city_wind", AudioChannel.Ambience, 0.4f, 0f, true),
             ("music_city", AudioChannel.Music, 0.55f, 0f, true), ("music_boss", AudioChannel.Music, 0.65f, 0f, true),
+            ("forest_wood_ground_crack", AudioChannel.Sfx, 0.7f, 0.05f, false),
+            ("forest_wind_loop", AudioChannel.Ambience, 0.35f, 0f, true),
+            ("music_dead_forest_loop", AudioChannel.Music, 0.55f, 0f, true),
         };
 
         public class Result

@@ -109,5 +109,65 @@ namespace LastDawn.Tests.PlayMode
             SceneManager.SetActiveScene(empty);
             yield return SceneManager.UnloadSceneAsync(SceneNames.MainMenu);
         }
+
+        [UnityTest]
+        public IEnumerator MainMenu_VibrationToggles_AndControlsOpensView()
+        {
+            SceneManager.LoadScene(SceneNames.MainMenu);
+            yield return null;
+            yield return null;
+            var main = Object.FindFirstObjectByType<MainMenu>();
+            main.OpenOptions();
+            var selected = typeof(MainMenu).GetField("_selected", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+            var confirm = typeof(MainMenu).GetMethod("Confirm", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+            selected.SetValue(main, 3);
+            confirm.Invoke(main, null);
+            Assert.IsFalse(GameSettings.Current.vibration);
+            Assert.IsFalse(GameSettings.Load().vibration, "OFF se guarda en JSON");
+            selected.SetValue(main, 4);
+            confirm.Invoke(main, null);
+            Assert.IsTrue(main.ControlsShown, "CONTROLS abre VIEW CONTROLS");
+            var empty = SceneManager.CreateScene("TestEmpty_v" + Time.frameCount);
+            SceneManager.SetActiveScene(empty);
+            yield return SceneManager.UnloadSceneAsync(SceneNames.MainMenu);
+        }
+
+        [Test]
+        public void OldSettings_DefaultVibrationToOn()
+        {
+            File.WriteAllText(_settings, "{\"musicVolume\":0.7}");
+            Assert.IsTrue(GameSettings.Load().vibration);
+        }
+
+        [UnityTest]
+        public IEnumerator ConfigureKeys_DefaultCanBeDiscarded_AndApplySaves()
+        {
+            SceneManager.LoadScene(SceneNames.MainMenu);
+            yield return null;
+            yield return null;
+            var main = Object.FindFirstObjectByType<MainMenu>();
+            var rebind = Object.FindFirstObjectByType<RebindMenu>(FindObjectsInactive.Include);
+            main.OpenOptions();
+            main.ShowControls();
+            var open = typeof(MainMenu).GetMethod("OpenConfigure", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+            open.Invoke(main, null);
+            Assert.AreEqual(12, rebind.Entries.Count);
+            Assert.IsTrue(rebind.TryAssign(2, "<Keyboard>/q"));
+            Assert.IsEmpty(GameSettings.Current.bindingOverrides, "antes de APPLY no se guarda");
+            rebind.ResetAll();
+            rebind.Close();
+            var asset = (InputActionAsset)typeof(MainMenu).GetField("actions",
+                System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic).GetValue(main);
+            Assert.AreEqual("<Keyboard>/space", asset.FindActionMap("Alex").FindAction("Jump")
+                .bindings[rebind.Entries[2].BindingIndex].effectivePath);
+            open.Invoke(main, null);
+            Assert.IsTrue(rebind.TryAssign(2, "<Keyboard>/q"));
+            rebind.ApplyChanges();
+            StringAssert.Contains("/q", GameSettings.Load().bindingOverrides);
+            rebind.Close();
+            var empty = SceneManager.CreateScene("TestEmpty_k" + Time.frameCount);
+            SceneManager.SetActiveScene(empty);
+            yield return SceneManager.UnloadSceneAsync(SceneNames.MainMenu);
+        }
     }
 }

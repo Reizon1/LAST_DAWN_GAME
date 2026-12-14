@@ -105,7 +105,7 @@ namespace LastDawn.Environment
 
             State = ElevatorState.Rising;
             var targetY = _startY + riseHeight;
-            var duration = riseHeight / Mathf.Max(0.1f, config.riseSpeed);
+            var duration = Mathf.Abs(riseHeight) / Mathf.Max(0.1f, config.riseSpeed);
             var elapsed = 0f;
             Shake(config.shakeForce);
             while (elapsed < duration)

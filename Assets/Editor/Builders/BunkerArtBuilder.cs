@@ -339,7 +339,7 @@ namespace LastDawn.EditorTools.Builders
             neighbours.AddRange(floors);
 
             var rng = new System.Random(1945);
-            var grates = Section3Builder.Encounters.SelectMany(e => e.Enemies.Select(en => Mathf.FloorToInt(LevelLayout.Sectors[2].XStart + en.x))).ToHashSet();
+            var grates = Section3Builder.Encounters.SelectMany(e => e.Enemies.Select(x => Mathf.FloorToInt(LevelLayout.Sectors[2].XStart + x))).ToHashSet();
             bool Floor(int x, int y) => neighbours.Any(f => f.y == y && x >= f.x0 && x < f.x1);
             var groundRow = neighbours.Where(f => f.y == -1).Select(f => (f.x0, f.x1)).ToList();
 

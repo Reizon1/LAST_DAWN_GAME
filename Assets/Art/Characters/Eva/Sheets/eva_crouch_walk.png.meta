@@ -26,6 +26,54 @@ TextureImporter:
   - first:
       213: -8325831144704951517
     second: eva_crouch_walk_7
+  - first:
+      213: 8610978195448227358
+    second: eva_crouch_walk_8
+  - first:
+      213: 8564476617968283381
+    second: eva_crouch_walk_9
+  - first:
+      213: 5918640983270901872
+    second: eva_crouch_walk_10
+  - first:
+      213: 7861540903840248460
+    second: eva_crouch_walk_11
+  - first:
+      213: 7675114204374957692
+    second: eva_crouch_walk_12
+  - first:
+      213: 1581759322260594997
+    second: eva_crouch_walk_13
+  - first:
+      213: 880843166512408290
+    second: eva_crouch_walk_14
+  - first:
+      213: 3411890141346750883
+    second: eva_crouch_walk_15
+  - first:
+      213: 7401606161307369851
+    second: eva_crouch_walk_16
+  - first:
+      213: 3416430709967191870
+    second: eva_crouch_walk_17
+  - first:
+      213: 2030771780143138895
+    second: eva_crouch_walk_18
+  - first:
+      213: 532850669172765109
+    second: eva_crouch_walk_19
+  - first:
+      213: 164187957231955582
+    second: eva_crouch_walk_20
+  - first:
+      213: 2495368450718271046
+    second: eva_crouch_walk_21
+  - first:
+      213: 3059952641393356332
+    second: eva_crouch_walk_22
+  - first:
+      213: 9218779280718993830
+    second: eva_crouch_walk_23
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -309,6 +357,358 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: eva_crouch_walk_8
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6ebfa51e5fd940a2ad9fa0185eca2140
+      internalID: 8610978195448227358
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eva_crouch_walk_9
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4ca42d03638d4474ad1c0b95db96d0b3
+      internalID: 8564476617968283381
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eva_crouch_walk_10
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4ff53099dd884255a75213c704153360
+      internalID: 5918640983270901872
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eva_crouch_walk_11
+      rect:
+        serializedVersion: 2
+        x: 1056
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d862fb872d1940c29c67a17a3ad4d29b
+      internalID: 7861540903840248460
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eva_crouch_walk_12
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0dffdb86606f4ec589600b3eb63cd165
+      internalID: 7675114204374957692
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eva_crouch_walk_13
+      rect:
+        serializedVersion: 2
+        x: 1248
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dce9c027d89f41b39b0eac8ddf19144f
+      internalID: 1581759322260594997
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eva_crouch_walk_14
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8fe464d0c944490f8c1d8bb6861d8b09
+      internalID: 880843166512408290
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eva_crouch_walk_15
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ca606329c6a04e5f89d5c83724770cd7
+      internalID: 3411890141346750883
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eva_crouch_walk_16
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 377b091d03784ba9931432dd867f5bdd
+      internalID: 7401606161307369851
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eva_crouch_walk_17
+      rect:
+        serializedVersion: 2
+        x: 1632
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1321f32c73604d6698d613e23e5ec682
+      internalID: 3416430709967191870
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eva_crouch_walk_18
+      rect:
+        serializedVersion: 2
+        x: 1728
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fe3d785a655c41669a4b32b4a63c22d1
+      internalID: 2030771780143138895
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eva_crouch_walk_19
+      rect:
+        serializedVersion: 2
+        x: 1824
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 28c83d024cdc4eaebbdd360091d5f4a4
+      internalID: 532850669172765109
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eva_crouch_walk_20
+      rect:
+        serializedVersion: 2
+        x: 1920
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cdcb6322a911441ea42b0846b36623e6
+      internalID: 164187957231955582
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eva_crouch_walk_21
+      rect:
+        serializedVersion: 2
+        x: 2016
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9a7771c1863e4627a42464fe888169cf
+      internalID: 2495368450718271046
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eva_crouch_walk_22
+      rect:
+        serializedVersion: 2
+        x: 2112
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 962effce99c84ce08f1ba39f427b5485
+      internalID: 3059952641393356332
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eva_crouch_walk_23
+      rect:
+        serializedVersion: 2
+        x: 2208
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2cebd177b28b4abca4706f56b33cbda0
+      internalID: 9218779280718993830
+      vertices: []
+      indices:
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
@@ -331,6 +731,22 @@ TextureImporter:
       eva_crouch_walk_5: 293667464625665933
       eva_crouch_walk_6: -3046135482696034553
       eva_crouch_walk_7: -8325831144704951517
+      eva_crouch_walk_8: 8610978195448227358
+      eva_crouch_walk_9: 8564476617968283381
+      eva_crouch_walk_10: 5918640983270901872
+      eva_crouch_walk_11: 7861540903840248460
+      eva_crouch_walk_12: 7675114204374957692
+      eva_crouch_walk_13: 1581759322260594997
+      eva_crouch_walk_14: 880843166512408290
+      eva_crouch_walk_15: 3411890141346750883
+      eva_crouch_walk_16: 7401606161307369851
+      eva_crouch_walk_17: 3416430709967191870
+      eva_crouch_walk_18: 2030771780143138895
+      eva_crouch_walk_19: 532850669172765109
+      eva_crouch_walk_20: 164187957231955582
+      eva_crouch_walk_21: 2495368450718271046
+      eva_crouch_walk_22: 3059952641393356332
+      eva_crouch_walk_23: 9218779280718993830
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -254,6 +254,7 @@ namespace LastDawn.EditorTools.Art
             die.AddCondition(AnimatorConditionMode.If, 0, AnimParams.Dead);
             die.canTransitionToSelf = false;
             die.duration = 0f;
+            CombatAnimatorPolish.Patch(name, isAlex);
             EditorUtility.SetDirty(c);
         }
 

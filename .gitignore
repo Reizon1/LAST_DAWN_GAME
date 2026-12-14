@@ -46,3 +46,7 @@ TestResults*.xml
 # Puente local con el editor
 /ClaudeBridge/
 Backups/
+
+# Local
+*.lnk
+graphify-out/

@@ -109,7 +109,11 @@ namespace LastDawn.Cinematics
             Finished = true;
             if (arenaCamera != null) arenaCamera.Priority = 0;
             if (gate != null) gate.SetActive(false);
-            if (finish != null) finish.SetActive(true);
+            if (finish != null)
+            {
+                finish.SetActive(true);
+                finish.GetComponent<LastDawn.Environment.ForestLevelFinish>()?.BeginTransition();
+            }
         }
     }
 }
