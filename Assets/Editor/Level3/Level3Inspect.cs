@@ -85,6 +85,24 @@ namespace LastDawn.EditorTools.Level3
             return sb.ToString();
         }
 
+        /// <summary>Pausa y abre Opciones desde la pausa (pruebas del menú). Devuelve el tamaño del lienzo de opciones.</summary>
+        public static string PauseOptions(string page)
+        {
+            if (!Application.isPlaying) return "NOT PLAYING";
+            var menus = Object.FindFirstObjectByType<LastDawn.UI.GameMenus>();
+            if (menus == null) return "sin GameMenus";
+            if (!menus.IsPaused) menus.TogglePause();
+            menus.OpenOptions();
+            if (page == "keys" || page == "controls")
+            {
+                var view = Object.FindObjectsByType<LastDawn.UI.MainMenu>(FindObjectsSortMode.None).FirstOrDefault();
+                var method = page == "keys" ? "OpenConfigure" : "ShowControls";
+                view?.GetType().GetMethod(method, System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic)?.Invoke(view, null);
+            }
+            var root = GameObject.Find("PauseReferenceOptions");
+            return root == null ? "sin lienzo" : $"lienzo de opciones = {((RectTransform)root.transform).rect.size}";
+        }
+
         /// <summary>Captura la vista de juego con la interfaz (ScreenCapture) en ClaudeBridge/nombre.png.</summary>
         public static string Capture(string name)
         {

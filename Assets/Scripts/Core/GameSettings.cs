@@ -11,6 +11,7 @@ namespace LastDawn.Core
         [Range(0f, 1f)] public float masterVolume = 0.8f;
         [Range(0f, 1f)] public float musicVolume = 0.7f;
         [Range(0f, 1f)] public float sfxVolume = 0.8f;
+        public bool vibration = true;
         /// <summary>Teclas reasignadas (InputActionAsset.SaveBindingOverridesAsJson).</summary>
         public string bindingOverrides = "";
 
@@ -29,8 +30,13 @@ namespace LastDawn.Core
             {
                 if (File.Exists(FilePath))
                 {
-                    var s = JsonUtility.FromJson<GameSettings>(File.ReadAllText(FilePath));
-                    if (s != null) return s;
+                    var json = File.ReadAllText(FilePath);
+                    var s = JsonUtility.FromJson<GameSettings>(json);
+                    if (s != null)
+                    {
+                        if (!json.Contains("\"vibration\"")) s.vibration = true;
+                        return s;
+                    }
                 }
             }
             catch (Exception e)

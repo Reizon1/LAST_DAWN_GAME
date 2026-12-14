@@ -38,6 +38,8 @@ namespace LastDawn.UI
         InputActionRebindingExtensions.RebindingOperation _operation;
         Action _onClose;
         int _finishFrame = -1;
+        bool _deferSave;
+        string _savedOverrides;
 
         public bool IsOpen => panel != null && panel.activeSelf;
         public bool IsWaitingForKey => _operation != null;
@@ -62,8 +64,14 @@ namespace LastDawn.UI
 
         void Awake()
         {
+            EnsureEntries();
+            if (_onClose == null) panel.SetActive(false);
+        }
+
+        void EnsureEntries()
+        {
+            if (_entries.Count != 0) return;
             BuildEntries();
-            panel.SetActive(false);
             var callbacks = _entries.Select((e, i) => (Action)(() => StartRebind(i))).ToList();
             callbacks.Add(Close);
             menu.Bind(callbacks.ToArray());
@@ -92,9 +100,12 @@ namespace LastDawn.UI
 
         InputAction ActionOf(Entry e) => actions.FindActionMap(e.Map, true).FindAction(e.Action, true);
 
-        public void Open(Action onClose)
+        public void Open(Action onClose, bool deferSave = false)
         {
+            EnsureEntries();
             _onClose = onClose;
+            _deferSave = deferSave;
+            _savedOverrides = actions.SaveBindingOverridesAsJson();
             panel.SetActive(true);
             Refresh();
             SetHint("Enter: cambiar tecla · Esc: cancelar");
@@ -103,8 +114,20 @@ namespace LastDawn.UI
         public void Close()
         {
             CancelOperation();
+            if (_deferSave)
+            {
+                actions.RemoveAllBindingOverrides();
+                if (!string.IsNullOrEmpty(_savedOverrides)) actions.LoadBindingOverridesFromJson(_savedOverrides);
+                _deferSave = false;
+            }
             panel.SetActive(false);
             _onClose?.Invoke();
+        }
+
+        public void ApplyChanges()
+        {
+            Save();
+            _savedOverrides = actions.SaveBindingOverridesAsJson();
         }
 
         void Refresh()
@@ -143,8 +166,8 @@ namespace LastDawn.UI
                         Finish(action, "Esa tecla ya está asignada");
                         return;
                     }
-                    Save();
-                    Finish(action, "Tecla guardada");
+                    if (!_deferSave) Save();
+                    Finish(action, _deferSave ? "Tecla asignada. Pulsa APPLY para guardar" : "Tecla guardada");
                 })
                 .Start();
         }
@@ -155,7 +178,7 @@ namespace LastDawn.UI
             var e = _entries[entryIndex];
             if (IsUsedElsewhere(path, e)) return false;
             ActionOf(e).ApplyBindingOverride(e.BindingIndex, path);
-            Save();
+            if (!_deferSave) Save();
             Refresh();
             return true;
         }
@@ -198,7 +221,7 @@ namespace LastDawn.UI
         public void ResetAll()
         {
             actions.RemoveAllBindingOverrides();
-            Save();
+            if (!_deferSave) Save();
             if (IsOpen) Refresh();
         }
 

@@ -150,7 +150,10 @@ namespace LastDawn.EditorTools.Builders
                 // El Nivel 2 se añade si ya se ha construido (Last Dawn/Construir nivel 2).
             }.Concat(System.IO.File.Exists(Level2.Level2Builder.ScenePath)
                 ? new[] { new EditorBuildSettingsScene(Level2.Level2Builder.ScenePath, true) }
-                : new EditorBuildSettingsScene[0]).ToArray();
+                  : new EditorBuildSettingsScene[0])
+                  .Concat(System.IO.File.Exists("Assets/Scenes/Nivel3_BosqueMuerto.unity")
+                      ? new[] { new EditorBuildSettingsScene("Assets/Scenes/Nivel3_BosqueMuerto.unity", true) }
+                      : new EditorBuildSettingsScene[0]).ToArray();
         }
     }
 }

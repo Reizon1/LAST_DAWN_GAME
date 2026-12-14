@@ -20,6 +20,7 @@ namespace LastDawn.UI
 
         public bool IsOpen => panel != null && panel.activeSelf;
         public MenuList Menu => menu;
+        public RebindMenu Rebind => rebind;
 
         public void Configure(GameObject optionsPanel, MenuList list, RebindMenu rebindMenu)
         {
@@ -31,7 +32,7 @@ namespace LastDawn.UI
         void Awake()
         {
             panel.SetActive(false);
-            menu.Bind(null, null, null, OpenControls, ResetControls, Close);
+            menu.Bind(null, null, null, () => OpenControls(), ResetControls, Close);
             menu.Adjusted += OnAdjust;
         }
 
@@ -85,10 +86,10 @@ namespace LastDawn.UI
             return true;
         }
 
-        public void OpenControls()
+        public void OpenControls(bool deferSave = false)
         {
             menu.enabled = false;
-            rebind.Open(() => menu.enabled = true);
+            rebind.Open(() => menu.enabled = true, deferSave);
         }
 
         public void ResetControls()

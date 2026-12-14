@@ -1,0 +1,702 @@
+fileFormatVersion: 2
+guid: 2975f918127237e4d996199e4eebccc7
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3374906140816853308
+    second: VolumeNumbers_0
+  - first:
+      213: 9047464917862245345
+    second: VolumeNumbers_1
+  - first:
+      213: -4120845799773643826
+    second: VolumeNumbers_2
+  - first:
+      213: -4855557529099923394
+    second: VolumeNumbers_3
+  - first:
+      213: -7282183559701206158
+    second: VolumeNumbers_4
+  - first:
+      213: -5395305540662893251
+    second: VolumeNumbers_5
+  - first:
+      213: 2277206809248739412
+    second: VolumeNumbers_6
+  - first:
+      213: 3760484005657859824
+    second: VolumeNumbers_7
+  - first:
+      213: -1934830213094458163
+    second: VolumeNumbers_8
+  - first:
+      213: -6850381854028967876
+    second: VolumeNumbers_9
+  - first:
+      213: 5591343188740127004
+    second: VolumeNumbers_10
+  - first:
+      213: -6602025798761217765
+    second: VolumeNumbers_11
+  - first:
+      213: 4212983637884550775
+    second: VolumeNumbers_12
+  - first:
+      213: -2627455151840043717
+    second: VolumeNumbers_13
+  - first:
+      213: 3629156389048249167
+    second: VolumeNumbers_14
+  - first:
+      213: -6980031382673625821
+    second: VolumeNumbers_15
+  - first:
+      213: 8450356114950215101
+    second: VolumeNumbers_16
+  - first:
+      213: 5494469876474974205
+    second: VolumeNumbers_17
+  - first:
+      213: 845973897563305701
+    second: VolumeNumbers_18
+  - first:
+      213: 6414857060932088835
+    second: VolumeNumbers_19
+  - first:
+      213: 768217689900640909
+    second: VolumeNumbers_20
+  - first:
+      213: 800147404492727943
+    second: VolumeNumbers_21
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: VolumeNumbers_0
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 261
+        width: 13
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c394ca9014316de20800000000000000
+      internalID: 3374906140816853308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VolumeNumbers_1
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 261
+        width: 19
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e3ecf2486d0f8d70800000000000000
+      internalID: 9047464917862245345
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VolumeNumbers_2
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 261
+        width: 19
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ecbd45a0490dfc6c0800000000000000
+      internalID: -4120845799773643826
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VolumeNumbers_3
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 235
+        width: 19
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e30968337289d9cb0800000000000000
+      internalID: -4855557529099923394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VolumeNumbers_4
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 235
+        width: 19
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27be1d692ac70fa90800000000000000
+      internalID: -7282183559701206158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VolumeNumbers_5
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 209
+        width: 19
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d35671242360025b0800000000000000
+      internalID: -5395305540662893251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VolumeNumbers_6
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 209
+        width: 19
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4503f5127834a9f10800000000000000
+      internalID: 2277206809248739412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VolumeNumbers_7
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 183
+        width: 19
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f656cc774cef2430800000000000000
+      internalID: 3760484005657859824
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VolumeNumbers_8
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 183
+        width: 19
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dccbfcf1c2a1625e0800000000000000
+      internalID: -1934830213094458163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VolumeNumbers_9
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 157
+        width: 19
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3052d6affd8ee0a0800000000000000
+      internalID: -6850381854028967876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VolumeNumbers_10
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 157
+        width: 19
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c19b7268101789d40800000000000000
+      internalID: 5591343188740127004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VolumeNumbers_11
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 131
+        width: 19
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b118fdad384e064a0800000000000000
+      internalID: -6602025798761217765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VolumeNumbers_12
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 131
+        width: 19
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77e34ac1c46877a30800000000000000
+      internalID: 4212983637884550775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VolumeNumbers_13
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 105
+        width: 19
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3ddd43d577698bd0800000000000000
+      internalID: -2627455151840043717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VolumeNumbers_14
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 105
+        width: 19
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4b6f8bf18a5d5230800000000000000
+      internalID: 3629156389048249167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VolumeNumbers_15
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 79
+        width: 19
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32de8a27072f12f90800000000000000
+      internalID: -6980031382673625821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VolumeNumbers_16
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 79
+        width: 19
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db558295d12b54570800000000000000
+      internalID: 8450356114950215101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VolumeNumbers_17
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 53
+        width: 19
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dff0060ed37404c40800000000000000
+      internalID: 5494469876474974205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VolumeNumbers_18
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 53
+        width: 19
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e6738517c08dbb00800000000000000
+      internalID: 845973897563305701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VolumeNumbers_19
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 27
+        width: 13
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30473c17286260950800000000000000
+      internalID: 6414857060932088835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VolumeNumbers_20
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 27
+        width: 19
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8ae2b43be149aa00800000000000000
+      internalID: 768217689900640909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VolumeNumbers_21
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 1
+        width: 19
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7866db433d1ba1b00800000000000000
+      internalID: 800147404492727943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      VolumeNumbers_0: 3374906140816853308
+      VolumeNumbers_1: 9047464917862245345
+      VolumeNumbers_10: 5591343188740127004
+      VolumeNumbers_11: -6602025798761217765
+      VolumeNumbers_12: 4212983637884550775
+      VolumeNumbers_13: -2627455151840043717
+      VolumeNumbers_14: 3629156389048249167
+      VolumeNumbers_15: -6980031382673625821
+      VolumeNumbers_16: 8450356114950215101
+      VolumeNumbers_17: 5494469876474974205
+      VolumeNumbers_18: 845973897563305701
+      VolumeNumbers_19: 6414857060932088835
+      VolumeNumbers_2: -4120845799773643826
+      VolumeNumbers_20: 768217689900640909
+      VolumeNumbers_21: 800147404492727943
+      VolumeNumbers_3: -4855557529099923394
+      VolumeNumbers_4: -7282183559701206158
+      VolumeNumbers_5: -5395305540662893251
+      VolumeNumbers_6: 2277206809248739412
+      VolumeNumbers_7: 3760484005657859824
+      VolumeNumbers_8: -1934830213094458163
+      VolumeNumbers_9: -6850381854028967876
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
