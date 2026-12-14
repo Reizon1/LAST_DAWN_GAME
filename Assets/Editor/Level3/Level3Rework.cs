@@ -248,17 +248,20 @@ namespace LastDawn.EditorTools.Level3
                     Acid(pools, $"Charco_{i + 1:00}", x0, x1, -0.55f, 1.8f);
                 }
             }
-            // Rocas: la pequeña presenta el obstáculo en la entrada (con carrerilla); la mediana, en una isla de 4 u, se salta
-            // o se usa de apoyo antes del charco de 3 u. Ninguna queda justo antes de un charco sin carrerilla.
-            Obstacle(obstacles, "Roca_Obstaculo_1", "Roca_S", 54f);
+            // Roca mediana en una isla de 4 u: se salta o se usa de apoyo antes del charco de 3 u. La entrada ya tiene
+            // los escalones de la ruta superior como obstáculo.
             Obstacle(obstacles, "Roca_Obstaculo_2", "Roca_M", 78f);
 
-            // Ruta superior: salientes de un solo sentido con alturas de 1,9 a 5,2 u y huecos de 1 a 2 u; baja a la
-            // última isla (113–118), donde ambas rutas se reúnen antes del puente.
+            // Ruta superior, alta para que los saltos de la ruta inferior no choquen con ella: el punto más alto de un
+            // salto desde las islas (cabeza a 2,5 + 1,75 u) queda por debajo de la base dibujada de los salientes
+            // (≈1,3 u bajo su superficie). Se sube por dos escalones de roca en tierra firme antes de los charcos y
+            // se baja de un salto a la última isla (113–118), donde ambas rutas se reúnen antes del puente.
+            Segment(upper, "Escalon_Subida_1", 47f, 1.4f, 3, 7);
+            Segment(upper, "Escalon_Subida_2", 50f, 3.4f, 3, 9);
             var ledges = new (float left, int width, float top)[]
             {
-                (57.5f, 3, 1.9f), (61.5f, 3, 3.3f), (66f, 4, 4.3f), (72f, 3, 4.8f), (77f, 4, 4.4f), (83f, 3, 5.2f),
-                (88f, 4, 4.6f), (94f, 3, 4.0f), (99f, 4, 4.6f), (105f, 3, 3.6f), (110f, 3, 2.4f)
+                (54.5f, 3, 5.6f), (59f, 3, 6.4f), (63.5f, 4, 7.1f), (69.5f, 3, 7.5f), (74.5f, 4, 7.0f), (80.5f, 3, 7.5f),
+                (85.5f, 4, 6.9f), (91.5f, 3, 6.4f), (96.5f, 4, 7.0f), (102.5f, 3, 6.4f), (107.5f, 4, 5.9f)
             };
             for (var i = 0; i < ledges.Length; i++)
                 Ledge(upper, $"Saliente_{i + 1:00}", ledges[i].left, ledges[i].top, ledges[i].width);
@@ -406,8 +409,9 @@ namespace LastDawn.EditorTools.Level3
                     go.transform.position = new Vector3(left + i + 0.5f, top - 0.5f);
                     go.AddComponent<BoxCollider2D>().size = Vector2.one;
                     var art = Art(go.transform, "Visual", Frag("FragileIntact"), Vector3.zero, "Default", 3, true);
+                    // Tramo 3: los bloques reaparecen y repiten el ciclo (tocar → romperse → reaparecer).
                     go.AddComponent<ForestFragileBlock>().Configure(Frag("FragileIntact"), Frag("FragileCracked"),
-                        Frag("FragileBroken"), art, _config);
+                        Frag("FragileBroken"), art, _config, -1f, true);
                 }
             }
             Acid(root, "Acido_Bloques", Fragile0, 260f, AcidY3, 1.2f);
@@ -463,10 +467,10 @@ namespace LastDawn.EditorTools.Level3
             var items = new (string piece, float x, float y, bool flip)[]
             {
                 ("Hongos_M", 6f, 0f, false), ("Roca_L", 12f, 0f, false), ("Maleza_Arbusto", 24.5f, 0f, false),
-                ("Huesos_Costillar", 35f, 0f, false), ("Roca_S", 48f, 0f, true), ("Maleza_Hierba", 53f, 0f, false),
+                ("Huesos_Costillar", 35f, 0f, false), ("Roca_S", 44.5f, 0f, true), ("Maleza_Hierba", 53f, 0f, false),
                 ("Hongos_S", 65f, 0f, false), ("Huesos_Craneo", 84.2f, 0f, true), ("Maleza_Hierba", 109f, 0f, false),
-                ("Hongos_L", 116.5f, 0f, false), ("Maleza_Hierba", 67.5f, 4.3f, false), ("Hongos_S", 84.5f, 5.2f, true),
-                ("Huesos_Craneo_Ave", 100.5f, 4.6f, false), ("Roca_M", 121.5f, 0f, false),
+                ("Hongos_L", 116.5f, 0f, false), ("Maleza_Hierba", 65.5f, 7.1f, false), ("Hongos_S", 87.5f, 6.9f, true),
+                ("Huesos_Craneo_Ave", 98.5f, 7.0f, false), ("Roca_M", 121.5f, 0f, false),
                 ("Huesos_Craneo_Cuernos", 127.5f, 0f, false), ("Maleza_Espinas", 139f, 0f, false),
                 ("Hongos_M", 162.5f, 0f, true), ("Roca_L", 173f, 0f, true), ("Huesos_Craneo_Grande", 178f, 0f, false),
                 ("Maleza_Arbusto", 190f, 0f, true), ("Hongos_S", 197f, 0f, false), ("Huesos_Craneo_Lobo", 227.8f, 4.8f, false),
@@ -483,10 +487,10 @@ namespace LastDawn.EditorTools.Level3
         static void BuildForeground(Transform root)
         {
             // Superiores: ramas retorcidas (A) y ramas con lianas (B) colgando desde el borde superior de la vista.
+            // Ninguna sobre la ruta superior del tramo 1 (salientes a 5,6–7,5 u): taparían a los jugadores al saltar.
             var top = new (string piece, float x)[]
             {
-                ("FG_Rama_A", 8f), ("FG_Rama_B_Lianas", 34f), ("FG_Rama_A", 60f), ("FG_Rama_B_Lianas", 86f),
-                ("FG_Rama_A", 112f), ("FG_Rama_B_Lianas", 138f), ("FG_Rama_A", 164f), ("FG_Rama_B_Lianas", 190f),
+                ("FG_Rama_A", 8f), ("FG_Rama_B_Lianas", 30f), ("FG_Rama_A", 124f), ("FG_Rama_B_Lianas", 140f), ("FG_Rama_A", 164f), ("FG_Rama_B_Lianas", 190f),
                 ("FG_Rama_A", 216f), ("FG_Rama_B_Lianas", 244f), ("FG_Rama_A", 270f), ("FG_Rama_B_Lianas", 294f)
             };
             // Inferiores: montículos de raíces y maleza, solo lejos de charcos, foso del puente y bloques frágiles.

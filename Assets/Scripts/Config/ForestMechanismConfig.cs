@@ -41,6 +41,10 @@ namespace LastDawn.Config
         [Min(0.1f)] public float fragileMaxFallSpeed = 14f;
         [Tooltip("Distancia (u) que cae antes de hundirse en el ácido y desaparecer (DESTRUIDO).")]
         [Min(0.1f)] public float fragileFallDistance = 4f;
+        [Tooltip("Bloques con reaparición: segundos en DESTRUIDO antes de volver a INTACTO.")]
+        [Min(0.1f)] public float fragileRespawnTime = 2.5f;
+        [Tooltip("Segundos del fundido de entrada al reaparecer.")]
+        [Min(0f)] public float fragileRespawnFadeTime = 0.35f;
 
         [Header("Ácido")]
         [Tooltip("Velocidad de las burbujas (ciclos por segundo).")]

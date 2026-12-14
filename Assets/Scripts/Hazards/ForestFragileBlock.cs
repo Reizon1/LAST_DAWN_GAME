@@ -10,6 +10,8 @@ namespace LastDawn.Hazards
     /// Cada bloque lleva su propio temporizador: empieza cuando Alex o Eva lo pisan desde arriba. Al desprenderse
     /// deja de ser suelo (sin colisión) y su arte cae hasta hundirse. <see cref="ResetBlock"/> lo devuelve al estado
     /// inicial (posición, sprite, colisión y temporizador); al reiniciar el nivel la escena se recarga entera.
+    /// Con <c>respawn</c> activo el ciclo se repite: tras DESTRUIDO el bloque vuelve a INTACTO con un fundido
+    /// (si nadie ocupa su hueco) y puede volver a romperse.
     /// </summary>
     [RequireComponent(typeof(BoxCollider2D))]
     public class ForestFragileBlock : MonoBehaviour
@@ -26,6 +28,10 @@ namespace LastDawn.Hazards
         [Tooltip("Tiempo total (s) desde la pisada hasta desprenderse. Negativo = el de la configuración.")]
         [SerializeField] float collapseTimeOverride = -1f;
         [SerializeField, Min(0.1f)] float collapseDelay = 0.8f;
+        [Tooltip("Reaparece tras destruirse y repite el ciclo (tocar → romperse → reaparecer).")]
+        [SerializeField] bool respawn;
+        [Tooltip("Segundos en DESTRUIDO antes de reaparecer. Negativo = el de la configuración.")]
+        [SerializeField] float respawnTimeOverride = -1f;
 
         BoxCollider2D _collider;
         Vector3 _visualHome;
@@ -33,10 +39,17 @@ namespace LastDawn.Hazards
         float _timer;
         float _fallSpeed;
         float _fallen;
+        float _fadeIn = -1f;
+        static readonly Collider2D[] Overlaps = new Collider2D[4];
 
         public State Current { get; private set; } = State.Intact;
         public bool IsBroken => Current == State.Destroyed || Current == State.Collapsing;
         public bool IsCracked => Current == State.Activated || Current == State.Cracking;
+        public bool Respawns => respawn;
+
+        float RespawnTime => respawnTimeOverride >= 0f ? Mathf.Max(0.1f, respawnTimeOverride)
+            : config != null ? config.fragileRespawnTime : 2.5f;
+        float RespawnFadeTime => config != null ? config.fragileRespawnFadeTime : 0.35f;
 
         float ActivationDelay => config != null ? config.fragileActivationDelay : 0.1f;
         float CrackTime => collapseTimeOverride >= 0f
@@ -55,8 +68,9 @@ namespace LastDawn.Hazards
         }
 
         public void Configure(Sprite intactSprite, Sprite crackedSprite, Sprite brokenSprite, SpriteRenderer art,
-            ForestMechanismConfig mechanismConfig, float totalTimeOverride = -1f)
+            ForestMechanismConfig mechanismConfig, float totalTimeOverride = -1f, bool respawns = false)
         {
+            respawn = respawns;
             visual = art;
             config = mechanismConfig;
             collapseTimeOverride = totalTimeOverride;
@@ -99,6 +113,7 @@ namespace LastDawn.Hazards
             if (Current != State.Intact) return;
             Current = State.Activated;
             _timer = 0f;
+            _fadeIn = -1f;
             if (visual != null) visual.sprite = cracked != null ? cracked : intact;
         }
 
@@ -106,6 +121,14 @@ namespace LastDawn.Hazards
         {
             switch (Current)
             {
+                case State.Intact:
+                    FadeIn();
+                    break;
+                case State.Destroyed:
+                    if (!respawn) break;
+                    _timer += Time.deltaTime;
+                    if (_timer >= RespawnTime && !SpaceOccupied()) Respawn();
+                    break;
                 case State.Activated:
                     _timer += Time.deltaTime;
                     if (_timer >= ActivationDelay)
@@ -171,8 +194,40 @@ namespace LastDawn.Hazards
             if (_fallen >= distance)
             {
                 Current = State.Destroyed;
+                _timer = 0f;
                 if (visual != null) visual.enabled = false;
             }
+        }
+
+        /// <summary>Un jugador dentro del hueco del bloque: reaparecer lo dejaría atrapado.</summary>
+        bool SpaceOccupied()
+        {
+            // Con la colisión desactivada sus bounds están vacíos: el hueco se calcula con la transformada.
+            var center = (Vector2)transform.TransformPoint(_collider.offset);
+            var size = Vector2.Scale(_collider.size, transform.lossyScale);
+            var filter = new ContactFilter2D { useLayerMask = true, layerMask = 1 << LastDawn.Layer.Player, useTriggers = false };
+            var count = Physics2D.OverlapBox(center, size, 0f, filter, Overlaps);
+            for (var i = 0; i < count; i++)
+                if (Overlaps[i] != null && Overlaps[i].GetComponentInParent<PlayerMotor>() != null) return true;
+            return false;
+        }
+
+        void Respawn()
+        {
+            ResetBlock();
+            if (visual == null || RespawnFadeTime <= 0f) return;
+            _fadeIn = 0f;
+            visual.color = new Color(_baseColor.r, _baseColor.g, _baseColor.b, 0f);
+        }
+
+        void FadeIn()
+        {
+            if (_fadeIn < 0f || visual == null) return;
+            _fadeIn += Time.deltaTime;
+            var c = _baseColor;
+            c.a = _baseColor.a * Mathf.Clamp01(_fadeIn / RespawnFadeTime);
+            visual.color = c;
+            if (_fadeIn >= RespawnFadeTime) _fadeIn = -1f;
         }
 
         /// <summary>Devuelve el bloque a INTACTO: colisión, sprite, posición, color y temporizador.</summary>
@@ -180,6 +235,7 @@ namespace LastDawn.Hazards
         {
             Current = State.Intact;
             _timer = _fallen = _fallSpeed = 0f;
+            _fadeIn = -1f;
             if (_collider == null) _collider = GetComponent<BoxCollider2D>();
             _collider.enabled = true;
             ResolveVisual();
