@@ -89,19 +89,54 @@ namespace LastDawn.EditorTools.Level3
             foreach (var old in scene.GetRootGameObjects().Where(go => go.name == "UI_Jefe").ToArray()) Object.DestroyImmediate(old);
             var hud = UIBuilder.Canvas("UI_Jefe", 11).transform;
             SceneManager.MoveGameObjectToScene(hud.gameObject, scene);
-            // Mismo estilo que la barra de Alfa (Nivel 2): franja inferior con el nombre encima.
-            var root = UIBuilder.Panel(hud, "BarraJefe", new Vector2(0.25f, 0f), new Vector2(0.75f, 0f), new Vector2(0, 14), new Vector2(0, 26),
-                new Color(0.05f, 0.03f, 0.04f, 0.85f));
-            var fill = UIBuilder.Panel(root.transform, "Relleno", Vector2.zero, Vector2.one, new Vector2(2, 2), new Vector2(-2, -2),
-                new Color(0.42f, 0.62f, 0.2f));
-            fill.type = Image.Type.Filled;
+            // Barra con arte propio (Tools/art/make_boss_bar.py) a escala x2: marco de hueso con púas en mosaico,
+            // hueco rojo oscuro y relleno ácido. El nombre va encima.
+            var frameSprite = BarSprite("BossBar_Frame", new Vector4(4, 4, 4, 9));
+            var backSprite = BarSprite("BossBar_Back", Vector4.zero);
+            var fillSprite = BarSprite("BossBar_Fill", Vector4.zero);
+            const float Scale = 2f;
+            var root = UIBuilder.Rect(hud, "BarraJefe", new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(-170, 10), new Vector2(170, 10 + 17 * Scale));
+            Image Layer(string name, Sprite sprite, Vector2 insetMin, Vector2 insetMax, Image.Type type)
+            {
+                var rect = UIBuilder.Rect(root, name, Vector2.zero, Vector2.one, insetMin * Scale, -insetMax * Scale);
+                var image = rect.gameObject.AddComponent<Image>();
+                image.sprite = sprite;
+                image.type = type;
+                image.pixelsPerUnitMultiplier = 1f / Scale;
+                image.raycastTarget = false;
+                return image;
+            }
+            Layer("Fondo", backSprite, new Vector2(3, 3), new Vector2(3, 8), Image.Type.Simple);
+            var fill = Layer("Relleno", fillSprite, new Vector2(3, 3), new Vector2(3, 8), Image.Type.Filled);
             fill.fillMethod = Image.FillMethod.Horizontal;
-            fill.sprite = PlaceholderArt.Load(PlaceholderArt.Block);
-            var label = UIBuilder.Label(UIBuilder.Rect(root.transform, "Nombre", new Vector2(0, 1), Vector2.one, new Vector2(0, 0), new Vector2(0, 14)),
-                "Texto", WormFatherEncounter.BossName, 10, TextAnchor.LowerCenter, new Color(0.9f, 1f, 0.8f));
+            fill.fillOrigin = (int)Image.OriginHorizontal.Left;
+            Layer("Marco", frameSprite, Vector2.zero, Vector2.zero, Image.Type.Tiled).fillCenter = false;
+            var label = UIBuilder.Label(UIBuilder.Rect(root, "Nombre", new Vector2(0, 1), Vector2.one, new Vector2(0, 2), new Vector2(0, 18)),
+                "Texto", WormFatherEncounter.BossName, 13, TextAnchor.LowerCenter, new Color(0.86f, 0.85f, 0.76f));
             label.raycastTarget = false;
+            var outline = label.gameObject.AddComponent<Outline>();
+            outline.effectColor = new Color(0.08f, 0.06f, 0.07f);
+            outline.effectDistance = new Vector2(1, -1);
             root.gameObject.AddComponent<BossHealthBar>().Configure(health, fill);
             return root.gameObject;
+        }
+
+        /// <summary>Importa un sprite de la barra del jefe: 100 PPU (1 px = 1 unidad del lienzo), Point, sin compresión.</summary>
+        static Sprite BarSprite(string name, Vector4 border)
+        {
+            var path = $"Assets/Art/Nivel3_DeadForest/Jefe/UI/{name}.png";
+            AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceSynchronousImport);
+            var importer = (TextureImporter)AssetImporter.GetAtPath(path);
+            importer.textureType = TextureImporterType.Sprite;
+            importer.spriteImportMode = SpriteImportMode.Single;
+            importer.spritePixelsPerUnit = 100f;
+            importer.filterMode = FilterMode.Point;
+            importer.textureCompression = TextureImporterCompression.Uncompressed;
+            importer.mipmapEnabled = false;
+            importer.wrapMode = TextureWrapMode.Clamp;
+            importer.spriteBorder = border;
+            importer.SaveAndReimport();
+            return AssetDatabase.LoadAssetAtPath<Sprite>(path);
         }
     }
 }

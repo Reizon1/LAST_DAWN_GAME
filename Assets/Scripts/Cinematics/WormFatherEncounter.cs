@@ -17,7 +17,7 @@ namespace LastDawn.Cinematics
     /// </summary>
     public sealed class WormFatherEncounter : MonoBehaviour
     {
-        public const string BossName = "EL PADRE DE LOS GUSANOS";
+        public const string BossName = "THE FATHER OF WORMS";
 
         [SerializeField] WormFatherBoss boss;
         [Tooltip("Ambos jugadores a la derecha de esta x: empieza el combate.")]

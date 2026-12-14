@@ -85,6 +85,14 @@ namespace LastDawn.EditorTools.Level3
             return sb.ToString();
         }
 
+        /// <summary>Captura la vista de juego con la interfaz (ScreenCapture) en ClaudeBridge/nombre.png.</summary>
+        public static string Capture(string name)
+        {
+            if (!Application.isPlaying) return "NOT PLAYING";
+            ScreenCapture.CaptureScreenshot($"ClaudeBridge/{name}.png");
+            return "captura pedida";
+        }
+
         /// <summary>Solo pruebas: golpe de jugador sobre el jefe. Arg: "daño,cabeza" (cabeza = 1 para el punto débil).</summary>
         public static string BossHit(string arg)
         {
