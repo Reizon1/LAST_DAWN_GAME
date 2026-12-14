@@ -416,7 +416,7 @@ namespace LastDawn.EditorTools.Level3
             root.AddComponent<Health>();
             var visual = new GameObject("Visual");
             visual.transform.SetParent(root.transform, false);
-            visual.transform.localPosition = type == 9 ? new Vector3(0f, 0.51f) : Vector3.zero;
+            visual.transform.localPosition = Vector3.zero; // pies del arte en el pivote (Level3Rework.FixWormPrefab)
             visual.transform.localScale = Vector3.one * VisualScale(type);
             var sprite = visual.AddComponent<SpriteRenderer>();
             sprite.sprite = Frame(type, "Idle", 0);
@@ -459,7 +459,6 @@ namespace LastDawn.EditorTools.Level3
                 {
                     var visual = root.transform.Find("Visual");
                     visual.localScale = Vector3.one * VisualScale(type);
-                    if (type == 9) visual.localPosition = new Vector3(0f, 0.51f);
                     PrefabUtility.SaveAsPrefabAsset(root, path);
                 }
                 finally { PrefabUtility.UnloadPrefabContents(root); }

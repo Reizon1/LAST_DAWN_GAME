@@ -131,7 +131,9 @@ namespace LastDawn.Enemies
             {
                 var chest = (Vector2)_target.transform.position + Vector2.up * 0.8f;
                 if (flying) Seek(chest, moveSpeed * 2f);
-                if (Vector2.Distance(_body.position, chest) < (flying ? 0.95f : 1.25f))
+                // Desde el centro del cuerpo (collider), no desde el pivote: el pivote de los de suelo está en los pies
+                // y quedaba fuera de alcance del pecho del jugador aunque estuvieran pegados.
+                if (Vector2.Distance(_collider.bounds.center, chest) < (flying ? 0.95f : 1.25f))
                 {
                     _hit = true;
                     _target.GetComponent<Health>()?.TakeDamage(

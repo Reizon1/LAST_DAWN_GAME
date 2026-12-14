@@ -39,6 +39,27 @@ namespace LastDawn.EditorTools.Level3
             return sb.ToString();
         }
 
+        /// <summary>Enemigos del bosque en juego: posición, velocidad, objetivo, ataque y vida de los jugadores.</summary>
+        public static string Enemies()
+        {
+            if (!Application.isPlaying) return "NOT PLAYING";
+            var sb = new StringBuilder();
+            var flags = System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance;
+            var target = typeof(LastDawn.Enemies.ForestEnemy).GetField("_target", flags);
+            var attacking = typeof(LastDawn.Enemies.ForestEnemy).GetField("_attacking", flags);
+            foreach (var e in Object.FindObjectsByType<LastDawn.Enemies.ForestEnemy>(FindObjectsSortMode.None).OrderBy(e => e.transform.position.x))
+            {
+                var body = e.GetComponent<Rigidbody2D>();
+                var col = e.GetComponent<Collider2D>();
+                var t = target.GetValue(e) as Component;
+                sb.AppendLine($"{e.name}: pos=({body.position.x:F2},{body.position.y:F2}) v=({body.linearVelocity.x:F1},{body.linearVelocity.y:F1}) " +
+                    $"pies={col.bounds.min.y:F2} obj={(t != null ? t.name : "-")} atacando={attacking.GetValue(e)} vida={e.GetComponent<LastDawn.Combat.Health>().Current:F0}");
+            }
+            foreach (var m in Object.FindObjectsByType<LastDawn.Player.PlayerMotor>(FindObjectsSortMode.None).OrderBy(m => m.name))
+                sb.AppendLine($"{m.name}: ({m.transform.position.x:F2},{m.transform.position.y:F2}) vida={m.GetComponent<LastDawn.Combat.Health>().Current:F0}");
+            return sb.ToString();
+        }
+
         // ---------------------------------------------------------------- piloto con tiempos de juego
 
         struct Step { public float t; public string player, action; }

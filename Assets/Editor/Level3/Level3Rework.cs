@@ -80,6 +80,7 @@ namespace LastDawn.EditorTools.Level3
             CutGround(modular, Fragile0, Fragile1);
             RemoveMounds(playground.Find("Monticulos_Modulares"), Fragile0, Fragile1);
             RelocateEnemies(level);
+            ReinforceEnemies(level);
 
             BuildRoutes(Group(level, "Tramo1_Rutas"));
             BuildBridge(Group(level, "Tramo2_Puente"));
@@ -428,13 +429,87 @@ namespace LastDawn.EditorTools.Level3
             var root = level.Find("Enemigos_Bosque");
             if (root == null) return;
             var flat = new Queue<Vector3>(new[] { new Vector3(124f, 0f), new Vector3(130f, 0f) });
-            var afterClimb = new Queue<Vector3>(new[] { new Vector3(268f, 8.2f), new Vector3(277f, 8.2f), new Vector3(285f, 8.2f) });
+            var afterClimb = new Queue<Vector3>(new[] { new Vector3(268f, FlyerLowY), new Vector3(277f, FlyerLowY), new Vector3(285f, FlyerLowY) });
             foreach (Transform enemy in root)
             {
+                if (enemy.name.Contains("_T")) continue; // refuerzos colocados por ReinforceEnemies
                 var p = enemy.position;
                 if (p.x >= Route0 && p.x <= Route1 && p.y < 1f && flat.Count > 0) enemy.position = flat.Dequeue();
                 else if (p.x >= Fragile0 && p.x <= Fragile1 && afterClimb.Count > 0) enemy.position = afterClimb.Dequeue();
             }
+        }
+
+        const string EnemyPrefabs = "Assets/Prefabs/Enemies/Forest/";
+        // Altura de patrulla de los voladores sobre el llano final: a 8,2 u quedaban fuera del alcance de detección
+        // (5 u) y nunca bajaban a atacar.
+        const float FlyerLowY = 3.4f;
+        static readonly Vector2 WormBoxSize = new Vector2(1.2f, 0.7f), WormBoxOffset = new Vector2(0f, 0.35f);
+
+        /// <summary>
+        /// Refuerzos pedidos por el usuario y correcciones de los enemigos existentes:
+        /// tramo 1, dos voladores (Monster_3) más entre ambas rutas; tramo 2, dos gusanos (Monster_9) más en la
+        /// orilla de llegada; tramo 3, dos Monster_2 en la meseta central; los Monster_4 del llano final bajan.
+        /// Los gusanos recuperan el collider del prefab (la escena lo tenía hundido 0,54 u en el suelo).
+        /// </summary>
+        static void ReinforceEnemies(Transform level)
+        {
+            var root = level.Find("Enemigos_Bosque");
+            if (root == null) return;
+            FixWormPrefab();
+            var extra = new (string name, int type, Vector3 pos)[]
+            {
+                ("Monster_3_T1_A", 3, new Vector3(68f, 3.6f)), ("Monster_3_T1_B", 3, new Vector3(104f, 3.6f)),
+                ("Monster_9_T2_A", 9, new Vector3(173f, 0f)), ("Monster_9_T2_B", 9, new Vector3(178f, 0f)),
+                ("Monster_2_T3_A", 2, new Vector3(228f, 7.4f)), ("Monster_2_T3_B", 2, new Vector3(239f, 5.4f))
+            };
+            foreach (var (name, type, pos) in extra)
+            {
+                var existing = root.Find(name);
+                if (existing == null)
+                {
+                    var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(EnemyPrefabs + $"Monster_{type}.prefab");
+                    if (prefab == null) continue;
+                    existing = ((GameObject)PrefabUtility.InstantiatePrefab(prefab, root)).transform;
+                    existing.name = name;
+                }
+                existing.position = pos;
+            }
+            // Restos de una pasada anterior: gusanos sin nombre propio que quedaron en el origen del nivel.
+            foreach (var stray in root.Cast<Transform>().Where(t => t.name == "Monster_9" && t.position.x < 20f).ToArray())
+                Object.DestroyImmediate(stray.gameObject);
+            foreach (Transform enemy in root)
+            {
+                if (enemy.name.StartsWith("Monster_4") && enemy.position.x > Fragile1 && enemy.position.y > FlyerLowY)
+                    enemy.position = new Vector3(enemy.position.x, FlyerLowY);
+                if (!enemy.name.StartsWith("Monster_9")) continue;
+                var box = enemy.GetComponent<BoxCollider2D>();
+                if (box != null)
+                {
+                    box.size = WormBoxSize;
+                    box.offset = WormBoxOffset;
+                }
+                var visual = enemy.Find("Visual");
+                if (visual != null) visual.localPosition = Vector3.zero;
+                enemy.position = new Vector3(enemy.position.x, 0f);
+            }
+        }
+
+        /// <summary>Gusano: collider del cuerpo apoyado en el suelo (pivote en los pies) y arte a la misma altura.</summary>
+        static void FixWormPrefab()
+        {
+            var path = EnemyPrefabs + "Monster_9.prefab";
+            if (AssetDatabase.LoadAssetAtPath<GameObject>(path) == null) return;
+            var root = PrefabUtility.LoadPrefabContents(path);
+            try
+            {
+                var box = root.GetComponent<BoxCollider2D>();
+                box.size = WormBoxSize;
+                box.offset = WormBoxOffset;
+                var visual = root.transform.Find("Visual");
+                if (visual != null) visual.localPosition = Vector3.zero;
+                PrefabUtility.SaveAsPrefabAsset(root, path);
+            }
+            finally { PrefabUtility.UnloadPrefabContents(root); }
         }
 
         // ------------------------------------------------------------------------------------------ terreno
