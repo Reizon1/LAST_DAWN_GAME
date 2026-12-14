@@ -22,7 +22,7 @@ namespace LastDawn.EditorTools.Level3
     /// ácido, arte de terreno en todo el recorrido, decoración y foreground. Es repetible: cada ejecución borra y vuelve
     /// a crear solo sus propios grupos. Coordenadas en unidades de mundo; el suelo del bosque está en y = 0.
     /// </summary>
-    public static class Level3Rework
+    public static partial class Level3Rework
     {
         const string FragileSheet = "Assets/Art/Nivel3_DeadForest/Day/Suelo frágil.png";
         const string BackupDir = "Backups/Nivel3";
@@ -72,7 +72,7 @@ namespace LastDawn.EditorTools.Level3
             // Distribuciones anteriores de los tres tramos (Level3Expansion): se eliminan por completo.
             foreach (var old in new[] { "Rutas_Bifurcacion", "Puente_Cooperativo", "Paso_Contaminado" })
                 Remove(level, old);
-            foreach (var mine in new[] { "Tramo1_Rutas", "Tramo2_Puente", "Tramo3_Bloques", "Decoracion_Bosque", "Foreground_Bosque" })
+            foreach (var mine in new[] { "Tramo1_Rutas", "Tramo2_Puente", "Tramo3_Bloques", "Decoracion_Bosque", "Foreground_Bosque", "Arena_Jefe" })
                 Remove(level, mine);
 
             CutGround(modular, Route0, Route1);
@@ -85,6 +85,7 @@ namespace LastDawn.EditorTools.Level3
             BuildRoutes(Group(level, "Tramo1_Rutas"));
             BuildBridge(Group(level, "Tramo2_Puente"));
             BuildFragileClimb(Group(level, "Tramo3_Bloques"));
+            BuildBossArena(scene, level, Group(level, "Arena_Jefe"));
             var styled = StyleTerrain(level);
             BuildDecoration(Group(level, "Decoracion_Bosque"));
             BuildForeground(Group(level, "Foreground_Bosque"));

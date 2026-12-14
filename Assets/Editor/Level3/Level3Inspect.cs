@@ -60,6 +60,85 @@ namespace LastDawn.EditorTools.Level3
             return sb.ToString();
         }
 
+        /// <summary>Estado del jefe: estado de IA, estado del Animator, vida, posición, orientación y jugadores.</summary>
+        public static string Boss()
+        {
+            if (!Application.isPlaying) return "NOT PLAYING";
+            var sb = new StringBuilder();
+            var boss = Object.FindObjectsByType<LastDawn.Enemies.WormFatherBoss>(FindObjectsInactive.Include, FindObjectsSortMode.None).FirstOrDefault();
+            var enc = Object.FindFirstObjectByType<LastDawn.Cinematics.WormFatherEncounter>();
+            if (boss == null) return "sin jefe";
+            var anim = boss.GetComponentInChildren<Animator>(true);
+            var animState = "-";
+            if (anim == null) animState = "sin animator"; else if (anim.runtimeAnimatorController == null) animState = "sin controller"; else if (anim.isActiveAndEnabled)
+            {
+                var info = anim.GetCurrentAnimatorStateInfo(0);
+                var clips = anim.GetCurrentAnimatorClipInfo(0);
+                animState = $"{(clips.Length > 0 ? clips[0].clip.name : "?")} {info.normalizedTime:F2}";
+            }
+            var bar = Resources.FindObjectsOfTypeAll<LastDawn.UI.BossHealthBar>().Select(b => b.gameObject).FirstOrDefault(g => g.scene.IsValid());
+            sb.AppendLine($"jefe activo={boss.gameObject.activeInHierarchy} estado={boss.State} anim={animState} vida={boss.Health.Current:F0}/{boss.Health.Max:F0} " +
+                $"pos=({boss.transform.position.x:F2},{boss.transform.position.y:F2}) mira={boss.Facing} vulnerable={boss.IsVulnerable} " +
+                $"combate={(enc != null && enc.Started)} fin={(enc != null && enc.Finished)} barra={(bar != null && bar.activeInHierarchy)}");
+            foreach (var m in Object.FindObjectsByType<LastDawn.Player.PlayerMotor>(FindObjectsSortMode.None).OrderBy(m => m.name))
+                sb.AppendLine($"{m.name}: ({m.transform.position.x:F2},{m.transform.position.y:F2}) vida={m.GetComponent<LastDawn.Combat.Health>().Current:F0}");
+            return sb.ToString();
+        }
+
+        /// <summary>Solo pruebas: golpe de jugador sobre el jefe. Arg: "daño,cabeza" (cabeza = 1 para el punto débil).</summary>
+        public static string BossHit(string arg)
+        {
+            if (!Application.isPlaying) return "NOT PLAYING";
+            var parts = arg.Split(',');
+            var amount = float.Parse(parts[0], System.Globalization.CultureInfo.InvariantCulture);
+            var weak = parts.Length > 1 && parts[1] == "1";
+            var hitbox = Object.FindObjectsByType<LastDawn.Enemies.BossHitbox>(FindObjectsSortMode.None).FirstOrDefault(h => h.IsWeakPoint == weak);
+            if (hitbox == null) return "sin hitbox";
+            var before = Object.FindFirstObjectByType<LastDawn.Enemies.WormFatherBoss>().Health.Current;
+            var ok = hitbox.TakeDamage(new LastDawn.Combat.DamageInfo(amount, LastDawn.Combat.Team.Players, new Vector2(Random.value * 100f, 0f)));
+            var after = Object.FindFirstObjectByType<LastDawn.Enemies.WormFatherBoss>().Health.Current;
+            return $"aplicado={ok} vida {before:F0} -> {after:F0}";
+        }
+
+        /// <summary>Registra en Logs/level3_boss.txt el estado del jefe cada 0,1 s durante los segundos indicados.</summary>
+        public static string BossTrace(string seconds)
+        {
+            if (!Application.isPlaying) return "NOT PLAYING";
+            _traceEnd = Time.time + float.Parse(seconds, System.Globalization.CultureInfo.InvariantCulture);
+            _traceNext = 0f;
+            _trace = new StringBuilder();
+            var boss = Object.FindObjectsByType<LastDawn.Enemies.WormFatherBoss>(FindObjectsInactive.Include, FindObjectsSortMode.None).FirstOrDefault();
+            if (boss != null)
+            {
+                boss.Health.Damaged -= LogHit;
+                boss.Health.Damaged += LogHit;
+            }
+            UnityEditor.EditorApplication.update -= TraceTick;
+            UnityEditor.EditorApplication.update += TraceTick;
+            return "traza iniciada";
+        }
+
+        static float _traceEnd, _traceNext;
+
+        static void LogHit(LastDawn.Combat.DamageInfo info) =>
+            _trace?.AppendLine($"  GOLPE {Time.time:F2} daño={info.Amount:F1} desde=({info.SourcePosition.x:F1},{info.SourcePosition.y:F1}) frame={Time.frameCount}");
+        static StringBuilder _trace;
+
+        static void TraceTick()
+        {
+            if (!Application.isPlaying) { UnityEditor.EditorApplication.update -= TraceTick; return; }
+            if (Time.time >= _traceNext)
+            {
+                _traceNext = Time.time + 0.1f;
+                _trace.Append($"{Time.time:F1} ").Append(Boss().Replace("\r", "").Replace("\n", " | ")).AppendLine();
+            }
+            if (Time.time >= _traceEnd)
+            {
+                UnityEditor.EditorApplication.update -= TraceTick;
+                System.IO.File.WriteAllText("Logs/level3_boss.txt", _trace.ToString());
+            }
+        }
+
         // ---------------------------------------------------------------- piloto con tiempos de juego
 
         struct Step { public float t; public string player, action; }

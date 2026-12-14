@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27a44d9e662cbdd4fbdce6814cd78ac8, type: 3}
+  m_Name: WormFatherConfig
+  m_EditorClassIdentifier: LastDawn.Runtime::LastDawn.Config.WormFatherConfig
+  maxHealth: 1200
+  staggerDamage: 140
+  staggerCooldown: 5
+  weakPointMultiplier: 1.5
+  vulnerableWeakPointMultiplier: 3
+  vulnerableBodyMultiplier: 1.5
+  combat:
+    moveSpeed: 1.8
+    attackCooldown: 1.3
+    idleTime: 0.8
+    attackAnimSpeed: 1.1
+    vulnerabilityDuration: 2.8
+    attackWeights: {x: 0.3, y: 0.25, z: 0.25, w: 0.2}
+    comboLength: 2
+  biteDamage: 18
+  biteRange: 3.4
+  biteBox: {x: 2.4, y: 2.2}
+  biteHitTime: 0.62
+  chargeDamage: 22
+  chargeWindup: 0.55
+  chargeSpeed: 9
+  chargeDuration: 0.9
+  slamDamage: 20
+  slamRadius: 5.5
+  slamHeight: 0.6
+  slamHitTime: 0.85
+  slamRecovery: 1.1
+  acidDamage: 12
+  acidGlobs: 3
+  acidFlightTime: 1.1
+  acidSpread: 2.2
+  acidSpitTime: 0.55
+  acidGravity: 18
+  contactDamage: 8
+  contactInterval: 1
+  preferredDistance: 3
+  introDelay: 1
+  retreatSpeed: 2.5
