@@ -27,6 +27,7 @@ namespace LastDawn.Hazards
         [SerializeField] CinemachineImpulseSource impulse;
 
         bool _hitDone;
+        Color _markerColor;
 
         public FallingHazardState State { get; private set; } = FallingHazardState.Idle;
         public bool Dangerous => dangerous;
@@ -49,7 +50,12 @@ namespace LastDawn.Hazards
         void Awake()
         {
             if (solid != null) solid.enabled = false;
-            if (groundMarker != null) groundMarker.enabled = false;
+            if (groundMarker != null)
+            {
+                _markerColor = dangerous ? new Color(0.95f, 0.29f, 0.20f) : new Color(0.80f, 0.68f, 0.38f);
+                groundMarker.color = new Color(_markerColor.r, _markerColor.g, _markerColor.b, dangerous ? 0.65f : 0.45f);
+                groundMarker.enabled = true;
+            }
         }
 
         void Update()
@@ -70,11 +76,15 @@ namespace LastDawn.Hazards
             warning?.SetActive(true);
             for (var t = 0f; t < config.debrisWarning; t += Time.deltaTime)
             {
-                if (groundMarker != null) groundMarker.enabled = dangerous && Mathf.Repeat(t * 6f, 1f) < 0.6f;
+                if (groundMarker != null)
+                {
+                    var bright = Mathf.Repeat(t * 6f, 1f) < 0.6f;
+                    groundMarker.color = new Color(_markerColor.r, _markerColor.g, _markerColor.b, bright ? 0.9f : 0.42f);
+                }
                 yield return null;
             }
             warning?.SetActive(false);
-            if (groundMarker != null) groundMarker.enabled = false;
+            if (groundMarker != null) groundMarker.color = new Color(_markerColor.r, _markerColor.g, _markerColor.b, 0.9f);
 
             State = FallingHazardState.Falling;
             while (transform.position.y > floorY)
@@ -86,6 +96,7 @@ namespace LastDawn.Hazards
             }
             if (dangerous) HitBelow();
             State = FallingHazardState.Landed;
+            if (groundMarker != null) groundMarker.enabled = false;
             if (solid != null) solid.enabled = true;
             PushOut();
             if (impulse != null) impulse.GenerateImpulse(0.3f);

@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using LastDawn.Cinematics;
 using LastDawn.Combat;
 using LastDawn.Enemies;
 using LastDawn.Environment;
@@ -139,22 +138,5 @@ namespace LastDawn.EditorTools.Level2
             Glow(parent, x, y + 1.2f, FireLight, 4.5f, 1.1f, true);
         }
 
-        /// <summary>Secuencia de cámara que se inicia al entrar en la zona (x0..x1).</summary>
-        static CameraSequence Sequence(Ctx c, Transform parent, string name, float x0, float x1, float yMin, float yMax, bool both,
-            CameraSequence.Shot[] shots, string caption = null)
-        {
-            var go = new GameObject(name) { layer = Layer.Trigger };
-            go.transform.SetParent(parent, false);
-            go.transform.position = new Vector3((x0 + x1) * 0.5f, (yMin + yMax) * 0.5f, 0f);
-            var box = go.AddComponent<BoxCollider2D>();
-            box.isTrigger = true;
-            box.size = new Vector2(x1 - x0, yMax - yMin);
-            var seq = go.AddComponent<CameraSequence>();
-            seq.Configure(Level2Builder.SequenceCamera(c.Systems, "CM_" + name), shots, box, both, c.Hud, caption);
-            return seq;
-        }
-
-        static CameraSequence.Shot Shot(float x, float y, float size, float move, float hold) =>
-            new CameraSequence.Shot { position = new Vector2(x, y), orthoSize = size, moveTime = move, holdTime = hold };
     }
 }

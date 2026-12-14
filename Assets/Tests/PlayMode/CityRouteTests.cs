@@ -66,22 +66,16 @@ namespace LastDawn.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator Sector2_StreetsUpToTheCar_ThenPushIt()
+        public IEnumerator Sector2_StreetsAndOpenBuildingPassage()
         {
             yield return Setup(84f);
             yield return RunBothTo(144f, 40f);
             AssertReached(144f, "calles y encuentros");
-            // Plataformas sobre el socavón y hasta el automóvil.
+            // Plataformas sobre el socavón y paso libre bajo el edificio.
             yield return RunBothTo(158f, 15f);
-            AssertReached(155f, "hasta el automóvil");
-            var mech = Named<CoopDriveMechanism>("Automovil_Cooperativo");
-            var x = mech.GetComponentInChildren<Interactable>().transform.position.x;
-            PlaceAt(Alex, x - 0.5f, 0f);
-            PlaceAt(Eva, x + 0.5f, 0f);
-            yield return HoldCoop(AlexIn, EvaIn, 3.6f);
-            Assert.IsTrue(mech.IsComplete);
+            AssertReached(155f, "hasta el edificio");
             yield return RunBothTo(176f, 15f);
-            AssertReached(176f, "calle libre tras el automóvil");
+            AssertReached(176f, "calle libre bajo el edificio");
         }
 
         [UnityTest]

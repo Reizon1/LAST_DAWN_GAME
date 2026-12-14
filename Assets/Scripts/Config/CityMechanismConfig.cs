@@ -15,10 +15,6 @@ namespace LastDawn.Config
         [Tooltip("Altura que alcanza quien salta desde el apoyo, medida desde el apoyo (u): el compañero lo aúpa.")]
         [Min(0.1f)] public float boostJumpHeight = 3.2f;
 
-        [Header("Sector 2: empujar el automóvil (los dos a la vez)")]
-        [Tooltip("Tiempo empujando los dos para completar el recorrido (s).")]
-        [Min(0.1f)] public float carPushDuration = 3f;
-
         [Header("Sector 3: viga del pasillo")]
         [Tooltip("Velocidad de subida y bajada de la viga (fracción del recorrido por segundo).")]
         [Min(0.1f)] public float beamLiftSpeed = 2.5f;

@@ -156,33 +156,34 @@ namespace LastDawn.Tests.PlayMode
         // ------------------------------------------------------------------------------- cooperación y rutas
 
         [UnityTest]
-        public IEnumerator Car_MovesOnlyWhenBothPush_AndOpensTheStreet()
+        public IEnumerator ToxicPools_DamageOnlyInSelectedHoles()
         {
             yield return LoadLevel();
-            var mech = Named<CoopDriveMechanism>("Automovil_Cooperativo");
-            var station = mech.GetComponentInChildren<Interactable>();
-            var x = station.transform.position.x;
-            PlaceAt(Alex, x - 0.6f, 0f);
-            PlaceAt(Eva, x + 0.4f, 0f);
-            yield return new WaitForSeconds(0.2f);
-            AlexIn.interactHeld = true;
+            var health = Alex.GetComponent<Health>();
+            PlaceAt(Alex, 35.5f, -1.6f);
             yield return new WaitForSeconds(1f);
-            Assert.AreEqual(0f, mech.Normalized, 0.001f, "uno solo no lo mueve");
-            EvaIn.interactHeld = true;
-            yield return Until(() => mech.IsComplete, 8f);
-            AlexIn.interactHeld = EvaIn.interactHeld = false;
-            Assert.IsTrue(mech.IsComplete, "los dos juntos lo desplazan");
-            var car = mech.GetComponentInChildren<DrivenMotion>().GetComponent<Collider2D>();
-            Assert.LessOrEqual(car.bounds.max.y, 0.15f, "queda en el socavón, a ras de la calle");
+            Assert.AreEqual(health.Max, health.Current, "el primer hueco no contiene residuos");
+            PlaceAt(Alex, 47.5f, -2f);
+            yield return new WaitForSeconds(1f);
+            Assert.Less(health.Current, health.Max, "el residuo del segundo hueco causa daño periódico");
+        }
+
+        [UnityTest]
+        public IEnumerator CollapsedBuilding_StreetPassageIsOpen()
+        {
+            yield return LoadLevel();
+            Assert.IsFalse(Object.FindObjectsByType<CoopDriveMechanism>(FindObjectsSortMode.None)
+                .Any(m => m.name == "Automovil_Cooperativo"));
+            PlaceAt(Alex, 156f, 0f);
+            PlaceAt(Eva, 157f, 0f);
             yield return WalkBothTo(172f, 8f);
-            Assert.GreaterOrEqual(Alex.transform.position.x, 172f, "la calle queda libre");
+            Assert.GreaterOrEqual(Alex.transform.position.x, 172f, "paso libre bajo el edificio");
         }
 
         [UnityTest]
         public IEnumerator Car_AlternativeRoute_OverTheCollapsedBuilding()
         {
             yield return LoadLevel();
-            var mech = Named<CoopDriveMechanism>("Automovil_Cooperativo");
             PlaceAt(Alex, 153.2f, 2.4f);
             PlaceAt(Eva, 151.5f, 0f);
             yield return new WaitForSeconds(0.3f);
@@ -192,7 +193,6 @@ namespace LastDawn.Tests.PlayMode
             yield return Until(() => Alex.transform.position.x > 173f, 8f);
             AlexIn.move = EvaIn.move = 0f;
             Assert.Greater(Alex.transform.position.x, 173f, "se rodea por encima del edificio derrumbado");
-            Assert.IsFalse(mech.IsComplete);
         }
 
         [UnityTest]
@@ -384,14 +384,7 @@ namespace LastDawn.Tests.PlayMode
         public IEnumerator Death_RestartsTheWholeLevel_EnemiesMechanismsAndBoss()
         {
             yield return LoadLevel();
-            // Cambios de estado: automóvil empujado, encuentro activado, Alfa despierto.
-            var mech = Named<CoopDriveMechanism>("Automovil_Cooperativo");
-            var x = mech.GetComponentInChildren<Interactable>().transform.position.x;
-            PlaceAt(Alex, x - 0.5f, 0f);
-            PlaceAt(Eva, x + 0.5f, 0f);
-            yield return new WaitForSeconds(0.2f);
-            yield return HoldCoop(AlexIn, EvaIn, 1.2f);
-            Assert.Greater(mech.Normalized, 0f);
+            // Cambios de estado: encuentro activado antes de reiniciar.
             Named<EnemyGroup>("S2_Encuentro_Slim1").Activate();
 
             Alex.GetComponent<Health>().Kill();
@@ -402,7 +395,6 @@ namespace LastDawn.Tests.PlayMode
             yield return null;
             yield return null;
             Assert.AreEqual("Nivel2_Ciudad", SceneManager.GetActiveScene().name);
-            Assert.AreEqual(0f, Named<CoopDriveMechanism>("Automovil_Cooperativo").Normalized, "el automóvil vuelve a su sitio");
             Assert.IsFalse(Named<EnemyGroup>("S2_Encuentro_Slim1").Activated, "los enemigos vuelven a estar sin aparecer");
             Assert.AreEqual(AlphaState.Dormant, Object.FindFirstObjectByType<AlphaBoss>().State, "Alfa vuelve a ser un cofre");
             var alex = GameObject.Find("Alex").GetComponent<Health>();

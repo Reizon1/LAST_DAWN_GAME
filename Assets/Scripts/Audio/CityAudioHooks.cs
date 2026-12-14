@@ -52,16 +52,15 @@ namespace LastDawn.Audio
             foreach (var m in FindObjectsByType<CoopDriveMechanism>(all, none))
             {
                 var mech = m;
-                var isRamp = mech.name.Contains("Rampa");
                 mech.PushingChanged += pushing =>
                 {
-                    if (pushing) AudioManager.StartLoop("mech_" + mech.GetInstanceID(), isRamp ? "metal_ramp" : "car_push");
+                    if (pushing) AudioManager.StartLoop("mech_" + mech.GetInstanceID(), "metal_ramp");
                     else AudioManager.StopLoop("mech_" + mech.GetInstanceID());
                 };
                 mech.Completed += () =>
                 {
                     AudioManager.Play("coop_complete");
-                    AudioManager.Play(isRamp ? "metal_ramp" : "debris_crash", mech.transform.position);
+                    AudioManager.Play("metal_ramp", mech.transform.position);
                     VfxSpawner.Play(VfxKind.Dust, mech.transform.position);
                 };
             }

@@ -19,6 +19,7 @@ namespace LastDawn.Hazards
         [SerializeField] float pebbleWidth = 2f;
         [SerializeField] float pebbleHeight = 1f;
         [SerializeField] string creakCue = "creak";
+        [SerializeField, Range(0f, 0.5f)] float idleCrackAlpha;
 
         Vector3 _origin;
         float _activeTime;
@@ -36,10 +37,17 @@ namespace LastDawn.Hazards
             pebbleHeight = height;
         }
 
+        public void SetIdleCrackAlpha(float alpha)
+        {
+            idleCrackAlpha = Mathf.Clamp(alpha, 0f, 0.5f);
+            if (cracks != null && !Active)
+                cracks.color = new Color(1f, 1f, 1f, idleCrackAlpha);
+        }
+
         void Awake()
         {
             if (shakeTarget != null) _origin = shakeTarget.localPosition;
-            if (cracks != null) cracks.color = new Color(1f, 1f, 1f, 0f);
+            if (cracks != null) cracks.color = new Color(1f, 1f, 1f, idleCrackAlpha);
         }
 
         public void SetActive(bool on)
@@ -49,19 +57,20 @@ namespace LastDawn.Hazards
             _activeTime = 0f;
             _nextCreak = 0f;
             if (!on && shakeTarget != null) shakeTarget.localPosition = _origin;
+            if (!on && cracks != null) cracks.color = new Color(1f, 1f, 1f, idleCrackAlpha);
         }
 
         /// <summary>Deja las grietas visibles aunque se apague el aviso (la estructura ya está dañada).</summary>
         public void KeepCracks(bool keep)
         {
-            if (cracks != null) cracks.color = new Color(1f, 1f, 1f, keep ? 1f : 0f);
+            if (cracks != null) cracks.color = new Color(1f, 1f, 1f, keep ? 1f : idleCrackAlpha);
         }
 
         void Update()
         {
             if (!Active) return;
             _activeTime += Time.deltaTime;
-            if (cracks != null) cracks.color = new Color(1f, 1f, 1f, Mathf.Clamp01(_activeTime / 0.5f));
+            if (cracks != null) cracks.color = new Color(1f, 1f, 1f, Mathf.Lerp(idleCrackAlpha, 1f, Mathf.Clamp01(_activeTime / 0.5f)));
             if (shakeTarget != null && config != null)
             {
                 var a = config.shakeAmplitude * Mathf.Clamp01(0.4f + _activeTime);

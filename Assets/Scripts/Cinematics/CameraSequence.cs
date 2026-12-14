@@ -173,16 +173,17 @@ namespace LastDawn.Cinematics
         /// <summary>Termina al instante (solo pruebas automáticas).</summary>
         public void FinishImmediatelyForTests()
         {
-            if (!IsPlaying) return;
-            StopAllCoroutines();
+            var wasPlaying = IsPlaying;
+            Played = true;
+            if (wasPlaying) StopAllCoroutines();
             var main = Camera.main;
             var ppc = main != null ? main.GetComponent<PixelPerfectCamera>() : null;
             if (ppc != null) ppc.enabled = true;
             if (sequenceCamera != null) sequenceCamera.Priority = 0;
             if (hideHud && hud != null) hud.SetActive(true);
-            Lock(false);
+            if (wasPlaying) Lock(false);
             IsPlaying = false;
-            Finished?.Invoke();
+            if (wasPlaying) Finished?.Invoke();
         }
     }
 }

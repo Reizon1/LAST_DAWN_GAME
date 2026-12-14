@@ -1,8 +1,10 @@
 using System.Collections.Generic;
+using System.IO;
 using LastDawn.Cinematics;
 using LastDawn.Hazards;
 using LastDawn.Interaction;
 using LastDawn.UI;
+using UnityEditor;
 using UnityEngine;
 using Ctx = LastDawn.EditorTools.Level2.Level2Builder.Context;
 
@@ -15,7 +17,7 @@ namespace LastDawn.EditorTools.Level2
         /// <summary>
         /// Sector 4 — Acceso a la autopista. Exploración tranquila, tres Slim juntos entre vehículos, dos Bat a distintas
         /// alturas, huecos en la carretera (abismos), un derrumbe peligroso y otro ambiental que bloquea el paso, la rampa
-        /// metálica cooperativa (alternativa: el túnel bajo el desnivel y los escalones de escombros), la revelación de la
+        /// metálica cooperativa (alternativa: el túnel bajo el desnivel y los escalones de escombros), la vista de la
         /// autopista y la rampa de concreto que sube a la carretera elevada.
         /// </summary>
         static void Sector4(Ctx c, Transform s)
@@ -26,7 +28,6 @@ namespace LastDawn.EditorTools.Level2
             var enemies = Sub(s, "Enemies");
             var hazards = Sub(s, "Hazards");
             var inter = Sub(s, "Ramp Interaction");
-            var cine = Sub(s, "Cinematics");
 
             CityKit.Ground(env, "Suelo_A", 356f, 404f, 0f, 8f, 0);
             CityKit.Ground(env, "Suelo_B", 407f, 411f, 0f, 8f, 2);
@@ -75,12 +76,6 @@ namespace LastDawn.EditorTools.Level2
             CityKit.Piece(env, "S1_FG_02", 460f, LedgeTop, CityKit.LayerNear, 2, false, new Color(0.75f, 0.62f, 0.6f));
             CityKit.Piece(env, "S1_FG_19", 465f, LedgeTop, CityKit.LayerNear, 3);
             CityKit.Piece(env, "S1_FG_11", 468.5f, LedgeTop, CityKit.LayerProps, -3);
-            Sequence(c, cine, "Revelacion_Autopista", 461f, 466f, LedgeTop - 1f, LedgeTop + 6f, true, new[]
-            {
-                Shot(463.5f, LedgeTop + 4.2f, Level2Builder.OrthoSize, 0.8f, 0.6f),
-                Shot(505f, 11f, 8.5f, 3.2f, 2.6f),
-                Shot(470f, LedgeTop + 4.2f, Level2Builder.OrthoSize, 2.2f, 0.2f),
-            }, "AUTOPISTA DESTRUIDA");
 
             // Rampa de concreto hacia la autopista elevada (y = 7).
             CityKit.Solid(plat, "Rampa_Concreto_1", 472f, 3f, 474.6f, 4.8f);
@@ -103,10 +98,42 @@ namespace LastDawn.EditorTools.Level2
             box.offset = new Vector2(0f, size.y * 0.5f);
             var marker = CityKit.Fill(parent, name + "_Marca", x - size.x * 0.5f, floorY, x + size.x * 0.5f, floorY + 0.12f,
                 new Color(1f, 0.3f, 0.2f, 0.8f), "Effects", 0);
+            marker.sprite = EnsureLandingMarkSprite();
+            marker.size = new Vector2(size.x + 0.35f, 0.28f);
+            marker.transform.position = new Vector3(x, floorY + 0.14f, 0f);
             var warning = Warning(c, go.transform, null, new Vector2(x, startY + size.y * 0.6f), new Vector2(size.x + 1f, 1.2f), size.x + 1f, 0.2f);
             var debris = go.AddComponent<FallingDebris>();
             debris.Configure(c.Hazards, dangerous, triggerX, floorY, size, marker, box, warning, c.Impulse);
             return debris;
+        }
+
+        public static Sprite EnsureLandingMarkSprite()
+        {
+            const string path = "Assets/Art/Nivel2_Ciudad/FX/FX_Marca_Derrumbe.png";
+            var sprite = AssetDatabase.LoadAssetAtPath<Sprite>(path);
+            if (sprite != null) return sprite;
+            var texture = new Texture2D(64, 16, TextureFormat.RGBA32, false);
+            var pixels = new Color32[64 * 16];
+            for (var y = 0; y < 16; y++)
+            for (var x = 0; x < 64; x++)
+            {
+                var stripe = (x + y * 2) % 22 < 10;
+                var worn = (x * 17 + y * 13) % 29 == 0;
+                pixels[y * 64 + x] = stripe ? new Color32(255, 255, 255, worn ? (byte)90 : (byte)255) : new Color32(0, 0, 0, 0);
+            }
+            texture.SetPixels32(pixels);
+            texture.Apply();
+            File.WriteAllBytes(path, texture.EncodeToPNG());
+            Object.DestroyImmediate(texture);
+            AssetDatabase.ImportAsset(path);
+            var importer = (TextureImporter)AssetImporter.GetAtPath(path);
+            importer.textureType = TextureImporterType.Sprite;
+            importer.spritePixelsPerUnit = 32f;
+            importer.filterMode = FilterMode.Point;
+            importer.textureCompression = TextureImporterCompression.Uncompressed;
+            importer.mipmapEnabled = false;
+            importer.SaveAndReimport();
+            return AssetDatabase.LoadAssetAtPath<Sprite>(path);
         }
 
         /// <summary>Rampa metálica abatible: bisagra en el borde del desnivel; los dos juntos la bajan hasta apoyarla en la calle.</summary>
@@ -155,7 +182,6 @@ namespace LastDawn.EditorTools.Level2
             var obs = Sub(s, "Obstacles");
             var enemies = Sub(s, "Enemies");
             var hazards = Sub(s, "Collapse Systems");
-            var cine = Sub(s, "Cinematics");
             const float y = CityLayout.DeckY;
 
             void Deck(string name, float x0, float x1, float top = y, int seed = 0)
@@ -212,13 +238,7 @@ namespace LastDawn.EditorTools.Level2
             Debris(c, hazards, "Barrera_Se_Desprende", 572f, y + 5f, y, 569f, true, "S1_PG_29", new Vector2(1.5f, 0.9f));
             BurningBarrel(env, 553f, y);
 
-            // Gran derrumbe final: la cámara muestra la autopista debilitándose y los tramos caen detrás de los protagonistas.
-            var seq = Sequence(c, cine, "Gran_Derrumbe", 582f, 586f, y - 1f, y + 6f, true, new[]
-            {
-                Shot(572f, y + 2.6f, 7.5f, 1.4f, 1.2f),
-                Shot(603f, y + 0.5f, 7.5f, 1.8f, 1.2f),
-                Shot(588f, y + 3.4f, Level2Builder.OrthoSize, 1.2f, 0.1f),
-            });
+            // El gran derrumbe comienza al llegar a la zona, sin interrumpir la cámara de juego.
             var segments = new List<CollapseChase.Segment>();
             var bounds = new[] { (579.5f, 586f), (586f, 590f), (590f, 594f), (594f, 598f) };
             for (var i = 0; i < bounds.Length; i++)
@@ -249,7 +269,7 @@ namespace LastDawn.EditorTools.Level2
             var silhouette = AlphaSilhouette(env, 612f, 1.2f);
             var chase = new GameObject("Gran_Derrumbe_Autopista").AddComponent<CollapseChase>();
             chase.transform.SetParent(hazards, false);
-            chase.Configure(c.Hazards, float.PositiveInfinity, segments, c.Impulse, silhouette, seq);
+            chase.Configure(c.Hazards, 584f, segments, c.Impulse, silhouette);
             CityKit.Piece(env, "S3_PG_45", 597f, y - 0.8f, CityKit.LayerProps, 3);
         }
 

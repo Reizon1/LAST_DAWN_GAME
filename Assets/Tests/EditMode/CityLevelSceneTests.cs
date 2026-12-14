@@ -80,7 +80,9 @@ namespace LastDawn.Tests.EditMode
         public void CoopMechanisms_AreConfigured_AndHaveIndividualAlternatives()
         {
             var mechanisms = All<CoopDriveMechanism>().ToList();
-            CollectionAssert.AreEquivalent(new[] { "Automovil_Cooperativo", "Rampa_Metalica" }, mechanisms.Select(m => m.name));
+            CollectionAssert.AreEquivalent(new[] { "Rampa_Metalica" }, mechanisms.Select(m => m.name));
+            Assert.AreEqual(3, All<ToxicPool>().Count(), "solo tres socavones contienen residuos tóxicos");
+            Assert.IsNotNull(Sector(2).Find("Edificio_Derrumbado/Fondo_Edificio_Derrumbado"));
             foreach (var m in mechanisms) Assert.IsNotNull(m.GetComponentInChildren<Interactable>(true), m.name);
             Assert.AreEqual(1, All<BoostSupport>().Count(), "sector 1: ayudar a subir");
             var beam = All<BeamGate>().Single();
@@ -106,12 +108,12 @@ namespace LastDawn.Tests.EditMode
         }
 
         [Test]
-        public void Cinematics_CoverTheDocumentedMoments()
+        public void Cinematics_OnlyArrivalControlsTheCameraDuringTraversal()
         {
             var names = All<CameraSequence>().Select(s => s.name).ToList();
-            foreach (var n in new[] { "Panoramica_Avenida", "Panoramica_Autopista_Techo", "Revelacion_Autopista", "Gran_Derrumbe" })
-                Assert.Contains(n, names);
+            CollectionAssert.AreEquivalent(new[] { "Cinematica_Superficie" }, names);
             Assert.AreEqual(1, All<SurfaceArrival>().Count(), "llegada a la superficie");
+            Assert.AreEqual(1, All<BossEncounter>().Count(), "cierre con Alfa");
         }
 
         [Test]
@@ -121,6 +123,77 @@ namespace LastDawn.Tests.EditMode
             var renderers = level.GetComponentsInChildren<SpriteRenderer>(true);
             foreach (var r in renderers) Assert.IsNotNull(r.sprite, r.name);
             Assert.Greater(renderers.Count(r => AssetDatabase.GetAssetPath(r.sprite).StartsWith(CityArt.Pieces)), 200);
+        }
+
+        [Test]
+        public void CityBackground_UsesCleanPlateAndAnchoredSmoke()
+        {
+            Assert.IsTrue(_scene.GetRootGameObjects().First(g => g.name == "UI_Nivel2").activeSelf,
+                "el fundido y el título inicial necesitan el Canvas activo");
+            var level = _scene.GetRootGameObjects().First(g => g.name == "Level").transform;
+            var far = level.Find("Backdrop/FarBackground_Atardecer").GetComponent<SpriteRenderer>();
+            Assert.AreEqual("BG_Ciudad_Atardecer_SinHumo", far.sprite.name);
+            var emitters = far.GetComponentsInChildren<ParticleSystem>(true);
+            Assert.AreEqual(9, emitters.Length);
+            foreach (var emitter in emitters)
+            {
+                Assert.IsTrue(emitter.main.loop, emitter.name);
+                Assert.LessOrEqual(emitter.main.maxParticles, 14, emitter.name);
+                var velocity = emitter.velocityOverLifetime;
+                Assert.AreEqual(velocity.x.mode, velocity.y.mode, emitter.name);
+                Assert.AreEqual(velocity.x.mode, velocity.z.mode, emitter.name);
+                var renderer = emitter.GetComponent<ParticleSystemRenderer>();
+                Assert.IsNotNull(renderer.sharedMaterial, emitter.name);
+                Assert.AreEqual("FX_Humo_Ciudad", renderer.sharedMaterial.mainTexture.name, emitter.name);
+                Assert.AreEqual(CityKit.LayerMid, renderer.sortingLayerName, emitter.name);
+            }
+        }
+
+        [Test]
+        public void ToxicPools_UseOrganicArtAndVisibleLedgeWarnings()
+        {
+            foreach (var pool in All<ToxicPool>())
+            {
+                var visual = pool.transform.Find("Liquido_Organico");
+                Assert.IsNotNull(visual, pool.name);
+                Assert.IsNotNull(visual.GetComponent<SpriteRenderer>().sprite, pool.name);
+                Assert.IsNull(pool.transform.Find("Superficie"), pool.name);
+                foreach (var edge in new[] { "Mancha_Borde_Izquierdo", "Mancha_Borde_Derecho" })
+                {
+                    var mark = pool.transform.Find(edge);
+                    Assert.IsNotNull(mark, pool.name + "/" + edge);
+                    Assert.That(mark.position.y, Is.GreaterThanOrEqualTo(0f), pool.name);
+                }
+            }
+            var building = Sector(2).Find("Edificio_Derrumbado");
+            Assert.IsNotNull(building.Find("Apoyo_Fachada"));
+            Assert.IsNotNull(building.Find("Escombros_Umbral"));
+            var wide = All<ToxicPool>().Single(p => p.Width > 8f);
+            var vapor = wide.transform.Find("Vapor_Visible_Desde_Borde").GetComponent<ParticleSystem>();
+            Assert.LessOrEqual(vapor.main.maxParticles, 16);
+            Assert.IsNotNull(vapor.GetComponent<ParticleSystemRenderer>().sharedMaterial);
+        }
+
+        [Test]
+        public void StreetPacingAndCollapseCues_ArePresentBeforeActivation()
+        {
+            var third = Sector(1).Find("Enemies/S2_Encuentro_Slim3").GetComponent<EnemyGroup>();
+            Assert.That(third.transform.position.x, Is.EqualTo(156.5f).Within(0.01f));
+            Assert.That(third.Members[0].transform.position.x, Is.EqualTo(160f).Within(0.01f));
+            foreach (var platform in All<WeightCollapsePlatform>())
+            {
+                var warning = platform.GetComponent<StructureWarning>();
+                Assert.IsNotNull(warning, platform.name);
+                var so = new SerializedObject(warning);
+                Assert.That(so.FindProperty("idleCrackAlpha").floatValue, Is.GreaterThan(0.1f), platform.name);
+            }
+            foreach (var debris in All<FallingDebris>())
+            {
+                var so = new SerializedObject(debris);
+                var marker = (SpriteRenderer)so.FindProperty("groundMarker").objectReferenceValue;
+                Assert.IsNotNull(marker, debris.name);
+                Assert.AreEqual("FX_Marca_Derrumbe", marker.sprite.name, debris.name);
+            }
         }
 
         [Test]

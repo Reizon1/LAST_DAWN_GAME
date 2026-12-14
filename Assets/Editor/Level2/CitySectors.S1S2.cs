@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using LastDawn.Interaction;
 using UnityEngine;
 using Ctx = LastDawn.EditorTools.Level2.Level2Builder.Context;
@@ -41,6 +40,7 @@ namespace LastDawn.EditorTools.Level2
             CityKit.Ground(env, "Suelo_B", 37f, 46f, 0f, 8f, 1);
             CityKit.Ground(env, "Hueco2_Fondo", 46f, 49f, -2f, 6f, 3);
             CityKit.Ground(env, "Suelo_C", 49f, 80f, 0f, 8f, 4);
+            AddToxicPool(Sub(s, "Hazards"), "Residuo_Hueco2", 46f, 49f, -2f);
 
             // Tramo 2: vehículos abandonados y escombros.
             CityKit.Obstacle(obs, "S1_FG_01", 12f, 0f, new Vector2(3.5f, 1.05f));
@@ -106,9 +106,8 @@ namespace LastDawn.EditorTools.Level2
         }
 
         /// <summary>
-        /// Sector 2 — Calles abandonadas. Tres Slim separados, un Bat colgado en las alturas, plataformas sobre un socavón
-        /// y el automóvil que bloquea la calle bajo un edificio derrumbado: empujándolo los dos cae al socavón y deja el
-        /// paso libre; la ruta individual va por encima del edificio derrumbado. Termina con la panorámica de la avenida.
+        /// Sector 2 — Calles abandonadas. Tres Slim separados, un Bat colgado en las alturas, plataformas sobre socavones
+        /// y un edificio derrumbado con un paso libre bajo el techo. La ruta superior sigue siendo opcional.
         /// </summary>
         static void Sector2(Ctx c, Transform s)
         {
@@ -117,7 +116,6 @@ namespace LastDawn.EditorTools.Level2
             var obs = Sub(s, "Obstacles");
             var enemies = Sub(s, "Enemies");
             var inter = Sub(s, "Interactions");
-            var cine = Sub(s, "Cinematics");
 
             CityKit.Ground(env, "Suelo_A", 80f, 116f, 0f, 8f, 1);
             CityKit.Ground(env, "Bache_Fondo", 116f, 119f, -1.5f, 6.5f, 2);
@@ -126,11 +124,12 @@ namespace LastDawn.EditorTools.Level2
             CityKit.Ground(env, "Suelo_C", 151f, 166f, 0f, 8f, 4);
             CityKit.Ground(env, "Socavon2_Fondo", 166f, 170f, -1.4f, 6.6f, 1);
             CityKit.Ground(env, "Suelo_D", 170f, 182f, 0f, 8f, 2);
+            AddToxicPool(Sub(s, "Hazards"), "Residuo_Socavon1", 145f, 151f, -2.2f);
 
-            // Tramo 2: tres Slim separados. Tramo 3: un Bat colgado bajo un balcón.
+            // Dos encuentros en la calle, Bat y socavón químico; el tercer Slim espera después del socavón.
             Encounter(enemies, "S2_Encuentro_Slim1", 90f, Slime(c, enemies, 97f));
             Encounter(enemies, "S2_Encuentro_Slim2", 106f, Slime(c, enemies, 113f));
-            Encounter(enemies, "S2_Encuentro_Slim3", 121f, Slime(c, enemies, 128.5f));
+            Encounter(enemies, "S2_Encuentro_Slim3", 156f, Slime(c, enemies, 160f));
             CityKit.PieceTop(env, "S2_PG_21", 139.5f, 6.2f, CityKit.LayerProps, -1);
             Encounter(enemies, "S2_Encuentro_Bat", 130f, Bat(c, enemies, 139.5f, 4.35f));
 
@@ -148,7 +147,7 @@ namespace LastDawn.EditorTools.Level2
             CityKit.Obstacle(obs, "S2_PG_77", 149.8f, -2.2f, new Vector2(1f, 0.6f));
             CityKit.Platform(plat, "S2_PG_20", 153.2f, 2.4f);
 
-            // Tramo 5: el edificio derrumbado hace de techo bajo (2,2 u) y el automóvil tapa el paso.
+            // Tramo 5: techo bajo (2,2 u) con paso libre; la ruta superior sigue disponible.
             const float roofX0 = 156f, roofX1 = 171f, roofBottom = 2.2f, roofTop = 3.6f;
             CityKit.Solid(plat, "Edificio_Derrumbado", roofX0, roofBottom, roofX1, roofTop);
             CityKit.Fill(plat, "Edificio_Derrumbado_Interior", roofX0, roofBottom, roofX1, roofTop, CityKit.InteriorWall, CityKit.LayerProps, -1);
@@ -157,7 +156,6 @@ namespace LastDawn.EditorTools.Level2
                 CityKit.Piece(plat, piece, x, roofTop - 0.25f, CityKit.LayerProps, 2);
             CityKit.Piece(plat, "S2_PG_35", 155.2f, 0f, CityKit.LayerNear, 4);
             CityKit.Piece(plat, "S3_PG_45", 163.5f, roofBottom - 0.6f, CityKit.LayerProps, 3, true);
-            Car(c, inter, 163.5f, 166f, 170f);
 
             // Tramo 6: exploración final.
             CityKit.Obstacle(obs, "S2_PG_36", 174.5f, 0f, new Vector2(2.4f, 0.6f));
@@ -179,30 +177,7 @@ namespace LastDawn.EditorTools.Level2
             CityKit.Piece(env, "S1_FG_29", 136f, -0.4f, CityKit.LayerFront, 0, false, new Color(0.5f, 0.4f, 0.38f));
             BurningBarrel(env, 126.5f, 0f);
 
-            // Tramo 7: salida a una avenida amplia y panorámica de la ciudad.
-            Sequence(c, cine, "Panoramica_Avenida", 176f, 182f, -2f, 10f, true, new[]
-            {
-                Shot(199f, 8.5f, 8f, 2.6f, 2.4f),
-                Shot(186f, 4.2f, Level2Builder.OrthoSize, 1.8f, 0.2f),
-            }, "DISTRITO DESTRUIDO");
         }
 
-        /// <summary>Automóvil cooperativo: empujado por los dos avanza y cae al socavón, quedando a ras de la calle.</summary>
-        static void Car(Ctx c, Transform parent, float x, float pitX0, float pitX1)
-        {
-            var root = new GameObject("Automovil_Cooperativo");
-            root.transform.SetParent(parent, false);
-            var car = CityKit.Obstacle(root.transform, "S2_PG_39", x, 0f, new Vector2(3.8f, 1.3f), CityKit.LayerProps, 4, false, "Automovil");
-            var body = car.gameObject.AddComponent<Rigidbody2D>();
-            body.bodyType = RigidbodyType2D.Kinematic;
-            var motion = car.gameObject.AddComponent<DrivenMotion>();
-            var pitCenter = (pitX0 + pitX1) * 0.5f;
-            motion.Configure(new[] { Vector2.zero, new Vector2(pitCenter - x, 0f), new Vector2(pitCenter - x, -1.3f) }, 0f, 0f);
-            // Los dos empujan desde detrás (a la izquierda) del automóvil.
-            var station = Station(car.transform, "Empujar_Automovil", x - 3.2f, 0f, 2.8f, 1.9f);
-            var mech = root.AddComponent<CoopDriveMechanism>();
-            mech.Configure(new List<Interactable> { station }, motion, c.Mechanisms.carPushDuration, true);
-            Builders.CoopBuilder.ProgressBar(root.transform, mech, new Vector3(x - 1.5f, 1.85f, 0f), 2f);
-        }
     }
 }

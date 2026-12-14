@@ -6,5 +6,6 @@ namespace LastDawn.Core
         public const string MainMenu = "MainMenu";
         public const string Level1 = "Nivel1_Bunker";
         public const string Level2 = "Nivel2_Ciudad";
+        public const string Level3 = "Nivel3_BosqueMuerto";
     }
 }

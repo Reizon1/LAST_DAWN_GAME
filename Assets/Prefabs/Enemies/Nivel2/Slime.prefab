@@ -155,6 +155,7 @@ MonoBehaviour:
   sprite: {fileID: 277863485953428977}
   hurtColor: {r: 1, g: 0.4, b: 0.4, a: 1}
   windupColor: {r: 1, g: 0.85, b: 0.4, a: 1}
+  preserveSpriteColors: 0
 --- !u!114 &7274664799352987072
 MonoBehaviour:
   m_ObjectHideFlags: 0

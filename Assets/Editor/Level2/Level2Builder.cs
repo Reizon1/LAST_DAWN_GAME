@@ -189,8 +189,8 @@ namespace LastDawn.EditorTools.Level2
             var seq = go.AddComponent<CameraSequence>();
             seq.Configure(cam, new[]
             {
-                new CameraSequence.Shot { position = new Vector2(16f, 7.5f), orthoSize = 7.5f, moveTime = 3.2f, holdTime = 1.8f },
-                new CameraSequence.Shot { position = new Vector2(CityLayout.AlexSpawnX + 7f, 4.2f), orthoSize = OrthoSize, moveTime = 2.2f, holdTime = 0.2f },
+                new CameraSequence.Shot { position = new Vector2(16f, 7.5f), orthoSize = 7.5f, moveTime = 1.9f, holdTime = 0.8f },
+                new CameraSequence.Shot { position = new Vector2(CityLayout.AlexSpawnX + 7f, 4.2f), orthoSize = OrthoSize, moveTime = 1.1f, holdTime = 0.1f },
             }, null, false, ctx.Hud);
             go.AddComponent<SurfaceArrival>().Configure(seq, ctx.UI.Fader, ctx.UI.Title);
         }

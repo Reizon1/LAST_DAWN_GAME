@@ -111,7 +111,7 @@ namespace LastDawn.Cinematics
             if (title != null) title.Show(ClosingTitle, 1.2f);
             if (completion != null) completion.Complete();
             yield return new WaitForSeconds(titleTime);
-            SceneManager.LoadScene(SceneNames.MainMenu);
+            SceneManager.LoadScene(SceneNames.Level3);
         }
 
         void Lock(bool value)

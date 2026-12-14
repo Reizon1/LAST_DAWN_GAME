@@ -1,0 +1,805 @@
+fileFormatVersion: 2
+guid: fe710e8541cd23a48b3b431c67edfd1c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6386306295681125613
+    second: FX_Humo_Ciudad_0
+  - first:
+      213: -4932260929225478742
+    second: FX_Humo_Ciudad_1
+  - first:
+      213: 256881019361901593
+    second: FX_Humo_Ciudad_2
+  - first:
+      213: -7145290739252528262
+    second: FX_Humo_Ciudad_3
+  - first:
+      213: -830025287211048065
+    second: FX_Humo_Ciudad_4
+  - first:
+      213: -7059688241612946070
+    second: FX_Humo_Ciudad_5
+  - first:
+      213: 1147464975296330586
+    second: FX_Humo_Ciudad_6
+  - first:
+      213: 871697887833952312
+    second: FX_Humo_Ciudad_7
+  - first:
+      213: 9017172318718154988
+    second: FX_Humo_Ciudad_8
+  - first:
+      213: 4788258863974300386
+    second: FX_Humo_Ciudad_9
+  - first:
+      213: -5418089926841113172
+    second: FX_Humo_Ciudad_10
+  - first:
+      213: 6277700366230653819
+    second: FX_Humo_Ciudad_11
+  - first:
+      213: 7661948527816355057
+    second: FX_Humo_Ciudad_12
+  - first:
+      213: 8580791535894215812
+    second: FX_Humo_Ciudad_13
+  - first:
+      213: 8655132869231349986
+    second: FX_Humo_Ciudad_14
+  - first:
+      213: 3237909295543016066
+    second: FX_Humo_Ciudad_15
+  - first:
+      213: 7701959303548019215
+    second: FX_Humo_Ciudad_16
+  - first:
+      213: 6288000897911226938
+    second: FX_Humo_Ciudad_17
+  - first:
+      213: -3517408585356248908
+    second: FX_Humo_Ciudad_18
+  - first:
+      213: 2965342522945362962
+    second: FX_Humo_Ciudad_19
+  - first:
+      213: -6432158181331275760
+    second: FX_Humo_Ciudad_20
+  - first:
+      213: 7964045616458837116
+    second: FX_Humo_Ciudad_21
+  - first:
+      213: -674540070896051756
+    second: FX_Humo_Ciudad_22
+  - first:
+      213: -829456447216409435
+    second: FX_Humo_Ciudad_23
+  - first:
+      213: -7243058454839028316
+    second: FX_Humo_Ciudad_24
+  - first:
+      213: -2300136287507013806
+    second: FX_Humo_Ciudad_25
+  - first:
+      213: -4671899604140375770
+    second: FX_Humo_Ciudad_26
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 0
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: FX_Humo_Ciudad_0
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 0
+        width: 951
+        height: 1281
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 313f51b92484f57a0800000000000000
+      internalID: -6386306295681125613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Humo_Ciudad_1
+      rect:
+        serializedVersion: 2
+        x: 777
+        y: 1265
+        width: 37
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aad2afd21d61d8bb0800000000000000
+      internalID: -4932260929225478742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Humo_Ciudad_2
+      rect:
+        serializedVersion: 2
+        x: 866
+        y: 1040
+        width: 254
+        height: 233
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91c3b941def909300800000000000000
+      internalID: 256881019361901593
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Humo_Ciudad_3
+      rect:
+        serializedVersion: 2
+        x: 583
+        y: 1224
+        width: 6
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7bf6f51ee3d6dc90800000000000000
+      internalID: -7145290739252528262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Humo_Ciudad_4
+      rect:
+        serializedVersion: 2
+        x: 266
+        y: 965
+        width: 121
+        height: 148
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f73a13126682b74f0800000000000000
+      internalID: -830025287211048065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Humo_Ciudad_5
+      rect:
+        serializedVersion: 2
+        x: 939
+        y: 1053
+        width: 21
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6588a5b2f2f60e90800000000000000
+      internalID: -7059688241612946070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Humo_Ciudad_6
+      rect:
+        serializedVersion: 2
+        x: 987
+        y: 1000
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5b7db4c05d9cef00800000000000000
+      internalID: 1147464975296330586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Humo_Ciudad_7
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 912
+        width: 230
+        height: 81
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8301dcb4c94e81c00800000000000000
+      internalID: 871697887833952312
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Humo_Ciudad_8
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 975
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce85ea7e27e632d70800000000000000
+      internalID: 9017172318718154988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Humo_Ciudad_9
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 937
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2eabdc74110537240800000000000000
+      internalID: 4788258863974300386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Humo_Ciudad_10
+      rect:
+        serializedVersion: 2
+        x: 218
+        y: 860
+        width: 17
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca56385fae31fc4b0800000000000000
+      internalID: -5418089926841113172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Humo_Ciudad_11
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 900
+        width: 4
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7b848fe83fde1750800000000000000
+      internalID: 6277700366230653819
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Humo_Ciudad_12
+      rect:
+        serializedVersion: 2
+        x: 236
+        y: 862
+        width: 44
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1fc22df5795b45a60800000000000000
+      internalID: 7661948527816355057
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Humo_Ciudad_13
+      rect:
+        serializedVersion: 2
+        x: 242
+        y: 848
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48c37ac5078151770800000000000000
+      internalID: 8580791535894215812
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Humo_Ciudad_14
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 604
+        width: 113
+        height: 221
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e0975adc753d1870800000000000000
+      internalID: 8655132869231349986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Humo_Ciudad_15
+      rect:
+        serializedVersion: 2
+        x: 216
+        y: 576
+        width: 25
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28ad6cf595d5fec20800000000000000
+      internalID: 3237909295543016066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Humo_Ciudad_16
+      rect:
+        serializedVersion: 2
+        x: 892
+        y: 591
+        width: 46
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f02ae7a0e2bd2ea60800000000000000
+      internalID: 7701959303548019215
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Humo_Ciudad_17
+      rect:
+        serializedVersion: 2
+        x: 906
+        y: 638
+        width: 38
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a32065b5087734750800000000000000
+      internalID: 6288000897911226938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Humo_Ciudad_18
+      rect:
+        serializedVersion: 2
+        x: 957
+        y: 673
+        width: 5
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b87ee31787af2fc0800000000000000
+      internalID: -3517408585356248908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Humo_Ciudad_19
+      rect:
+        serializedVersion: 2
+        x: 963
+        y: 667
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21cd4854053072920800000000000000
+      internalID: 2965342522945362962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Humo_Ciudad_20
+      rect:
+        serializedVersion: 2
+        x: 973
+        y: 738
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01070ae86326cb6a0800000000000000
+      internalID: -6432158181331275760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Humo_Ciudad_21
+      rect:
+        serializedVersion: 2
+        x: 243
+        y: 540
+        width: 16
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7c2908fa49f58e60800000000000000
+      internalID: 7964045616458837116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Humo_Ciudad_22
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 535
+        width: 5
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d9597f116d83a6f0800000000000000
+      internalID: -674540070896051756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Humo_Ciudad_23
+      rect:
+        serializedVersion: 2
+        x: 270
+        y: 508
+        width: 27
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a4220381cd2d74f0800000000000000
+      internalID: -829456447216409435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Humo_Ciudad_24
+      rect:
+        serializedVersion: 2
+        x: 259
+        y: 350
+        width: 100
+        height: 123
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a51eefe5bc7b7b90800000000000000
+      internalID: -7243058454839028316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Humo_Ciudad_25
+      rect:
+        serializedVersion: 2
+        x: 989
+        y: 263
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25f9820bb364410e0800000000000000
+      internalID: -2300136287507013806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Humo_Ciudad_26
+      rect:
+        serializedVersion: 2
+        x: 359
+        y: 96
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 621cce410141a2fb0800000000000000
+      internalID: -4671899604140375770
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable: {}
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

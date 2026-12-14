@@ -1,4 +1,5 @@
 using LastDawn.Environment;
+using UnityEditor;
 using UnityEngine;
 
 namespace LastDawn.EditorTools.Level2
@@ -22,10 +23,11 @@ namespace LastDawn.EditorTools.Level2
             var anchorY = 4f;
 
             // Far Background: tira repetida que siempre cubre la vista.
-            var far = CityArt.Layer("BG_Ciudad_Atardecer");
+            var far = CityArt.Layer("BG_Ciudad_Atardecer_SinHumo");
             var farW = far.bounds.size.x;
-            CityKit.BackdropStrip(root, "FarBackground_Atardecer", far, 10f, 5.6f, Mathf.Ceil(24f / farW + 2f) * farW,
+            var farRenderer = CityKit.BackdropStrip(root, "FarBackground_Atardecer", far, 10f, 5.6f, Mathf.Ceil(24f / farW + 2f) * farW,
                 CityKit.LayerFar, 0, FarFactor, 0.85f, new Vector2(10f, anchorY), null, true);
+            AddAnimatedSmoke(farRenderer);
 
             // Siluetas lejanas de edificios (todo el nivel).
             var sky = CityArt.Layer("MG_Siluetas_S1");
@@ -101,6 +103,90 @@ namespace LastDawn.EditorTools.Level2
             sr.sortingLayerName = layer;
             go.AddComponent<ParallaxLayer>().Configure(factor, factor, false, new Vector2(0f, 4f), true);
             go.AddComponent<FogLayer>().Configure(color, opacity, speed, 0.25f);
+        }
+
+        const string SmokeMaterialPath = "Assets/Art/Nivel2_Ciudad/FX/Mat_Humo_Ciudad.mat";
+        const string SmokeTexturePath = "Assets/Art/Nivel2_Ciudad/FX/FX_Humo_Ciudad.png";
+
+        /// <summary>Emisores anclados al panorama repetido: cada columna nace del mismo techo al mover la cámara.</summary>
+        public static int AddAnimatedSmoke(SpriteRenderer farRenderer)
+        {
+            var source = AssetDatabase.LoadAssetAtPath<Texture2D>(SmokeTexturePath);
+            if (farRenderer == null || farRenderer.sprite == null || source == null) return 0;
+            var material = AssetDatabase.LoadAssetAtPath<Material>(SmokeMaterialPath);
+            if (material == null)
+            {
+                material = new Material(Shader.Find("Sprites/Default")) { mainTexture = source };
+                AssetDatabase.CreateAsset(material, SmokeMaterialPath);
+            }
+            else if (material.mainTexture != source)
+            {
+                material.mainTexture = source;
+                EditorUtility.SetDirty(material);
+            }
+
+            var tileWidth = farRenderer.sprite.bounds.size.x;
+            var tileCount = Mathf.CeilToInt(farRenderer.size.x / tileWidth);
+            var count = 0;
+            for (var tile = 0; tile < tileCount; tile++)
+            {
+                var left = -farRenderer.size.x * 0.5f + tile * tileWidth;
+                var sources = new[] { (0.20f, 1.05f), (0.44f, 1.1f), (0.80f, 0.05f) };
+                for (var i = 0; i < sources.Length; i++)
+                {
+                    var (relativeX, localY) = sources[i];
+                    var go = new GameObject($"Humo_{tile + 1}_{i + 1}");
+                    go.transform.SetParent(farRenderer.transform, false);
+                    go.transform.localPosition = new Vector3(left + relativeX * tileWidth, localY, 0f);
+                    var particles = go.AddComponent<ParticleSystem>();
+                    var main = particles.main;
+                    main.loop = true;
+                    main.prewarm = true;
+                    main.duration = 10f;
+                    main.startLifetime = new ParticleSystem.MinMaxCurve(8f, 11f);
+                    main.startSpeed = 0f;
+                    main.startSize3D = true;
+                    main.startSizeX = new ParticleSystem.MinMaxCurve(2.2f, 2.8f);
+                    main.startSizeY = new ParticleSystem.MinMaxCurve(2.5f, 3.2f);
+                    main.startSizeZ = 0.1f;
+                    main.startColor = new Color(0.7f, 0.62f, 0.68f, 0.65f);
+                    main.startRotation = new ParticleSystem.MinMaxCurve(-0.08f, 0.08f);
+                    main.maxParticles = 8;
+                    main.simulationSpace = ParticleSystemSimulationSpace.Local;
+
+                    var emission = particles.emission;
+                    emission.rateOverTime = 0.42f;
+                    var shape = particles.shape;
+                    shape.shapeType = ParticleSystemShapeType.Circle;
+                    shape.radius = 0.06f;
+                    var velocity = particles.velocityOverLifetime;
+                    velocity.enabled = true;
+                    velocity.space = ParticleSystemSimulationSpace.Local;
+                    velocity.x = new ParticleSystem.MinMaxCurve(0.04f, 0.1f);
+                    velocity.y = new ParticleSystem.MinMaxCurve(0.17f, 0.27f);
+                    velocity.z = new ParticleSystem.MinMaxCurve(0f, 0f);
+
+                    var size = particles.sizeOverLifetime;
+                    size.enabled = true;
+                    size.size = new ParticleSystem.MinMaxCurve(1f, new AnimationCurve(
+                        new Keyframe(0f, 0.7f), new Keyframe(0.55f, 0.9f), new Keyframe(1f, 1.15f)));
+                    var color = particles.colorOverLifetime;
+                    color.enabled = true;
+                    var gradient = new Gradient();
+                    gradient.SetKeys(
+                        new[] { new GradientColorKey(Color.white, 0f), new GradientColorKey(Color.white, 1f) },
+                        new[] { new GradientAlphaKey(0f, 0f), new GradientAlphaKey(0.85f, 0.18f),
+                            new GradientAlphaKey(0.65f, 0.65f), new GradientAlphaKey(0f, 1f) });
+                    color.color = gradient;
+
+                    var renderer = go.GetComponent<ParticleSystemRenderer>();
+                    renderer.sharedMaterial = material;
+                    renderer.sortingLayerName = CityKit.LayerMid;
+                    renderer.sortingOrder = 1;
+                    count++;
+                }
+            }
+            return count;
         }
     }
 }

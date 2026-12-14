@@ -46,7 +46,9 @@ namespace LastDawn.EditorTools.Level2
         /// <summary>Capas de fondo: (archivo, PPU). El Far Background cubre la vista (743 px ≈ 12 u).</summary>
         static readonly Dictionary<string, float> LayerPPU = new Dictionary<string, float>
         {
-            { "BG_Ciudad_Atardecer", 62f }, { "MG_Siluetas_S1", 62f }, { "MG_Calles_S2", 70f },
+            { "BG_Ciudad_Atardecer", 62f }, { "BG_Ciudad_Atardecer_SinHumo", 62f },
+            { "MG_Siluetas_S1", 62f }, { "MG_Calles_S2", 70f },
+            { "BG_Edificio_Derrumbado", 52f },
         };
 
         /// <summary>Enemigos: tamaño del fotograma cuadrado (px) y línea de los pies (px desde arriba; 0 = centrado).</summary>
