@@ -59,7 +59,7 @@ namespace LastDawn.EditorTools.Builders
             var fill = UIBuilder.Panel(bg.transform, "Relleno", Vector2.zero, Vector2.one, new Vector2(1, 1), new Vector2(-1, -1),
                 right ? new Color(0.25f, 0.75f, 0.35f) : new Color(0.25f, 0.5f, 0.95f));
             root.gameObject.AddComponent<HealthBarUI>().Configure(health, fill.rectTransform, right);
-            root.gameObject.SetActive(false);
+            root.gameObject.SetActive(true);
         }
 
         /// <summary>Panel de opciones (volúmenes y teclas) con su submenú de reasignación.</summary>

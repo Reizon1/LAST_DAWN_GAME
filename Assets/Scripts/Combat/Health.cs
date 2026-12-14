@@ -48,6 +48,8 @@ namespace LastDawn.Combat
 
         public event Action<DamageInfo> Damaged;
         public event Action<Health> Died;
+        /// <summary>Allows a player life to absorb depletion before the final death event.</summary>
+        public event Func<DamageInfo, bool> Depleted;
 
         public Team Team => team;
         public float Max => maxHealth;
@@ -78,6 +80,14 @@ namespace LastDawn.Combat
 
             if (_current <= 0f)
             {
+                if (Depleted != null)
+                    foreach (Func<DamageInfo, bool> handler in Depleted.GetInvocationList())
+                        if (handler(info))
+                        {
+                            _current = maxHealth;
+                            _invulnerableUntil = Time.time + 1f;
+                            return true;
+                        }
                 IsDead = true;
                 Died?.Invoke(this);
             }

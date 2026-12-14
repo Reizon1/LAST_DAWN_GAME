@@ -26,6 +26,9 @@ namespace LastDawn.UI
         MainMenu _pauseOptionsView;
         RawImage[] _pauseLabels;
         RectTransform _pauseMarker;
+        RectTransform _retryKey;
+        RawImage[] _retryLabels;
+        int _retrySelection = -1;
         int _shownSelection = -1;
 
         static readonly Color SelectedColor = new Color32(238, 164, 91, 255);
@@ -51,11 +54,14 @@ namespace LastDawn.UI
 
         void Awake()
         {
+            foreach (var bar in FindObjectsByType<HealthBarUI>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+                bar.gameObject.SetActive(true);
             pausePanel.SetActive(false);
             retryPanel.SetActive(false);
             pauseMenu.Bind(Resume, OpenOptions, RestartLevel, GoToMainMenu);
             retryMenu.Bind(RestartLevel, GoToMainMenu);
             BuildPauseVisual();
+            BuildRetryVisual();
         }
 
         void OnEnable()
@@ -90,6 +96,7 @@ namespace LastDawn.UI
         void LateUpdate()
         {
             if (IsPaused && pausePanel.activeSelf) RefreshPauseSelection();
+            if (IsRetryShown) RefreshRetrySelection();
         }
 
         public void TogglePause()
@@ -226,6 +233,50 @@ namespace LastDawn.UI
                 _pauseLabels[i] = AddArt(rect, labels[i], 930, 394 + i * 33,
                     Mathf.RoundToInt(labels[i].width * 1.65f), 26);
             RefreshPauseSelection();
+        }
+
+        void BuildRetryVisual()
+        {
+            var header = Resources.Load<Texture2D>("GameOver/GameOverHeader");
+            var restart = Resources.Load<Texture2D>("GameOver/GameOverRestart");
+            var main = Resources.Load<Texture2D>("GameOver/GameOverMainMenu");
+            var key = Resources.Load<Texture2D>("GameOver/GameOverKey");
+            if (header == null || restart == null || main == null || key == null) return;
+
+            foreach (var graphic in retryPanel.GetComponentsInChildren<Graphic>(true)) graphic.enabled = false;
+            var shade = new GameObject("GameOverShade", typeof(RectTransform), typeof(Image));
+            shade.transform.SetParent(retryPanel.transform, false);
+            var shadeRect = (RectTransform)shade.transform;
+            shadeRect.anchorMin = Vector2.zero;
+            shadeRect.anchorMax = Vector2.one;
+            shadeRect.offsetMin = shadeRect.offsetMax = Vector2.zero;
+            var shadeImage = shade.GetComponent<Image>();
+            shadeImage.color = new Color(0f, 0f, 0f, 0.58f);
+            shadeImage.raycastTarget = false;
+
+            var artRoot = new GameObject("GameOverArt", typeof(RectTransform));
+            artRoot.transform.SetParent(retryPanel.transform, false);
+            var root = (RectTransform)artRoot.transform;
+            root.anchorMin = Vector2.zero;
+            root.anchorMax = Vector2.one;
+            root.offsetMin = root.offsetMax = Vector2.zero;
+            AddArt(root, header, 493, 100, 390, 325);
+            _retryLabels = new[]
+            {
+                AddArt(root, restart, 598, 470, 180, 42),
+                AddArt(root, main, 583, 530, 210, 42)
+            };
+            _retryKey = (RectTransform)AddArt(root, key, 530, 469, 48, 43).transform;
+            RefreshRetrySelection();
+        }
+
+        void RefreshRetrySelection()
+        {
+            if (_retryLabels == null || _retrySelection == retryMenu.Selected) return;
+            _retrySelection = retryMenu.Selected;
+            _retryLabels[0].color = _retrySelection == 0 ? SelectedColor : NormalColor;
+            _retryLabels[1].color = _retrySelection == 1 ? SelectedColor : NormalColor;
+            Place(_retryKey, 530, _retrySelection == 0 ? 469 : 529, 48, 43);
         }
 
         void RefreshPauseSelection()

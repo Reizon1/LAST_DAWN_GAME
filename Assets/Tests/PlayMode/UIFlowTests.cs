@@ -1,9 +1,11 @@
 using System.Collections;
 using System.IO;
+using System.Linq;
 using LastDawn.Audio;
 using LastDawn.Combat;
 using LastDawn.Core;
 using LastDawn.UI;
+using LastDawn.Player;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -57,16 +59,21 @@ namespace LastDawn.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator Health_WorksWithHudHidden()
+        public IEnumerator HealthAndHearts_AreVisibleAndUpdate()
         {
             yield return LoadLevel();
             var bars = Object.FindObjectsByType<HealthBarUI>(FindObjectsInactive.Include, FindObjectsSortMode.None);
-            Assert.AreEqual(2, bars.Length, "las barras se conservan para uso posterior");
+            Assert.AreEqual(2, bars.Length);
             foreach (var bar in bars)
-                Assert.IsFalse(bar.gameObject.activeInHierarchy, "la interfaz de vida permanece oculta");
+            {
+                Assert.IsTrue(bar.gameObject.activeInHierarchy, "la barra debe verse en el juego");
+                Assert.AreEqual(3, bar.GetComponentsInChildren<UnityEngine.UI.RawImage>()
+                    .Count(image => image.name.StartsWith("Heart_")), "tres corazones encima de cada barra");
+            }
             Alex.GetComponent<Health>().TakeDamage(new DamageInfo(40f, Team.Enemies, Vector2.zero));
             yield return null;
             Assert.That(Alex.GetComponent<Health>().Normalized, Is.EqualTo(0.6f).Within(0.001f));
+            Assert.That(bars.First(bar => bar.name == "HUD_Alex").Shown, Is.EqualTo(0.6f).Within(0.001f));
         }
 
         [UnityTest]
@@ -105,7 +112,14 @@ namespace LastDawn.Tests.PlayMode
         {
             yield return LoadLevel();
             var menus = Object.FindFirstObjectByType<GameMenus>();
-            Eva.GetComponent<Health>().Kill();
+            var health = Eva.GetComponent<Health>();
+            var lives = Eva.GetComponent<PlayerLives>();
+            health.Kill();
+            Assert.AreEqual(2, lives.HeartsRemaining);
+            Assert.IsFalse(menus.IsRetryShown);
+            health.Kill();
+            Assert.AreEqual(1, lives.HeartsRemaining);
+            health.Kill();
             yield return new WaitForSecondsRealtime(2.5f);
             Assert.IsTrue(menus.IsRetryShown, "aparece la pantalla de reintento");
             Assert.AreEqual(0f, Time.timeScale);
@@ -123,7 +137,10 @@ namespace LastDawn.Tests.PlayMode
         {
             yield return LoadLevel();
             var menus = Object.FindFirstObjectByType<GameMenus>();
-            Alex.GetComponent<Health>().Kill();
+            var health = Alex.GetComponent<Health>();
+            health.Kill();
+            health.Kill();
+            health.Kill();
             yield return new WaitForSecondsRealtime(2.5f);
             menus.RetryMenu.Select(1);
             menus.RetryMenu.Confirm();

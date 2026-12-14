@@ -20,6 +20,7 @@ namespace LastDawn.Player
         {
             _health = GetComponent<Health>();
             _motor = GetComponent<PlayerMotor>();
+            if (GetComponent<PlayerLives>() == null) gameObject.AddComponent<PlayerLives>();
         }
 
         void OnEnable() => _health.Died += OnDied;

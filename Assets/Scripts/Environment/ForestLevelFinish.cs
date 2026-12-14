@@ -46,11 +46,7 @@ namespace LastDawn.Environment
             eva.Body.linearVelocity = Vector2.zero;
             var menus = FindFirstObjectByType<GameMenus>();
             if (menus != null) menus.PauseBlocked = true;
-            if (title != null) title.Show("NIVEL 3 SUPERADO", 0.5f);
-            yield return new WaitForSeconds(2.5f);
-            if (fader != null) fader.Fade(0f, 1f, 0.8f);
-            yield return new WaitForSeconds(0.9f);
-            SceneManager.LoadScene(SceneNames.MainMenu);
+            yield return LevelClearScreen.Show(this, 3, SceneNames.MainMenu);
         }
     }
 }
