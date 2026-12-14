@@ -49,6 +49,12 @@ namespace LastDawn.EditorTools.Level3
         public static void Apply(Scene scene)
         {
             var level = scene.GetRootGameObjects().First(go => go.name == "Level").transform;
+            // Con la reconstrucción de Level3Rework aplicada, los tramos antiguos ya no existen: no se recrean.
+            if (level.Find("Tramo2_Puente") != null)
+            {
+                Debug.Log("Nivel 3 reconstruido con Level3Rework; Level3Expansion no añade nada.");
+                return;
+            }
             EnsureBridgeSlices();
             if (level.Find("Rutas_Bifurcacion") != null)
             {
