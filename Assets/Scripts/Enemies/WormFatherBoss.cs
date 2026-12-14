@@ -71,8 +71,6 @@ namespace LastDawn.Enemies
         PlayerMotor _target;
         float _stateTime;
         float _nextAttack;
-        float _nextStagger;
-        float _damageSinceStagger;
         float _flashUntil;
         bool _hitDone;
         int _comboLeft;
@@ -480,17 +478,6 @@ namespace LastDawn.Enemies
             _flashUntil = Time.time + 0.08f;
             if (Health.IsDead) return true;
             LastDawn.Audio.AudioManager.Play("enemy_hurt", transform.position, 0.8f);
-            _damageSinceStagger += amount;
-            var busy = State == WormFatherState.Hurt || State == WormFatherState.Vulnerable || State == WormFatherState.Recovering ||
-                       State == WormFatherState.Charge;
-            if (!busy && Time.time >= _nextStagger && _damageSinceStagger >= config.staggerDamage)
-            {
-                _damageSinceStagger = 0f;
-                _nextStagger = Time.time + config.staggerCooldown;
-                _comboLeft = 0;
-                LastDawn.Audio.AudioManager.Play("alpha_roar", transform.position, 0.7f);
-                SetState(WormFatherState.Hurt);
-            }
             return true;
         }
 

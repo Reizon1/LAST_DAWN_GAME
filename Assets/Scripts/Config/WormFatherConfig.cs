@@ -31,10 +31,6 @@ namespace LastDawn.Config
 
         [Header("Vida")]
         [Min(1f)] public float maxHealth = 1200f;
-        [Tooltip("Daño acumulado que le hace caer (HURT) y abre una ventana de vulnerabilidad.")]
-        [Min(1f)] public float staggerDamage = 140f;
-        [Tooltip("Tiempo mínimo entre dos caídas (s).")]
-        [Min(0f)] public float staggerCooldown = 5f;
 
         [Header("Daño recibido")]
         [Tooltip("Multiplicador en el punto débil (cabeza y mandíbula).")]
